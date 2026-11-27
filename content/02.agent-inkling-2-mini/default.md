@@ -113,7 +113,8 @@ git restore content/03.playground
   The recordings were made on 2026-11-27.
 - **What is real.** The tool lines, the prompts, the replies, the answers,
   the times, and the diffs are copied from the recordings. The recording
-  also gave a `--session-log` path, which the transcripts leave out.
+  also gave a `--session-log` path, which the transcripts leave out. A
+  local path in an output shows as `/path/to/accent-ai-tutorials`.
 - **What is shortened.** The CLI prints each final answer three times (a
   known bug, see [chapter 8](/agent-inkling-2-mini/limits)). The transcripts show it
   once. A `…` line marks text left out of a long answer.

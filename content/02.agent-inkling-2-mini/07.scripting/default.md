@@ -43,7 +43,7 @@ The recorded run took 6.1 seconds for both commands:
 
 ```text
 changes: {"action":"set","field":"lead","new_value":"Quillby 2.4 adds offline sync, a new editor toolbar, and separate work and home notebooks, plus fixes.","old_value":"What changed in Quillby 2.4."}
-file_path: /Volumes/claude-memory/ollama/agent-tutorial/./content/03.playground/01.release-notes/default.md
+file_path: /path/to/accent-ai-tutorials/./content/03.playground/01.release-notes/default.md
 unchanged: false
 url: /playground/release-notes
 written: true
@@ -56,7 +56,8 @@ written: true
  ---
 ```
 
-One field changed, and nothing else. Two details make the pipe work:
+`file_path` is the absolute path of the page file on your machine. One
+field changed, and nothing else. Two details make the pipe work:
 
 - `2>&1 >/dev/null` sends stderr into the pipe and drops stdout. The order
   of the two redirections is important.
