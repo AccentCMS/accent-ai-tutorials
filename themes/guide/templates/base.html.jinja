@@ -6,6 +6,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.name }}</title>
   {% include "partials/head_meta.html.jinja" %}
+  <link rel="icon" type="image/x-icon" href="{{ url('/theme/assets/img/favicon.ico') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url('/theme/assets/img/accent-logo.svg') }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ url('/theme/assets/img/favicon-32x32.png') }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ url('/theme/assets/img/favicon-16x16.png') }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ url('/theme/assets/img/apple-touch-icon.png') }}">
+  <meta name="theme-color" content="#FF4F3E">
+  {#- The Accent brand faces for body text and code, loaded as the brand site loads them. -#}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600;700&display=swap">
   {% for css in theme.assets.css %}
   <link rel="stylesheet" href="{{ url('/theme/assets/' ~ css) }}">
   {% endfor %}
@@ -14,7 +24,7 @@
 <body class="{% block body_class %}page-default{% endblock %}">
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="brand" href="{{ url('/home') }}"><span class="brand-cmd">accent agent</span><span class="brand-sub">field guide</span></a>
+      <a class="brand" href="{{ url('/home') }}"><img class="brand-logo" src="{{ url('/theme/assets/img/accent-logo.svg') }}" alt="Accent CMS" width="34" height="34"><span class="brand-cmd">accent agent</span><span class="brand-sub">field guide</span></a>
       {% set u = page.url or '' %}
       {% set sheet = u is endingwith('/cheat-sheet') %}
       <nav class="site-nav" aria-label="Main">
@@ -33,7 +43,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <p>Every session on this site is real output from <code>accent agent</code> 0.29.0 with <code>inkling-2-mini</code> through Ollama, recorded on 2026-11-27.
-      Built with <a href="https://accentcms.dev">Accent CMS</a>.</p>
+      Built with <a class="footer-brand" href="https://accentcms.dev"><img src="{{ url('/theme/assets/img/accent-logo.svg') }}" alt="" width="18" height="18">Accent CMS</a>.</p>
     </div>
   </footer>
   {% for js in theme.assets.js %}

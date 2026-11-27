@@ -6,6 +6,10 @@
 // the end of the session.
 
 :root {
+  // The field guide has its own look: warm paper and serif headings. The
+  // Accent family shows in the logo, the brand red, the dark terminal with
+  // the brand's signal colours, and the brand faces for body text and code
+  // (the accent-ds tokens in zoosky/accentcms site-brand).
   --paper: #f6f4ee;
   --paper-2: #efece3;
   --card: #fffdf8;
@@ -13,24 +17,29 @@
   --ink-2: #3a424b;
   --muted: #66707a;
   --rule: #dcd6c8;
-  --accent: #b4410f;
-  --accent-ink: #8a3108;
-  --teal: #0f766e;
+  --accent: #cc3f32;         // --ds-accent-dark: the brand red with text contrast on light
+  --accent-ink: #a83327;
+  --brand: #ff4f3e;          // --ds-accent
+  --teal: #0e7490;           // a text-safe step of --ds-cyan
 
-  --term-bg: #12161b;
-  --term-bar: #1c222a;
-  --term-text: #d3dae2;
-  --term-dim: #7f8b97;
-  --term-tool: #5fd4c4;
-  --term-pause: #f5b83d;
+  // The terminal: the dark accent-ds tokens and signal colours.
+  --term-bg: #08090d;        // --ds-bg (dark)
+  --term-bar: #0e1017;       // --ds-surface (dark)
+  --term-chip: #171b27;      // --ds-surface-2 (dark)
+  --term-line: #252a3a;      // --ds-border (dark)
+  --term-text: #e2e4ea;      // --ds-text-1 (dark)
+  --term-dim: #8b90a8;       // --ds-text-2 (dark)
+  --term-tool: #00d4ff;      // --ds-cyan
+  --term-pause: #ffb347;     // --ds-gold
   --term-you: #ffffff;
-  --term-deny: #ff7b72;
-  --term-done: #7ee2a0;
-  --term-cmd: #e9eef3;
+  --term-deny: #ff7a6d;      // --ds-accent-light
+  --term-done: #34d399;      // --ds-mint
+  --term-cmd: #e2e4ea;
 
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --display: var(--serif);
+  --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;  // --ds-font-body
+  --mono: 'JetBrains Mono', ui-monospace, "SF Mono", Menlo, monospace;  // --ds-font-mono
 
   --wrap: 1120px;
   --narrow: 760px;
@@ -80,7 +89,7 @@ a:hover { color: var(--accent-ink); }
   font: 600 0.95rem var(--mono);
   background: var(--term-bg);
   color: var(--term-tool);
-  padding: 0.2rem 0.55rem;
+  padding: 0.22rem 0.6rem;
   border-radius: 6px;
 }
 .brand-cmd::before { content: "$ "; color: var(--term-pause); }
@@ -96,7 +105,7 @@ main { padding: 3rem 0 4rem; }
 
 // ---- Type ---------------------------------------------------------------
 
-h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; color: var(--ink); letter-spacing: -0.01em; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.2; color: var(--ink); letter-spacing: -0.01em; }
 h1 { font-size: 2.6rem; margin: 0 0 0.6rem; }
 h2 { font-size: 1.75rem; margin: 3rem 0 0.8rem; padding-top: 0.5rem; }
 h3 { font-size: 1.25rem; margin: 2rem 0 0.5rem; }
@@ -107,7 +116,7 @@ strong { font-weight: 650; }
 
 .eyebrow { font: 600 0.78rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); margin: 0 0 0.8rem; }
 .eyebrow a { color: inherit; text-decoration: none; }
-.lead { font: 1.3rem/1.5 var(--serif); color: var(--ink-2); margin: 0 0 2rem; }
+.lead { font: 1.3rem/1.5 var(--sans); color: var(--ink-2); margin: 0 0 2rem; }
 
 code { font-family: var(--mono); font-size: 0.86em; }
 :not(pre) > code { background: var(--paper-2); border: 1px solid var(--rule); padding: 0.08em 0.35em; border-radius: 5px; }
@@ -142,7 +151,7 @@ pre code { font-size: inherit; }
   font: 600 0.7rem var(--mono);
   color: var(--term-dim);
   background: var(--term-bar);
-  border: 1px solid #2c343e;
+  border: 1px solid var(--term-line);
   border-radius: 6px;
   padding: 0.25rem 0.5rem;
   cursor: pointer;
@@ -171,9 +180,10 @@ pre:hover .copy-btn, .copy-btn:focus { opacity: 1; }
   color: var(--term-dim);
 }
 .term-dots { display: flex; gap: 6px; }
-.term-dots i { width: 10px; height: 10px; border-radius: 50%; background: #3a434e; }
+.term-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--term-line); }
+.term-dots i:first-child { background: var(--brand); }
 .term-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.term-stat { color: var(--term-text); background: #262e38; border-radius: 999px; padding: 0.1rem 0.55rem; white-space: nowrap; }
+.term-stat { color: var(--term-text); background: var(--term-chip); border-radius: 999px; padding: 0.1rem 0.55rem; white-space: nowrap; }
 .term-stat.good { color: var(--term-done); }
 .term-stat.bad { color: var(--term-deny); }
 .term pre { margin: 0; border-radius: 0; box-shadow: none; padding: 0.9rem 0; }
@@ -184,7 +194,7 @@ pre:hover .copy-btn, .copy-btn:focus { opacity: 1; }
 .ln-cmd .prompt { color: var(--term-pause); user-select: none; }
 .ln-tool { color: var(--term-tool); }
 .ln-tool .tag, .ln-pause .tag, .ln-done .tag, .ln-question .tag { font-weight: 700; }
-.ln-pause { color: var(--term-pause); background: rgba(245, 184, 61, 0.08); box-shadow: inset 3px 0 0 var(--term-pause); }
+.ln-pause { color: var(--term-pause); background: rgba(255, 179, 71, 0.08); box-shadow: inset 3px 0 0 var(--term-pause); }
 .ln-you {
   color: var(--term-you);
   font-weight: 600;
@@ -238,7 +248,7 @@ pre:hover .copy-btn, .copy-btn:focus { opacity: 1; }
 
 .hero {
   background:
-    radial-gradient(1200px 400px at 85% -10%, rgba(180, 65, 15, 0.10), transparent 60%),
+    radial-gradient(1200px 400px at 85% -10%, rgba(255, 79, 62, 0.12), transparent 60%),
     linear-gradient(180deg, var(--paper-2), var(--paper));
   border-bottom: 1px solid var(--rule);
   padding: 4rem 0 3.5rem;
@@ -246,7 +256,7 @@ pre:hover .copy-btn, .copy-btn:focus { opacity: 1; }
 }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3rem; align-items: center; }
 .hero h1 { font-size: 3.4rem; line-height: 1.05; }
-.hero .lead { font-size: 1.35rem; }
+.hero .lead { font-size: 1.3rem; }
 .hero-term .term { margin: 0; }
 .hero-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.8rem; }
 
@@ -261,7 +271,7 @@ pre:hover .copy-btn, .copy-btn:focus { opacity: 1; }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 2rem 0; }
 .stat { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1rem; }
 .stat b { display: block; font: 600 2rem/1.1 var(--serif); color: var(--accent); }
-.stat span { font-size: 0.85rem; color: var(--muted); }
+.stat span { display: block; font-size: 0.88rem; line-height: 1.4; color: var(--muted); margin-top: 0.3rem; }
 
 .rules { counter-reset: rule; list-style: none; padding: 0; }
 .rules li { counter-increment: rule; position: relative; padding: 0.9rem 1rem 0.9rem 3.4rem; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); margin: 0.6rem 0; }
@@ -352,3 +362,9 @@ pre[style] { background-color: var(--term-bg) !important; }
 // ```worddiff fences.
 .wd-del { color: #ff9b94; background: rgba(255, 123, 114, 0.14); text-decoration: line-through; border-radius: 3px; }
 .wd-add { color: #9df0b8; background: rgba(126, 226, 160, 0.16); border-radius: 3px; }
+
+// The Accent logo in the header and the footer.
+.brand { align-items: center; }
+.brand-logo { width: 34px; height: 34px; display: block; }
+.footer-brand { display: inline-flex; align-items: center; gap: 0.3rem; }
+.footer-brand img { display: block; }

@@ -1,0 +1,87 @@
+# Build the field guide with Accent and publish it on GitHub Pages.
+#
+# Every push and pull request builds and validates the site, so a broken
+# link or template fails here first. The deploy job runs only on `main`
+# and only when the repository is public: while the repository is private,
+# nothing is published. To open the guide up:
+#
+#   1. Make the repository public.
+#   2. Turn on Pages with GitHub Actions as the source (once):
+#        gh api -X POST repos/AccentCMS/accent-agent-tutorial/pages -f build_type=workflow
+#   3. Run this workflow on main, or push to main.
+#
+# The site is served at https://accentcms.github.io/accent-agent-tutorial/.
+# For a custom domain, set the repository variable SITE_URL (for example
+# https://agent.accentcms.dev) and add the domain in the Pages settings.
+
+name: Build and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # The recordings in the guide were made with this version. Change it
+  # together with the recordings.
+  ACCENT_VERSION: v0.29.0
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Accent
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/AccentCMS/accent/main/install.sh \
+            | ACCENT_INSTALL_REQUIRE_VERIFY=1 sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Show the version
+        run: accent --version
+
+      - name: Validate the content
+        run: accent validate
+
+      - name: Build for GitHub Pages
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          if [ -z "$SITE_URL" ]; then
+            owner=$(printf '%s' "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
+            SITE_URL="https://${owner}.github.io/${GITHUB_REPOSITORY#*/}"
+          fi
+          echo "Building for $SITE_URL"
+          accent build --base-url "$SITE_URL" --output _site
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: >-
+      github.event_name != 'pull_request' &&
+      github.ref == 'refs/heads/main' &&
+      github.event.repository.private == false
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
