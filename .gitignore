@@ -8,3 +8,4 @@
 .admin/
 .agent-session.jsonl
 *.jsonl
+output/

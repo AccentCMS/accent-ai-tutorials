@@ -6,7 +6,7 @@ content:
   directory: "./content"
 
 theme:
-  name: "simple"
+  name: "guide"
   directory: "./themes"
 
 site:
