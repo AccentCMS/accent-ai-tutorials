@@ -9,3 +9,4 @@
 .agent-session.jsonl
 *.jsonl
 output/
+logs/

@@ -1,34 +1,25 @@
 {% extends "base.html.jinja" %}
 
 {% block content %}
-<article class="page">
-  <h1>{{ page.title }}</h1>
-
-  {% if page.date or page.author %}
-  <div class="page-meta">
-    {% if page.date %}<time>{{ page.date }}</time>{% endif %}
-    {% if page.author %}<span class="author">by {{ page.author }}</span>{% endif %}
-  </div>
-  {% endif %}
-
-  {% if page.custom %}
-  <div class="custom-fields">
-    {% for key, value in page.custom | items %}
-    <span class="custom-field"><strong>{{ key }}:</strong> {{ value }}</span>
+<div class="wrap narrow">
+  <article class="page">
+    {% if page.parent %}<p class="eyebrow"><a href="{{ page.parent.url }}">{{ page.parent.title }}</a></p>{% endif %}
+    <h1>{{ page.title }}</h1>
+    {% if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
+    <div class="content">
+      {{ page.content | safe }}
+    </div>
+    {#- Named sections render after the body, each with a visible label, so
+        the reader sees when an edit removes one. -#}
+    {% for name in page.sections %}
+    <section class="named-section" data-section="{{ name }}">
+      <p class="named-section-label">section: {{ name }}</p>
+      {{ page.sections[name] | safe }}
+    </section>
     {% endfor %}
-  </div>
-  {% endif %}
-
-  <div class="content">
-    {{ page.content | safe }}
-  </div>
-
-  {% if page.tags %}
-  <div class="tags">
-    {% for tag in page.tags %}
-    <a class="tag" href="{{ tag_url(tag) }}">{{ tag }}</a>
-    {% endfor %}
-  </div>
-  {% endif %}
-</article>
+    {% if page.parent and page.parent.url == '/playground' %}
+    <aside class="file-note">A practice page. Reset it with <code>git restore content/03.playground</code>.</aside>
+    {% endif %}
+  </article>
+</div>
 {% endblock %}

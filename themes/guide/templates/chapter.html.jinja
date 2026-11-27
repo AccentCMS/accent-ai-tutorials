@@ -1,0 +1,38 @@
+{% extends "base.html.jinja" %}
+{% block body_class %}page-chapter{% endblock %}
+
+{% block content %}
+{% set chapters = pages | selectattr("url", "startingwith", "/tutorial/") | sort(attribute="custom.chapter") %}
+<div class="wrap chapter-grid">
+  <aside class="chapter-nav" aria-label="Chapters">
+    <p class="chapter-nav-title"><a href="{{ url('/tutorial') }}">Tutorial</a></p>
+    <ol>
+      {% for c in chapters %}
+      <li{% if c.url == page.url %} class="current"{% endif %}><a href="{{ c.url }}"><span>{{ "%02d" | format(c.custom.chapter) }}</span>{{ c.nav_title or c.title }}</a></li>
+      {% endfor %}
+    </ol>
+  </aside>
+  <article class="page chapter">
+    <p class="eyebrow">Chapter {{ page.custom.chapter }} of {{ chapters | length }}{% if page.custom.minutes %} · {{ page.custom.minutes }} min{% endif %}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
+    {% if page.custom.learn %}
+    <div class="learn">
+      <p class="learn-title">In this chapter</p>
+      <ul>{% for item in page.custom.learn %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+    <div class="content">
+      {{ page.content | safe }}
+    </div>
+    <nav class="pager" aria-label="Previous and next chapter">
+      {% for c in chapters %}
+        {% if c.url == page.url %}
+          {% if not loop.first %}{% set p = chapters[loop.index0 - 1] %}<a class="pager-prev" href="{{ p.url }}"><span>Previous</span>{{ p.title }}</a>{% else %}<span></span>{% endif %}
+          {% if not loop.last %}{% set n = chapters[loop.index0 + 1] %}<a class="pager-next" href="{{ n.url }}"><span>Next</span>{{ n.title }}</a>{% endif %}
+        {% endif %}
+      {% endfor %}
+    </nav>
+  </article>
+</div>
+{% endblock %}

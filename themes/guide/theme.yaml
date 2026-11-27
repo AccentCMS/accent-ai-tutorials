@@ -8,6 +8,7 @@ assets:
     - css/main.scss
   js:
     - js/tabs.js
+    - js/guide.js
 styling:
   sass:
     enabled: true

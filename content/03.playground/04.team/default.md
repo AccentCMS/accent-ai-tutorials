@@ -1,6 +1,6 @@
 ---
 title: Meet the team
-lead: The people who build Quillby. This page has a named section, which matters in the pitfalls chapter.
+lead: The people who build Quillby. This page has a named section, which matters in chapter 8.
 ---
 
 Quillby is built by a team of six in Zurich and Lisbon. We answer every

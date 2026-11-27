@@ -4,38 +4,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.name }}</title>
-  {# Social-sharing + SEO head metadata (shareable by default). #}
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.name }}</title>
   {% include "partials/head_meta.html.jinja" %}
   {% for css in theme.assets.css %}
   <link rel="stylesheet" href="{{ url('/theme/assets/' ~ css) }}">
   {% endfor %}
 </head>
 
-<body>
+<body class="{% block body_class %}page-default{% endblock %}">
   <header class="site-header">
-    <div class="container">
-      <a class="site-title" href="{{ url('/') }}">{{ site.name }}</a>
-      <nav class="site-nav">
-        {% for p in pages %}
-        <a href="{{ p.url }}" {% if p.url==page.url %} class="active" {% endif %}>{{ p.nav_title or p.title }}</a>
-        {% endfor %}
+    <div class="wrap header-row">
+      <a class="brand" href="{{ url('/home') }}"><span class="brand-cmd">accent agent</span><span class="brand-sub">field guide</span></a>
+      {% set u = page.url or '' %}
+      {% set sheet = u is endingwith('/cheat-sheet') %}
+      <nav class="site-nav" aria-label="Main">
+        <a href="{{ url('/home') }}"{% if u is startingwith('/home') %} class="active"{% endif %}>Start</a>
+        <a href="{{ url('/tutorial') }}"{% if u is startingwith('/tutorial') and not sheet %} class="active"{% endif %}>Tutorial</a>
+        <a href="{{ url('/playground') }}"{% if u is startingwith('/playground') %} class="active"{% endif %}>Playground</a>
+        <a href="{{ url('/tutorial/cheat-sheet') }}"{% if sheet %} class="active"{% endif %}>Cheat sheet</a>
       </nav>
-      {# The menu lists the page's own language; this links its translations. #}
-      {% include "partials/language-switcher.html.jinja" %}
     </div>
   </header>
 
-  <main class="container">
+  <main>
     {% block content %}{% endblock %}
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>Powered by <a href="https://accentcms.dev">Accent CMS</a></p>
+    <div class="wrap">
+      <p>Every session on this site is real output from <code>accent agent</code> 0.29.0 with <code>inkling-2-mini</code> through Ollama, recorded on 2026-11-27.
+      Built with <a href="https://accentcms.dev">Accent CMS</a>.</p>
     </div>
   </footer>
-  {# The scripts theme.yaml declares; Accent does not load them for you. #}
   {% for js in theme.assets.js %}
   <script src="{{ url('/theme/assets/' ~ js) }}" nonce="{{ nonce }}"></script>
   {% endfor %}
