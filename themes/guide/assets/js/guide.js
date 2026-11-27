@@ -142,4 +142,13 @@
     if (pre.closest('.term')) return;
     copyButton(pre, function () { return code.textContent; });
   });
+
+  // A link to a heading stops below the sticky header. The header wraps to
+  // two or three rows on a narrow screen, so measure it instead of guessing.
+  var header = document.querySelector('.site-header');
+  if (header && window.ResizeObserver) {
+    new ResizeObserver(function () {
+      document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+    }).observe(header);
+  }
 })();

@@ -1,11 +1,19 @@
 {% extends "base.html.jinja" %}
 {% block body_class %}page-chapter{% endblock %}
 
+{% from "partials/highlight.html.jinja" import mark %}
 {% block content %}
-{% set chapters = pages | selectattr("url", "startingwith", "/tutorial/") | sort(attribute="custom.chapter") %}
+{#- A chapter belongs to the tutorial above it. Its siblings, ordered by
+    `chapter:`, make the sidebar and the pager. -#}
+{% set guide = pages | selectattr("url", "equalto", page.parent.url) | first if page.parent else none %}
+{% set guide_url = page.parent.url if page.parent else "" %}
+{% set chapters = pages | selectattr("url", "startingwith", guide_url ~ "/") | sort(attribute="custom.chapter") %}
 <div class="wrap chapter-grid">
   <aside class="chapter-nav" aria-label="Chapters">
-    <p class="chapter-nav-title"><a href="{{ url('/tutorial') }}">Tutorial</a></p>
+    {% if guide %}
+    <p class="chapter-nav-kicker">{% if guide.custom.guide %}Tutorial {{ guide.custom.guide }}{% else %}Tutorial{% endif %}</p>
+    <p class="chapter-nav-title"><a href="{{ guide.url }}">{{ mark(guide.title, guide.custom.highlight, "nobr") }}</a></p>
+    {% endif %}
     <ol>
       {% for c in chapters %}
       <li{% if c.url == page.url %} class="current"{% endif %}><a href="{{ c.url }}"><span>{{ "%02d" | format(c.custom.chapter) }}</span>{{ c.nav_title or c.title }}</a></li>

@@ -10,7 +10,30 @@ theme:
   directory: "./themes"
 
 site:
-  name: "accent agent field guide"
+  name: "Accent AI tutorials"
+  description: "Hands-on tutorials for the AI features of Accent CMS, built from real recorded sessions."
+  # Values for the templates, read as site.extra.*. The header links the
+  # GitHub icon to `github`.
+  extra:
+    github: https://github.com/AccentCMS/accent-agent-tutorial
+
+# Content-hash the theme's CSS and JS in `accent build`, so a reader never
+# keeps an old stylesheet or script after a deploy. base.html.jinja uses
+# `| fingerprint` for each asset. `accent serve` in dev keeps plain names.
+build:
+  fingerprint:
+    enabled: true
+
+# Site search. Press / on any page. Simple Search indexes every word of a
+# page up to `content_length` characters; the longest chapter has about
+# 8,000, so the limit covers every page with room to grow.
+search:
+  backend: simple
+  content_length: 20000
+  exclude:
+    - "/404"
+    - "/tags"
+    - "/tags/*"
 
 # Code block rendering
 code:

@@ -86,7 +86,7 @@ No output means no change.
 
 "Do not edit anything" is a request to the model, not a lock. To make
 writes impossible, close stdin. With `</dev/null`, the agent denies every
-write before it reaches a file. [Chapter 7](/tutorial/scripting) shows a
+write before it reaches a file. [Chapter 7](/agent-inkling-2-mini/scripting) shows a
 recorded run.
 
 ## Read-only goals worth a run

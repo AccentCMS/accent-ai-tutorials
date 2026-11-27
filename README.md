@@ -2,24 +2,20 @@
   <img src="themes/guide/assets/img/accent-logo.svg" alt="Accent CMS" width="72" height="72">
 </p>
 
-# accent agent field guide
+# Accent AI tutorials
 
-A hands-on tutorial for `accent agent`, the content agent of
-[Accent CMS](https://accentcms.dev), with a local model through Ollama.
-The guide is itself an Accent site. Its playground pages are the practice
-material: every chapter runs the agent against them and shows the real
-session.
+Hands-on tutorials for the AI features of
+[Accent CMS](https://accentcms.dev). The site is
+itself an Accent site. Its playground pages are the practice material: each
+tutorial runs real commands against them and shows the recorded session.
 
-- **9 chapters**: connect a model, ask before you edit, the first edit and
-  the dry-run trap, steer and deny, budgets and resume, goals, scripting,
-  known limits, and a cheat sheet.
-- **14 recorded sessions** with `inkling-2-mini` through Ollama 0.40.18 and
-  `accent` 0.29.0. The tool lines, prompts, replies, answers, times and
-  diffs are copied from the recordings.
+| # | Tutorial | What it covers |
+|---|---|---|
+| 1 | **accent agent with inkling-2-mini** | 9 chapters, 14 recorded sessions with `inkling-2-mini` through Ollama 0.40.18 and `accent` 0.29.0: connect a model, ask before you edit, the dry-run trap, steer and deny, budgets and resume, goals, scripting, known limits, and a cheat sheet |
 
-> **Status: private draft.** The guide documents the behaviour of 0.29,
-> including open bugs (b498 to b504 in the Accent specs). It opens when
-> those bugs are fixed and the chapters are updated.
+> **Status: private draft.** Tutorial 1 documents the behaviour of 0.29,
+> including open bugs (b498 to b504 in the Accent specs). The site opens
+> when those bugs are fixed and the chapters are updated.
 
 ## Run it
 
@@ -42,12 +38,29 @@ another model.
 
 | Path | What it is |
 |---|---|
-| `content/01.home` | The landing page |
-| `content/02.tutorial` | The chapters, ordered by `chapter:` in each page |
-| `content/03.playground` | The practice pages, with planted mistakes |
-| `themes/guide` | The theme: templates, styles, and `guide.js`, which renders the session transcripts |
+| `content/01.home` | The home page of the series. It lists every tutorial |
+| `content/02.agent-inkling-2-mini` | Tutorial 1. Its chapters are the pages below it, ordered by `chapter:` |
+| `content/03.playground` | The practice pages, with planted mistakes. All tutorials share them |
+| `themes/guide` | The theme: templates (`series`, `guide`, `chapter`, `playground`), styles, and `guide.js`, which renders the session transcripts |
 | `tools/approve-all.py` | Approves every write of a session; refuses to run on `main` (chapter 7) |
 | `.github/workflows/pages.yml` | Builds on every push; publishes to GitHub Pages when the repository is public |
+
+## Add a tutorial
+
+1. Make a directory under `content/`, for example `content/04.my-topic`.
+   Its `default.md` uses `template: guide` and gives a `guide:` number, the
+   order on the home page. Optional: `headline:` for the large heading,
+   `highlight:` for a word to keep on one line and mark in red,
+   `sessions:` for the count of recordings, and `stack:` for the tools
+   that the tutorial uses.
+2. Put each chapter in a directory below it, with `template: chapter`,
+   `chapter:` (its number), `minutes:`, and `learn:` (a list). A chapter
+   whose URL ends in `/cheat-sheet` gets a button on the tutorial page.
+3. Run the sessions for real against `/playground`, and copy them into
+   `agent` blocks (see below). Name the versions in the tutorial.
+
+The home page, the chapter sidebar, the pager and the counts come from the
+directory layout. Nothing else needs a change.
 
 The branch `agent/faq-facts` is a real agent edit. Chapter 7 refers to it.
 
@@ -78,7 +91,7 @@ words from `git diff --word-diff`.
 
 The workflow builds and validates the site on every push and pull request.
 The deploy job runs only on `main` and only when the repository is public.
-To open the guide up:
+To open the site up:
 
 1. Make the repository public.
 2. Turn on Pages with GitHub Actions as the source, once:
@@ -86,8 +99,14 @@ To open the guide up:
 3. Push to `main`, or run the workflow by hand.
 
 The site is then at <https://accentcms.github.io/accent-agent-tutorial/>.
-For a custom domain, set the repository variable `SITE_URL` and add the
-domain in the Pages settings.
+For a custom domain such as `accentcms.ai`, set the repository variable
+`SITE_URL` (for example `https://accentcms.ai`) and add the domain in the
+Pages settings. The templates work at the root of a domain and under a
+sub-path.
 
-Before you open it up, check every chapter against the current release.
+The footer shows the date of the newest page as "Last updated". The
+workflow sets each page file to the time of its last commit before the
+build, so the date is the date of the content, not of the build.
+
+Before you open it up, check every tutorial against the current release.
 `ACCENT_VERSION` in the workflow pins the version of the recordings.

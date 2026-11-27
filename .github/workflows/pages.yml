@@ -1,9 +1,9 @@
-# Build the field guide with Accent and publish it on GitHub Pages.
+# Build the Accent AI tutorials site and publish it on GitHub Pages.
 #
 # Every push and pull request builds and validates the site, so a broken
 # link or template fails here first. The deploy job runs only on `main`
 # and only when the repository is public: while the repository is private,
-# nothing is published. To open the guide up:
+# nothing is published. To open the site up:
 #
 #   1. Make the repository public.
 #   2. Turn on Pages with GitHub Actions as the source (once):
@@ -11,8 +11,10 @@
 #   3. Run this workflow on main, or push to main.
 #
 # The site is served at https://accentcms.github.io/accent-agent-tutorial/.
-# For a custom domain, set the repository variable SITE_URL (for example
-# https://agent.accentcms.dev) and add the domain in the Pages settings.
+# For a custom domain such as accentcms.ai, set the repository variable
+# SITE_URL (for example https://accentcms.ai) and add the domain in the
+# Pages settings. The templates work at the root of a domain and under a
+# sub-path alike.
 
 name: Build and publish
 
@@ -39,6 +41,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The full history: the next step dates each page by its commits.
+          fetch-depth: 0
+
+      - name: Date the pages by their last commit
+        # A fresh checkout gives each file the time of the checkout, and
+        # "Last updated" in the footer shows the newest page file. Give each
+        # file under content/ the time of the last commit that changed it.
+        run: |
+          git ls-files -z content | while IFS= read -r -d '' f; do
+            touch -d "@$(git log -1 --format=%ct -- "$f")" "$f"
+          done
 
       - name: Install Accent
         run: |

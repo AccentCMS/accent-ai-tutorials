@@ -17,7 +17,7 @@
       {{ page.sections[name] | safe }}
     </section>
     {% endfor %}
-    {% if page.parent and page.parent.url == '/playground' %}
+    {% if page.parent and page.parent.url == (site.base_path or '') ~ '/playground' %}
     <aside class="file-note">A practice page. Reset it with <code>git restore content/03.playground</code>.</aside>
     {% endif %}
   </article>

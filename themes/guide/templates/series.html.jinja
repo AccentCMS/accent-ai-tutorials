@@ -1,0 +1,40 @@
+{% extends "base.html.jinja" %}
+{% block body_class %}page-series{% endblock %}
+
+{#- The home page of the series. It lists every page with a `guide:` number
+    in its frontmatter, in that order. A guide's chapters are the pages
+    below it. -#}
+{% from "partials/highlight.html.jinja" import mark %}
+{% block content %}
+<section class="series-hero">
+  <div class="wrap">
+    <p class="eyebrow">{{ site.name }}</p>
+    <h1>{{ page.custom.headline or page.title }}</h1>
+    {% if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
+  </div>
+</section>
+<div class="wrap">
+  {% set guides = pages | selectattr("custom.guide", "defined") | sort(attribute="custom.guide") %}
+  <ul class="guide-list">
+    {% for g in guides %}
+    {% set chapters = pages | selectattr("url", "startingwith", g.url ~ "/") | list %}
+    {% set ns = namespace(minutes=0) %}
+    {% for c in chapters %}{% set ns.minutes = ns.minutes + (c.custom.minutes or 0) %}{% endfor %}
+    <li>
+      <a class="guide-card" href="{{ g.url }}">
+        <span class="guide-num">Tutorial {{ g.custom.guide }}</span>
+        <strong class="guide-title">{{ mark(g.title, g.custom.highlight) }}</strong>
+        {% if g.lead %}<span class="guide-lead">{{ mark(g.lead, g.custom.highlight, "nobr") }}</span>{% endif %}
+        <span class="guide-meta">{{ chapters | length }} chapters{% if ns.minutes %} · about {{ ns.minutes }} min{% endif %}{% if g.custom.sessions %} · {{ g.custom.sessions }} recorded sessions{% endif %}</span>
+        {% if g.custom.stack %}<span class="guide-stack">{% for s in g.custom.stack %}<code>{{ s }}</code>{% endfor %}</span>{% endif %}
+        <span class="guide-go">Start the tutorial <span aria-hidden="true">→</span></span>
+      </a>
+    </li>
+    {% endfor %}
+    <li class="guide-next">More tutorials will follow. Each one gets its own number and its own recordings.</li>
+  </ul>
+  <div class="content home-content">
+    {{ page.content | safe }}
+  </div>
+</div>
+{% endblock %}

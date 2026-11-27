@@ -1,0 +1,47 @@
+{% extends "base.html.jinja" %}
+{% block body_class %}page-home page-guide{% endblock %}
+
+{#- The landing page of one tutorial. Its chapters are the pages below it,
+    ordered by `chapter:`. Named sections: `hero` (the terminal next to the
+    headline) and `stats` (above the chapter list). -#}
+{% from "partials/highlight.html.jinja" import mark %}
+{% block content %}
+{% set chapters = pages | selectattr("url", "startingwith", page.url ~ "/") | sort(attribute="custom.chapter") %}
+{% set sheet = chapters | selectattr("url", "endingwith", "/cheat-sheet") | first %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">{% if page.custom.guide %}Tutorial {{ page.custom.guide }} · {% endif %}{{ chapters | length }} chapters{% if page.custom.sessions %} · {{ page.custom.sessions }} real sessions{% endif %}</p>
+      {#- `highlight:` names a word to keep on one line: brand red in the
+          headline, plain in the lead. -#}
+      <h1>{{ mark(page.custom.headline or page.title, page.custom.highlight) }}</h1>
+      {% if page.lead %}<p class="lead">{{ mark(page.lead, page.custom.highlight, "nobr") }}</p>{% endif %}
+      <p class="hero-actions">
+        {% if chapters %}<a class="btn btn-primary" href="{{ (chapters | first).url }}">Start with chapter 1</a>{% endif %}
+        {% if sheet %}<a class="btn" href="{{ sheet.url }}">Open the cheat sheet</a>{% endif %}
+      </p>
+    </div>
+    <div class="hero-term">
+      {{ page.sections.hero | safe if page.sections.hero is defined }}
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="content home-content">
+    {{ page.sections.stats | safe if page.sections.stats is defined }}
+    <h2 id="chapters">The chapters</h2>
+    <ol class="chapter-list">
+      {% for c in chapters %}
+      <li>
+        <a href="{{ c.url }}">
+          <span class="chapter-num">{{ "%02d" | format(c.custom.chapter) }}</span>
+          <span class="chapter-text"><strong>{{ c.title }}</strong>{% if c.lead %}<span>{{ c.lead }}</span>{% endif %}</span>
+          {% if c.custom.minutes %}<span class="chapter-time">{{ c.custom.minutes }} min</span>{% endif %}
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+    {{ page.content | safe }}
+  </div>
+</div>
+{% endblock %}

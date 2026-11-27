@@ -8,7 +8,7 @@
     <div class="content">{{ page.content | safe }}</div>
     <ul class="practice-list">
       {% for c in page.children %}
-      <li><a href="{{ c.url }}"><code>{{ c.url }}</code><strong>{{ c.title }}</strong>{% if c.lead %}<span>{{ c.lead }}</span>{% endif %}</a></li>
+      <li><a href="{{ c.url }}"><code>{{ c.url[(site.base_path or "") | length:] }}</code><strong>{{ c.title }}</strong>{% if c.lead %}<span>{{ c.lead }}</span>{% endif %}</a></li>
       {% endfor %}
     </ul>
   </article>

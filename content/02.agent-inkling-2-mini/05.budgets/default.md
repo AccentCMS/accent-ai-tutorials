@@ -23,7 +23,7 @@ A session stops at the first budget that runs out:
 | `--max-steps` | 25 | 8 to 12 | Tool calls |
 | `--max-tokens` | 200000 | default | All tokens of the session |
 | `--max-seconds` | 900 | 300 | Wall-clock time, including the time that you take to reply |
-| `--max-completion-tokens` | 4096 | **16384** | Tokens for each model answer, thinking included (see [chapter 1](/tutorial/setup)) |
+| `--max-completion-tokens` | 4096 | **16384** | Tokens for each model answer, thinking included (see [chapter 1](/agent-inkling-2-mini/setup)) |
 
 The time budget also limits an approval prompt. If you do not reply before
 the time runs out, the agent denies the paused call.
@@ -93,7 +93,7 @@ Then ask the log what happened:
 jq -c 'select(.call) | {tool: .call.name, url: .call.arguments.url}' logs/faq-facts.jsonl
 ```
 
-This query is how [chapter 3](/tutorial/first-edit) found the four
+This query is how [chapter 3](/agent-inkling-2-mini/first-edit) found the four
 approved dry runs.
 
 > [!WARNING]

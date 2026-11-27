@@ -139,7 +139,7 @@ editor toolbar, and more than thirty bug fixes. We [-recieved-]{+received+} hund
 Six words changed. The plain `git diff` shows one more change: the agent
 removed the blank line after the frontmatter. That line does not change the
 rendered page. It is a known bug in 0.29, and it is in every agent edit
-(see [chapter 8](/tutorial/limits)).
+(see [chapter 8](/agent-inkling-2-mini/limits)).
 
 ## Keep it or undo it
 

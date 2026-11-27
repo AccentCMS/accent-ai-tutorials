@@ -1,0 +1,9 @@
+{#- mark(text, word, cls): `text`, escaped, with each `word` in it wrapped
+    in <span class="cls">. A guide names the word in its `highlight:`
+    frontmatter. With no word, or a word not in the text, the text comes
+    out escaped and unchanged. -#}
+{% macro mark(text, word, cls="hl") -%}
+{%- set t = text | e -%}
+{%- set w = word | e if word else "" -%}
+{%- if w and w in t -%}{{ t | replace(w, ('<span class="' ~ cls ~ '">' ~ w ~ '</span>') | safe) | safe }}{%- else -%}{{ t }}{%- endif -%}
+{%- endmacro %}

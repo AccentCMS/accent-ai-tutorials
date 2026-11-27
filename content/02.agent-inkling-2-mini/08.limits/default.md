@@ -83,14 +83,14 @@ reports what it saw, and it never saw the section.
 **You see:** several prompts for one edit, and no change in `git diff`.
 **Cause:** the approval sends the call as the model wrote it, so an
 approved `dry_run: true` only previews. **Do:** add the write-mode sentence
-to the goal. [Chapter 3](/tutorial/first-edit) has both recordings.
+to the goal. [Chapter 3](/agent-inkling-2-mini/first-edit) has both recordings.
 
 ## 3. The prompt does not show what you approve
 
 **You see:** `[approval needed]` and a call ID, with no arguments. A denied
 call is not in the session log either. **Do:** approve, then read
 `git diff`. Use the admin chat panel when you must read the call first.
-[Chapter 4](/tutorial/steer-and-deny) explains the options.
+[Chapter 4](/agent-inkling-2-mini/steer-and-deny) explains the options.
 
 ## 4. The agent cannot change frontmatter
 
@@ -99,7 +99,7 @@ call is not in the session log either. **Do:** approve, then read
 **You see:** the model says that it cannot change a title, a date or a
 tag. In an earlier test, a model tried to write a second frontmatter block at the
 start of the body. **Do:** ask the agent for the value, and write it with
-`accent content update-frontmatter`. [Chapter 7](/tutorial/scripting) has
+`accent content update-frontmatter`. [Chapter 7](/agent-inkling-2-mini/scripting) has
 the pipe.
 
 ## 5. A thinking model can end with an empty answer
@@ -107,7 +107,7 @@ the pipe.
 **You see:** `[done]` with nothing after it. **Cause:** the model used the
 whole completion limit to think. The agent does not check why the model
 stopped. **Do:** pass `--max-completion-tokens 16384`.
-[Chapter 1](/tutorial/setup) has the recording.
+[Chapter 1](/agent-inkling-2-mini/setup) has the recording.
 
 ## 6. Each edit removes the blank line after the frontmatter
 
@@ -124,14 +124,14 @@ you commit.
 
 **You see:** the same answer twice on stdout, and its first line again
 after `[done]`. **Do:** nothing in a terminal. In a script, parse the
-`[done]` line on stderr (see [chapter 7](/tutorial/scripting)).
+`[done]` line on stderr (see [chapter 7](/agent-inkling-2-mini/scripting)).
 
 ## 8. The model cannot ask you a question
 
 **You see:** the model guesses when the goal is unclear. The admin chat
 panel gives the model an `ask_user` tool. The CLI does not. **Do:** put
 the decision in the goal, or steer at the first prompt, as in the heading
-example of [chapter 4](/tutorial/steer-and-deny).
+example of [chapter 4](/agent-inkling-2-mini/steer-and-deny).
 
 ## The pattern behind the list
 

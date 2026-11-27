@@ -64,7 +64,7 @@ One field changed, and nothing else. Two details make the pipe work:
   a session that only suggests text. The next pattern shows this.
 
 The two runs gave two different sentences for the same goal (compare
-[chapter 6](/tutorial/goals)). Add `--dry-run` to `update-frontmatter` when
+[chapter 6](/agent-inkling-2-mini/goals)). Add `--dry-run` to `update-frontmatter` when
 you want to read the sentence before it is written.
 
 ## Pattern 2: safe mode
@@ -153,7 +153,7 @@ The three facts are correct. Three details are for the reviewer:
 - **The session was slow.** The model read the FAQ four more times to
   check its write, until the step budget stopped it. That is why the answer
   has the "What was done" form of a budget summary (see
-  [chapter 5](/tutorial/budgets)).
+  [chapter 5](/agent-inkling-2-mini/budgets)).
 - **The branch is real.** This repository has it: `git log agent/faq-facts`.
 
 Merge the branch when the diff is right. Delete it when it is not:

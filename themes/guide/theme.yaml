@@ -9,6 +9,8 @@ assets:
   js:
     - js/tabs.js
     - js/guide.js
+    - js/search-keys.js
+    - js/theme-switch.js
 styling:
   sass:
     enabled: true

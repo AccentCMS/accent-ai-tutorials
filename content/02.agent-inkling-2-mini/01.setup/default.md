@@ -161,13 +161,13 @@ git commit -m "before the agent"
 ```
 
 The CLI does not show you the change that you approve. The approval prompt
-shows only a call ID (see [chapter 4](/tutorial/steer-and-deny)). Git fills
+shows only a call ID (see [chapter 4](/agent-inkling-2-mini/steer-and-deny)). Git fills
 that gap:
 
 - `git diff` shows exactly what the agent wrote.
 - `git restore <path>` takes back a bad write.
 - A branch holds a batch of agent work for review (see
-  [chapter 7](/tutorial/scripting)).
+  [chapter 7](/agent-inkling-2-mini/scripting)).
 
 This site is already a git repository. That is why each chapter can tell
 you to run `git restore content/03.playground`.
