@@ -1,0 +1,77 @@
+server:
+  address: "127.0.0.1"
+  port: 4410
+
+content:
+  directory: "./content"
+
+theme:
+  name: "simple"
+  directory: "./themes"
+
+site:
+  name: "accent agent field guide"
+
+# Code block rendering
+code:
+  theme: "base16-ocean.dark"
+
+# Markdown extensions (all enabled by default)
+markdown:
+  tables: true
+  footnotes: true
+  strikethrough: true
+  tasklists: true
+  heading_attributes: true
+  wikilinks: true
+  smart_punctuation: true
+  math: true
+  definition_lists: true
+  gfm: true
+  superscript: true
+  subscript: true
+  metadata_blocks: true
+
+# Development settings
+dev:
+  hot_reload: true
+  browser_reload: true
+  debounce_ms: 50
+
+# Text-based diagrams (fenced code blocks tagged `mermaid`, `svgbob`, or `bob`).
+# `render_mode: server` is set explicitly so `accent serve` shows the
+# rendered SVG out of the box. The default is `hybrid` (server in
+# production builds, client in dev), which would render passthrough
+# markup in dev mode -- the simple theme used by this starter has no
+# client-side Mermaid loader, so passthrough markup would surface as
+# a plain code block. Drop this override (or set `render_mode: hybrid`)
+# once you swap in a theme that does load Mermaid.js client-side.
+diagrams:
+  render_mode: server
+  # All other keys use the documented defaults. Uncomment any line to
+  # override:
+  # enabled: true                # Master switch for the diagram pipeline
+  # on_error: warn               # warn | fail | silent
+  # cache:
+  #   directory: ./.diagram-cache
+  #   max_entries: 1024
+  # renderers:
+  #   svgbob:
+  #     enabled: true
+  #   mermaid:
+  #     enabled: true
+  #     theme: default           # default | dark | forest | neutral
+
+# Plugin system (uncomment to enable)
+# plugins:
+#   enabled: true
+
+# The content agent. `accent agent` reads this block; flags override it.
+# Ollama serves an OpenAI-compatible API, so the provider is `openai`.
+# Give the endpoint without `/v1`: Accent adds `/v1/chat/completions`.
+agent:
+  enabled: false
+  llm:
+    provider: openai
+    endpoint: http://127.0.0.1:11434
+    model: inkling-2-mini

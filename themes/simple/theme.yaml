@@ -1,0 +1,15 @@
+name: Simple
+description: A minimal Accent CMS theme for getting started
+version: "1.0.0"
+author: Accent CMS
+license: MIT
+assets:
+  css:
+    - css/main.scss
+  js:
+    - js/tabs.js
+styling:
+  sass:
+    enabled: true
+    load_paths:
+      - css

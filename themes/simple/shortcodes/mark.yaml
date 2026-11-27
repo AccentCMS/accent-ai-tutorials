@@ -1,0 +1,21 @@
+# Component manifest for the mark: editorial emphasis inside code.
+#
+# Inside a fenced code block no syntax highlighter can say "this substring is
+# the part the reader should look at" -- the distinction is editorial, not
+# lexical. A fence that opts in with `{% process=true %}` on its info string
+# may wrap any part of its code in `{% mark %}`, inline or around whole
+# lines, and the theme styles the role. A processed fence renders
+# unhighlighted: the author took over emphasis. The marked text reaches the
+# page escaped, exactly as written; only the span around it is markup.
+name: mark
+description: Editorial emphasis over code inside a processed fence.
+inline: true
+body: inline
+params:
+  - name: role
+    type: string
+    required: false
+    description: >-
+      What the marked code is, reaching the `mark-<role>` class. This theme
+      styles `filter`, `hit`, `key` and `value`; any other value renders with
+      the base `mark` style for the theme to pick up.

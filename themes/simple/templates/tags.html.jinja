@@ -1,0 +1,19 @@
+{% extends "base.html.jinja" %}
+
+{# A configured taxonomy without its own index template renders here too,
+   so this lists the page's own taxonomy: `taxonomy.terms`, linked through
+   `term_url(taxonomy.name, ...)`. #}
+{% block content %}
+<article class="page">
+  <h1>{{ page.title }}</h1>
+  {% if taxonomy.terms %}
+  <div class="tags">
+    {% for term in taxonomy.terms %}
+    <a class="tag" href="{{ term_url(taxonomy.name, term) }}">{{ term.label }} ({{ term.count }})</a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>No {{ taxonomy.name }} found.</p>
+  {% endif %}
+</article>
+{% endblock %}

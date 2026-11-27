@@ -1,0 +1,9 @@
+{#-
+  The mark: a classed span over code inside a processed fence.
+
+  One line on purpose: the span renders inside a <pre>, where every character
+  the template adds -- a newline, an indent -- becomes visible code. `body` is
+  the marked code, already escaped; `data-part` is the markup contract.
+-#}
+{%- set role = attrs.role | default("") -%}
+<span class="mark{% if role %} mark-{{ role }}{% endif %}" data-part="mark">{{ body }}</span>

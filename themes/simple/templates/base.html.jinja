@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.name }}</title>
+  {# Social-sharing + SEO head metadata (shareable by default). #}
+  {% include "partials/head_meta.html.jinja" %}
+  {% for css in theme.assets.css %}
+  <link rel="stylesheet" href="{{ url('/theme/assets/' ~ css) }}">
+  {% endfor %}
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="{{ url('/') }}">{{ site.name }}</a>
+      <nav class="site-nav">
+        {% for p in pages %}
+        <a href="{{ p.url }}" {% if p.url==page.url %} class="active" {% endif %}>{{ p.nav_title or p.title }}</a>
+        {% endfor %}
+      </nav>
+      {# The menu lists the page's own language; this links its translations. #}
+      {% include "partials/language-switcher.html.jinja" %}
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Powered by <a href="https://accentcms.dev">Accent CMS</a></p>
+    </div>
+  </footer>
+  {# The scripts theme.yaml declares; Accent does not load them for you. #}
+  {% for js in theme.assets.js %}
+  <script src="{{ url('/theme/assets/' ~ js) }}" nonce="{{ nonce }}"></script>
+  {% endfor %}
+</body>
+
+</html>

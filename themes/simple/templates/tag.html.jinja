@@ -1,0 +1,24 @@
+{% extends "base.html.jinja" %}
+
+{# A configured taxonomy without its own term template renders here too,
+   so this names the page's own taxonomy: `taxonomy.singular` and
+   `taxonomy.name`. #}
+{% block content %}
+<article class="page">
+  <h1>{{ taxonomy.singular | capitalize }}: <span class="tag">{{ taxonomy.current_label }}</span></h1>
+  {% if taxonomy.pages %}
+  <div class="posts">
+    {% for p in taxonomy.pages %}
+    <article class="post-card">
+      <h2><a href="{{ p.url | safe }}">{{ p.title }}</a></h2>
+      {% if p.date %}<time>{{ p.date }}</time>{% endif %}
+      {% if p.lead %}<p class="post-lead">{{ p.lead }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>No pages found for this {{ taxonomy.singular }}.</p>
+  {% endif %}
+  <p><a href="{{ term_url(taxonomy.name) }}">&larr; All {{ taxonomy.name }}</a></p>
+</article>
+{% endblock %}

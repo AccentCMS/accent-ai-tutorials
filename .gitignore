@@ -1,0 +1,10 @@
+# Local caches generated at runtime.
+.media-cache/
+.diagram-cache/
+# Build state, such as the build manifest; kept out of the output so a deploy never publishes it.
+.accent/
+
+# Admin shell scratch directory: audit log, future scratch state.
+.admin/
+.agent-session.jsonl
+*.jsonl
