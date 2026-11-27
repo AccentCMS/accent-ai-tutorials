@@ -95,10 +95,10 @@ To open the site up:
 
 1. Make the repository public.
 2. Turn on Pages with GitHub Actions as the source, once:
-   `gh api -X POST repos/AccentCMS/accent-agent-tutorial/pages -f build_type=workflow`
+   `gh api -X POST repos/AccentCMS/accent-ai-tutorials/pages -f build_type=workflow`
 3. Push to `main`, or run the workflow by hand.
 
-The site is then at <https://accentcms.github.io/accent-agent-tutorial/>.
+The site is then at <https://accentcms.github.io/accent-ai-tutorials/>.
 For a custom domain such as `accentcms.ai`, set the repository variable
 `SITE_URL` (for example `https://accentcms.ai`) and add the domain in the
 Pages settings. The templates work at the root of a domain and under a

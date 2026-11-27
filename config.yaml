@@ -15,7 +15,7 @@ site:
   # Values for the templates, read as site.extra.*. The header links the
   # GitHub icon to `github`.
   extra:
-    github: https://github.com/AccentCMS/accent-agent-tutorial
+    github: https://github.com/AccentCMS/accent-ai-tutorials
 
 # Content-hash the theme's CSS and JS in `accent build`, so a reader never
 # keeps an old stylesheet or script after a deploy. base.html.jinja uses
