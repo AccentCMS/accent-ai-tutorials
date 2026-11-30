@@ -11,11 +11,10 @@ tutorial runs real commands against them and shows the recorded session.
 
 | # | Tutorial | What it covers |
 |---|---|---|
-| 1 | **accent agent with inkling-2-mini** | 9 chapters, 14 recorded sessions with `inkling-2-mini` through Ollama 0.40.18 and `accent` 0.29.0: connect a model, ask before you edit, the dry-run trap, steer and deny, budgets and resume, goals, scripting, known limits, and a cheat sheet |
+| 1 | **accent agent with inkling-2-mini** | 9 chapters, 16 recorded sessions with `inkling-2-mini` through Ollama 0.40.19 and `accent` 0.30.0-rc.1: connect a model, ask before you edit, read the diff, steer and deny, budgets and resume, goals, scripting, known limits, and a cheat sheet |
 
-> **Status: private draft.** Tutorial 1 documents the behaviour of 0.29,
-> including open bugs (b498 to b504 in the Accent specs). The site opens
-> when those bugs are fixed and the chapters are updated.
+> **Status: private draft.** Tutorial 1 documents `accent` 0.30.0-rc.1.
+> Check it again against 0.30.0 before the site opens.
 
 ## Run it
 
@@ -62,7 +61,7 @@ another model.
 The home page, the chapter sidebar, the pager and the counts come from the
 directory layout. Nothing else needs a change.
 
-The branch `agent/faq-facts` is a real agent edit. Chapter 7 refers to it.
+The branch `agent/faq-facts` is a real agent edit, recorded with 0.29. Chapter 7 makes the same edit on a branch of that name.
 
 ## Write a transcript
 
@@ -70,22 +69,29 @@ A fenced block with the language `agent` renders as a terminal window:
 
 ````text
 ```agent
-#! inkling-2-mini · read-only audit | 40.5 s | +0 writes
+#! inkling-2-mini · read-only audit | 20.2 s | +0 writes
 $ accent agent "…"
 [tool] get_page
+[approval needed] call call_x
+  update_body /playground/release-notes
+  @@ -6,3 +6,3 @@
+  -editor toolbar. We recieved hundreds of
+  +editor toolbar. We received hundreds of
 [approval needed] reply with: approve call_x  |  deny call_x <reason>
 approve call_x
 The model's text.
-[done] The model's text.
+[done]
 # a note from the guide
 …
 ```
 ````
 
 The `#!` line is the title bar. A `|` separates the stats; `+` marks a good
-result and `!` a bad one. The line after `[approval needed]` is what the
-operator typed. A `worddiff` block colours `[-removed-]` and `{+added+}`
-words from `git diff --word-diff`.
+result and `!` a bad one. The indented lines after `[approval needed] call`
+are the preview of the call, coloured as a diff. The line after
+`[approval needed] reply with:` is what the operator typed. A `worddiff`
+block colours `[-removed-]` and `{+added+}` words from
+`git diff --word-diff`.
 
 ## Publish
 

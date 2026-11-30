@@ -98,3 +98,6 @@ agent:
     provider: openai
     endpoint: http://127.0.0.1:11434
     model: inkling-2-mini
+    # A thinking model counts its thinking against this limit, and the
+    # default of 4096 is too small for inkling-2-mini (chapter 1).
+    max_completion_tokens: 16384

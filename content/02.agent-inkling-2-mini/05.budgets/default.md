@@ -9,7 +9,7 @@ learn:
   - The four budget flags, and values that suit a local model
   - Why --max-steps 3 allowed six tool calls
   - The forced summary as a planning tool
-  - How --resume continued a killed session with one read instead of three
+  - How --resume continued a killed session with no new reads
 menu:
   order: 5
 ---
@@ -23,10 +23,11 @@ A session stops at the first budget that runs out:
 | `--max-steps` | 25 | 8 to 12 | Tool calls |
 | `--max-tokens` | 200000 | default | All tokens of the session |
 | `--max-seconds` | 900 | 300 | Wall-clock time, including the time that you take to reply |
-| `--max-completion-tokens` | 4096 | **16384** | Tokens for each model answer, thinking included (see [chapter 1](/agent-inkling-2-mini/setup)) |
+| `--max-completion-tokens` | the config, or 4096 | **16384**, in the config | Tokens for each model answer, thinking included (see [chapter 1](/agent-inkling-2-mini/setup)) |
 
-The time budget also limits an approval prompt. If you do not reply before
-the time runs out, the agent denies the paused call.
+The time budget stops a turn that still runs, and keeps the text that the
+model wrote until then. It also limits an approval prompt: if you do not
+reply before the time runs out, the agent denies the paused call.
 
 ## A large goal on a small budget
 
@@ -34,36 +35,39 @@ This goal asks for work on five pages. The step budget allows three tool
 calls:
 
 ```agent
-#! inkling-2-mini · --max-steps 3 | 49.1 s | 6 calls | +a complete plan
-$ accent agent "Fix every page under /playground: the spelling, the heading case, and each fact that disagrees with /playground/pricing. Call update_body with dry_run set to false. Do not preview." --max-steps 3 --max-seconds 300 --max-completion-tokens 16384
+#! inkling-2-mini · --max-steps 3 | 32.4 s | 6 calls | +a complete plan
+$ accent agent "Fix every page under /playground: the spelling, the heading case, and each fact that disagrees with /playground/pricing." --max-steps 3 --max-seconds 300
 [tool] list_pages
 [tool] get_page
 [tool] get_page
 [tool] get_page
 [tool] get_page
 [tool] get_page
-**Status: exploration done, no edits made yet.** Budget was reached before any `update_body` calls could be made, so nothing has been written to the site. Here's the full picture.
+# 27 seconds with no output: the summary turn is not streamed
+Budget is reached, so here's where things stand. **No edits have been made yet** — I've only read the pages. Nothing has been written or published.
 
-**Accomplished**
-- Listed all pages under /playground and read each one (pricing, playground, faq, release-notes, team).
-- Identified the issues against /playground/pricing as the source of truth.
-
-**Planned fixes (not yet applied)**
-
-- **FAQ** (/playground/faq) — fact errors vs. pricing:
-  - "Free plan includes 5 notebooks" → 3 notebooks
-  - "Pro costs $8 per month" → $6 per month (the "$80 per year" figure is not confirmed by pricing and is inconsistent with $6/month — would drop it and flag it)
-  - "Offline sync works on up to 3 devices on the Pro plan" → up to 5 devices
-- **Release notes** (/playground/release-notes):
-  - Spelling: recieved→received, availible→available, Seperate→Separate, occured→occurred, teh→the, accomodate→accommodate
-  - Heading case: "## Bug Fixes"→"## Bug fixes", "## known issues"→"## Known issues" (normalize with "New features")
+## What I did
+Read all five pages under /playground and took /playground/pricing as the source of truth:
 …
-**Remaining**
-- Apply the FAQ and release-notes fixes via `update_body` with `dry_run: false` (and confirm nothing else needs touching). No previews were requested or run.
-[done] **Status: exploration done, no edits made yet.** Budget was reached before any `update_body` calls could be made, so nothing has been written to the site. Here's the full picture.
+## What remains (findings to fix)
+
+**/playground/faq** — needs the most work:
+- Spelling: none apparent, but facts disagree with pricing:
+  - "Free plan includes 5 notebooks" → should be **3**
+  - "Pro costs $8 per month, or $80 per year" → should be **$6 per month** (drop the unverified $80/year figure)
+  - "Offline sync works on up to 3 devices on Pro" → should be **up to 5**
+  - Version history (30 days Pro / 1 year Team) and "share a notebook on Team" — both match pricing, leave alone
+
+**/playground/release-notes** — spelling and heading case:
+- "recieved" → "received"; "availible" → "available"; "Seperate" → "Separate"; "occured" → "occurred"; "teh" → "the"; "accomodate" → "accommodate"
+- Headings: "## Bug Fixes" → "Bug fixes"; "## known issues" → "Known issues"
+…
+## Remaining
+Apply the fixes above (spelling + heading case + the three fact corrections in FAQ), then re-read the pages to verify. Note that writes above the draft line pause for operator approval, so edits will need confirmation before they land.
+[done]
 ```
 
-Two lessons from this run:
+Three lessons from this run:
 
 - **A turn always finishes.** The agent checks the step budget between
   turns, not between calls. The model asked for five pages in one turn, so
@@ -71,6 +75,9 @@ Two lessons from this run:
 - **The end of a budget is a summary.** When a budget runs out, the agent
   asks the model to summarize what it did and what remains. Here the
   summary is a correct plan, made with reads only.
+- **The summary comes all at once.** Each other turn is a stream, but the
+  summary turn is not. The session showed nothing for 27 seconds, and then
+  the whole plan.
 
 > [!TIP]
 > Use a tiny step budget as a planning mode: `--max-steps 2` on a large
@@ -90,47 +97,55 @@ accent agent "…" --session-log logs/faq-facts.jsonl
 Then ask the log what happened:
 
 ```bash
-jq -c 'select(.call) | {tool: .call.name, url: .call.arguments.url}' logs/faq-facts.jsonl
+jq -c 'select(.call) | {tool: .call.name, url: .call.arguments.url, denied: .message.content}' logs/faq-facts.jsonl
 ```
 
-This query is how [chapter 3](/agent-inkling-2-mini/first-edit) found the four
-approved dry runs.
-
-> [!WARNING]
-> The log format is not stable yet. A later release can change it. Use it
-> to inspect a session, not as a permanent record.
+[Chapter 4](/agent-inkling-2-mini/steer-and-deny) used this query to show the
+denied calls. From 0.30 on, the records of the messages and their tool
+calls keep their form, so a script that reads the log keeps working after
+an upgrade.
 
 ## Resume a killed session
 
-The recording stopped a read-only audit with `SIGKILL` after the second
-tool call. Then it ran the same goal again with `--resume` and the same
-log:
+The recording stopped a read-only audit with `SIGKILL` after the reads.
+Then it ran the same goal again with `--resume` and the same log:
 
 ```agent
-#! inkling-2-mini · killed after two calls | !SIGKILL
-$ accent agent "Compare /playground/pricing, /playground/faq and /playground/release-notes. List every fact on which two pages disagree. Do not edit anything." --session-log audit.jsonl --max-steps 10 --max-completion-tokens 16384
+#! inkling-2-mini · killed after the reads | 2.9 s | !SIGKILL
+$ accent agent "Compare /playground/pricing, /playground/faq and /playground/release-notes. List every fact on which two pages disagree. Do not edit anything." --session-log audit.jsonl --max-steps 10
 [tool] get_page
 [tool] get_page
-# killed with SIGKILL after the second tool call
+[tool] get_page
+# killed with SIGKILL after the third tool call
 ```
 
 ```agent
-#! inkling-2-mini · --resume | 39 s | 1 read instead of 3 | +full answer
-$ accent agent "Compare /playground/pricing, /playground/faq and /playground/release-notes. List every fact on which two pages disagree. Do not edit anything." --session-log audit.jsonl --resume --max-steps 10 --max-completion-tokens 16384
-[resume] restored 2 messages from audit.jsonl
-[tool] get_page
-I compared the three pages (no edits made). Here are the facts where two pages disagree:
+#! inkling-2-mini · --resume | 41.7 s | 0 new reads | +full answer
+$ accent agent "Compare /playground/pricing, /playground/faq and /playground/release-notes. List every fact on which two pages disagree. Do not edit anything." --session-log audit.jsonl --resume --max-steps 10
+[resume] restored 4 messages from audit.jsonl
+Here's the comparison. No edits made.
+
+## Facts on which the three pages disagree
+
+| Fact | /playground/pricing | /playground/faq | /playground/release-notes |
+|---|---|---|---|
+| Free plan notebooks | 3 | 5 | (not stated) |
+| Pro monthly price | $6 per month | $8 per month (or $80/year) | (not stated) |
+| Pro device limit (offline sync) | Up to 5 devices | Up to 3 devices | Up to 5 devices |
 …
-**Secondary tension (not a clean numeric contradiction):**
-- Release notes state offline sync is brought to **every plan** and works on **up to 5 devices**, while Pricing says the Free plan allows only **1 device**. If the release notes' 5-device limit applied to the Free plan, that would contradict the Free plan's 1-device cap — worth flagging, though the release note may simply be describing the Pro/Team behavior.
-…
-[done] I compared the three pages (no edits made). Here are the facts where two pages disagree:
+## One ambiguity worth flagging (not a hard disagreement)
+
+The release notes say "Offline sync works on up to 5 devices" without qualification. Read globally, that would conflict with pricing's Free plan (1 device); read as the Pro limit, it matches pricing and conflicts with the FAQ's "3 devices." I'd treat the FAQ's 3-device figure as the outlier against both the pricing page and the release notes.
+
+Also, as an internal note (not a cross-page conflict): the FAQ's own figures are inconsistent — $8/month implies $96/year, not $80/year.
+[done]
 ```
 
-The log already held the pricing page and the FAQ. The resumed session read
-only the release notes, and then answered. It also flagged a problem that
-no other run reported: the release notes say "up to 5 devices" with no
-plan, but the Free plan allows 1.
+The four messages are the turn with the three calls and their three
+results. The resumed session read nothing again and answered at once. It
+also found two problems that the goal did not ask for: the release notes
+give no plan for "up to 5 devices", and $80 a year does not match $8 a
+month.
 
 Rules for `--resume`:
 
@@ -139,3 +154,7 @@ Rules for `--resume`:
   used still count.
 - Without `--resume`, a new session starts from nothing, and appends to the
   same log.
+- A kill in the middle of a turn leaves calls with no result in the log.
+  In a test, Ollama accepted such a history, and the model read the
+  missing pages again. A hosted provider can refuse it (see
+  [chapter 8](/agent-inkling-2-mini/limits)).

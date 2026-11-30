@@ -32,8 +32,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  # The site is built with this version. The recordings in the guide
-  # were made with v0.29.0 and are not yet updated for 0.30.
+  # The recordings in the guide were made with this version. Change it
+  # together with the recordings.
   ACCENT_VERSION: v0.30.0-rc.1
 
 jobs:

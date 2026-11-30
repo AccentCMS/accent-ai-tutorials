@@ -4,11 +4,11 @@ nav_title: accent agent with inkling-2-mini
 template: guide
 headline: Edit your site with inkling-2-mini. Stay in control.
 highlight: inkling-2-mini
-lead: A hands-on tutorial for accent agent with inkling-2-mini through Ollama. Ask before you edit, approve with care, and script the boring parts. Every session on these pages ran on this site.
+lead: A hands-on tutorial for accent agent with inkling-2-mini through Ollama. Ask before you edit, read each diff before you approve it, and script the boring parts. Every session on these pages ran on this site.
 guide: 1
-sessions: 14
+sessions: 16
 stack:
-  - accent 0.29
+  - accent 0.30
   - Ollama
   - inkling-2-mini
 menu:
@@ -17,15 +17,15 @@ menu:
 
 ## What you need
 
-You need `accent` 0.29 or later, [Ollama](https://ollama.com), and a model
+You need `accent` 0.30 or later, [Ollama](https://ollama.com), and a model
 that can call tools. The examples use `inkling-2-mini`. Chapter 1 compares it
 with `gemma4:31b-it-q8_0`.
 
 ## How a session works
 
-You give `accent agent` a goal. The agent sends the goal and four tool
+You give `accent agent` a goal. The agent sends the goal and five tool
 descriptions to the model. The model calls tools to read pages. When it
-wants to write, the session stops and waits for you.
+wants to write, the session shows you the diff of the write and waits.
 
 ```mermaid
 sequenceDiagram
@@ -40,26 +40,26 @@ sequenceDiagram
     alt read: list_pages, get_page, get_computed
       Agent->>Site: read
       Site-->>Agent: page data
-    else write: update_body
-      Agent->>You: approval needed
+    else write: update_body, update_frontmatter
+      Agent->>You: approval needed, with the diff
       You-->>Agent: approve, deny, or new text
       Agent->>Site: write (only after approve)
     end
   end
-  Agent->>You: done, with the final answer
+  Agent->>You: the final answer, then done
 ```
 
 The session ends when the model answers without a tool call, or when a
 budget runs out. Then you look at `git diff`.
 
-## Five rules from fourteen sessions
+## Five rules from sixteen sessions
 
 <ol class="rules">
-<li><strong>Put the site under git before the first session.</strong> The CLI does not show what you approve. <code>git diff</code> is your preview and <code>git restore</code> is your undo.</li>
+<li><strong>Put the site under git before the first session.</strong> The prompt shows each write, but <code>git diff</code> shows the whole session in one place, and <code>git restore</code> is your undo.</li>
 <li><strong>Ask before you edit.</strong> A read-only goal never asks for approval and finds real problems. <a href="/agent-inkling-2-mini/read-only/">Chapter 2</a></li>
-<li><strong>Tell a local model not to preview.</strong> One sentence in the goal took an edit from five prompts and no write to one prompt and a correct write. <a href="/agent-inkling-2-mini/first-edit/">Chapter 3</a></li>
-<li><strong>Raise <code>--max-completion-tokens</code> for a thinking model.</strong> At the default 4096, inkling once thought until the limit and answered with nothing. <a href="/agent-inkling-2-mini/setup/">Chapter 1</a></li>
-<li><strong>Trust the diff, not the summary.</strong> On a page with a named section, the agent deleted the section and then wrote "nothing else was changed". <a href="/agent-inkling-2-mini/limits/">Chapter 8</a></li>
+<li><strong>Read the diff at the prompt.</strong> In one recording the model fixed a word that the goal did not ask for. The answer did not say so. The diff did. <a href="/agent-inkling-2-mini/steer-and-deny/">Chapter 4</a></li>
+<li><strong>Set <code>max_completion_tokens: 16384</code> for a thinking model.</strong> At the default 4096, inkling thought until the limit and wrote no answer. <a href="/agent-inkling-2-mini/setup/">Chapter 1</a></li>
+<li><strong>Trust the diff, not the summary.</strong> Asked for a better lead, the agent rewrote the first paragraph of the body instead of the <code>lead</code> field. <a href="/agent-inkling-2-mini/goals/">Chapter 6</a></li>
 </ol>
 
 ## Use this site as your workbench
@@ -75,7 +75,7 @@ accent serve --no-tls
 
 ```bash
 # Terminal 2: run the sessions from the chapters.
-accent agent "List every page under /playground. Do not edit anything." --max-completion-tokens 16384
+accent agent "List every page under /playground. Do not edit anything."
 ```
 
 Open <http://127.0.0.1:4410/playground/release-notes> and keep it open
@@ -91,16 +91,20 @@ of real sessions. Colours show who did what:
 #! how to read a session | time | +a good result | !a bad result
 $ the command that started the session
 [tool] a tool call that the agent ran
-[approval needed] the agent waits for you
+[approval needed] call call_x
+  the preview of the call: the tool, the page, and the diff
+  -a line that the write removes
+  +a line that the write adds
+[approval needed] reply with: approve call_x  |  deny call_x <reason>
 what you typed
-deny call_x what you typed, when it was a denial
 The model's text.
-[done] the session ended
+[done]
 # a note from this guide, not terminal output
 …
 ```
 
-After each exercise, reset the practice pages:
+A denial that you type shows in red. After each exercise, reset the
+practice pages:
 
 ```bash
 git restore content/03.playground
@@ -108,50 +112,55 @@ git restore content/03.playground
 
 ## About the recordings
 
-- **Setup.** `accent` 0.29.0, Ollama 0.40.18, `inkling-2-mini`
+- **Setup.** `accent` 0.30.0-rc.1, Ollama 0.40.19, `inkling-2-mini`
   (26.4B, nvfp4, thinking on by default), on an Apple Silicon Mac with 96 GB.
-  The recordings were made on 2026-11-27.
-- **What is real.** The tool lines, the prompts, the replies, the answers,
-  the times, and the diffs are copied from the recordings. The recording
-  also gave a `--session-log` path, which the transcripts leave out. A
-  local path in an output shows as `/path/to/accent-ai-tutorials`.
-- **What is shortened.** The CLI prints each final answer three times (a
-  known bug, see [chapter 8](/agent-inkling-2-mini/limits)). The transcripts show it
-  once. A `…` line marks text left out of a long answer.
+  The recordings were made on 2026-11-30.
+- **What is real.** The tool lines, the prompts, the diffs, the replies,
+  the answers and the times are copied from the recordings. The recording
+  also gave a `--session-log` path and a local endpoint, which the
+  transcripts leave out. A local path in an output shows as
+  `/path/to/accent-ai-tutorials`.
+- **What is shortened.** Each session starts with a log line about the
+  content index on stderr. The transcripts leave it out. A `…` line marks
+  text left out of a long diff or answer.
 - **Your results will differ.** A model does not give the same answer
   twice. The times depend on your machine.
 
 ---section: stats---
 
 <div class="stats">
-<div class="stat"><b>14</b><span>real sessions with inkling-2-mini, recorded for this guide</span></div>
-<div class="stat"><b>40.5 s</b><span>to find every contradiction across three pages</span></div>
-<div class="stat"><b>5 → 1</b><span>approval prompts for one edit, with one sentence in the goal</span></div>
+<div class="stat"><b>16</b><span>real sessions with inkling-2-mini, recorded for this guide</span></div>
+<div class="stat"><b>20.2 s</b><span>to find every contradiction across three pages</span></div>
+<div class="stat"><b>1</b><span>prompt for six spelling fixes, with the full diff</span></div>
 <div class="stat"><b>0</b><span>bytes written when stdin is <code>/dev/null</code></span></div>
 </div>
 
 ---section: hero---
 
 ```agent
-#! inkling-2-mini · read-only audit | 40.5 s | +0 writes
-$ accent agent "Compare /playground/pricing, /playground/faq and /playground/release-notes. List every fact on which two pages disagree. For each one, quote the sentence from each page. Do not edit anything." --max-completion-tokens 16384
+#! inkling-2-mini · read-only audit | 20.2 s | +0 writes
+$ accent agent "Compare /playground/pricing, /playground/faq and /playground/release-notes. List every fact on which two pages disagree. For each one, quote the sentence from each page. Do not edit anything."
 [tool] get_page
 [tool] get_page
 [tool] get_page
-I compared the three pages. Here are the facts on which any two pages disagree (quotes are verbatim):
+I compared the three pages. Here are the factual disagreements (quotes from each page):
 
-**1. Free plan notebook count**
-- /playground/pricing: "- 3 notebooks" (under "## Free")
-- /playground/faq: "The Free plan includes 5 notebooks."
+**1. Free plan notebooks**
+- Pricing (/playground/pricing): "3 notebooks" (under "## Free")
+- FAQ (/playground/faq): "The Free plan includes 5 notebooks."
 
-**2. Pro monthly price**
-- /playground/pricing: "## Pro: $6 per month"
-- /playground/faq: "Pro costs $8 per month, or $80 per year."
+(Release notes make no claim about Free plan notebooks.)
 
-**3. Device limit on the Pro plan / offline sync device count**
-- /playground/pricing: "- Up to 5 devices" (under "## Pro")
-- /playground/faq: "Offline sync works on up to 3 devices on the Pro plan."
-- /playground/release-notes: "Offline sync works on up to 5 devices."
+**2. Pro plan price**
+- Pricing (/playground/pricing): "## Pro: $6 per month"
+- FAQ (/playground/faq): "Pro costs $8 per month, or $80 per year."
+
+(Release notes make no claim about price.)
+
+**3. Offline sync device limit**
+- Pricing (/playground/pricing): "Up to 5 devices" (under Pro)
+- FAQ (/playground/faq): "Offline sync works on up to 3 devices on the Pro plan."
+- Release notes (/playground/release-notes): "Offline sync works on up to 5 devices."
 …
-No edits were made.
+[done]
 ```
