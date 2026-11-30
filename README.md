@@ -58,8 +58,8 @@ another model.
 3. Run the sessions for real against `/playground`, and copy them into
    `agent` blocks (see below). Name the versions in the tutorial.
 
-The home page, the chapter sidebar, the pager and the counts come from the
-directory layout. Nothing else needs a change.
+The home page, the chapter sidebar, the breadcrumb, the pager and the
+counts come from the directory layout. Nothing else needs a change.
 
 The branch `agent/faq-facts` is a real agent edit, recorded with 0.29. Chapter 7 makes the same edit on a branch of that name.
 

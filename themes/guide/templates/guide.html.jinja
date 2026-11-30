@@ -6,11 +6,20 @@
     headline) and `stats` (above the chapter list). -#}
 {% from "partials/highlight.html.jinja" import mark %}
 {% block content %}
-{% set chapters = pages | selectattr("url", "startingwith", page.url ~ "/") | sort(attribute="custom.chapter") %}
-{% set sheet = chapters | selectattr("url", "endingwith", "/cheat-sheet") | first %}
+{#- The prefix is the URL without its slashes at the ends, so the list
+    works with each `site.trailing_slash`. -#}
+{% set prefix = "/" ~ (page.url | trim("/")) ~ "/" %}
+{% set chapters = pages | selectattr("url", "startingwith", prefix) | rejectattr("url", "equalto", page.url) | sort(attribute="custom.chapter") %}
+{% set sheet = (chapters | selectattr("url", "endingwith", "/cheat-sheet") | first) or (chapters | selectattr("url", "endingwith", "/cheat-sheet/") | first) %}
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="{{ url('/home') }}">Tutorials</a></li>
+          <li aria-current="page">{{ page.nav_title or page.title }}</li>
+        </ol>
+      </nav>
       <p class="eyebrow">{% if page.custom.guide %}Tutorial {{ page.custom.guide }} · {% endif %}{{ chapters | length }} chapters{% if page.custom.sessions %} · {{ page.custom.sessions }} real sessions{% endif %}</p>
       {#- `highlight:` names a word to keep on one line: brand red in the
           headline, plain in the lead. -#}
