@@ -5,7 +5,8 @@
 //   #! title | stat | +good stat | !bad stat   the window title bar (first line only)
 //   $ command \                                a command (continues while a line ends in \)
 //   [tool] / [approval needed] / [done]        the lines that accent agent prints
-//   the line after [approval needed]           what you type (approve, deny, or steering)
+//   indented lines after [approval needed] call  the preview of the call: a diff
+//   the line after [approval needed] reply with  what you type (approve, deny, or steering)
 //   # text                                     a note from the guide, not terminal output
 //   …                                          lines left out of a long answer
 (function () {
@@ -22,6 +23,19 @@
     s.appendChild(span('tag', tag));
     s.appendChild(document.createTextNode(rest));
     return s;
+  }
+
+  // One line of the approval preview. The lines keep their indent; a diff
+  // line is coloured by its first character after the indent.
+  function previewLine(line, first) {
+    var body = line.slice(2);
+    if (body.trim() === '…' || body.trim() === '...') return span('ln ln-cut', '· · ·');
+    var cls = 'ln ln-preview';
+    if (first || /^(file|lines): /.test(body) || /^(set|remove) /.test(body) || /^(\+\+\+|---) /.test(body)) cls += ' meta';
+    else if (body.indexOf('@@') === 0) cls += ' hunk';
+    else if (body.charAt(0) === '+') cls += ' add';
+    else if (body.charAt(0) === '-') cls += ' del';
+    return span(cls, line);
   }
 
   function copyButton(pre, getText) {
@@ -54,9 +68,15 @@
     var commands = [];
     var inCmd = false;
     var expectReply = false;
+    var inPreview = false;
+    var firstPreview = false;
     lines.forEach(function (line) {
       var el;
-      if (inCmd || line.indexOf('$ ') === 0) {
+      if (inPreview && line.indexOf('  ') !== 0) inPreview = false;
+      if (inPreview) {
+        el = previewLine(line, firstPreview);
+        firstPreview = false;
+      } else if (inCmd || line.indexOf('$ ') === 0) {
         el = document.createElement('span');
         el.className = 'ln ln-cmd';
         if (!inCmd) {
@@ -74,7 +94,10 @@
         el = tagged('ln-tool', '[tool]', line.slice(6));
       } else if (line.indexOf('[approval needed]') === 0) {
         el = tagged('ln-pause', '[approval needed]', line.slice(17));
-        expectReply = true;
+        // 0.30 prints `call <id>` and the preview first, then the line
+        // with the replies. Older transcripts have only the reply line.
+        expectReply = line.indexOf('reply with:') !== -1;
+        inPreview = firstPreview = !expectReply;
       } else if (line.indexOf('[question]') === 0) {
         el = tagged('ln-pause', '[question]', line.slice(10));
         expectReply = true;
