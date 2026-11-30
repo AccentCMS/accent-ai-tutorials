@@ -56,10 +56,10 @@ budget runs out. Then you look at `git diff`.
 
 <ol class="rules">
 <li><strong>Put the site under git before the first session.</strong> The CLI does not show what you approve. <code>git diff</code> is your preview and <code>git restore</code> is your undo.</li>
-<li><strong>Ask before you edit.</strong> A read-only goal never asks for approval and finds real problems. <a href="/agent-inkling-2-mini/read-only">Chapter 2</a></li>
-<li><strong>Tell a local model not to preview.</strong> One sentence in the goal took an edit from five prompts and no write to one prompt and a correct write. <a href="/agent-inkling-2-mini/first-edit">Chapter 3</a></li>
-<li><strong>Raise <code>--max-completion-tokens</code> for a thinking model.</strong> At the default 4096, inkling once thought until the limit and answered with nothing. <a href="/agent-inkling-2-mini/setup">Chapter 1</a></li>
-<li><strong>Trust the diff, not the summary.</strong> On a page with a named section, the agent deleted the section and then wrote "nothing else was changed". <a href="/agent-inkling-2-mini/limits">Chapter 8</a></li>
+<li><strong>Ask before you edit.</strong> A read-only goal never asks for approval and finds real problems. <a href="/agent-inkling-2-mini/read-only/">Chapter 2</a></li>
+<li><strong>Tell a local model not to preview.</strong> One sentence in the goal took an edit from five prompts and no write to one prompt and a correct write. <a href="/agent-inkling-2-mini/first-edit/">Chapter 3</a></li>
+<li><strong>Raise <code>--max-completion-tokens</code> for a thinking model.</strong> At the default 4096, inkling once thought until the limit and answered with nothing. <a href="/agent-inkling-2-mini/setup/">Chapter 1</a></li>
+<li><strong>Trust the diff, not the summary.</strong> On a page with a named section, the agent deleted the section and then wrote "nothing else was changed". <a href="/agent-inkling-2-mini/limits/">Chapter 8</a></li>
 </ol>
 
 ## Use this site as your workbench
