@@ -182,7 +182,7 @@ Left as-is: the "$80 per year" figure (pricing doesn't state an annual price, so
 ```
 
 The three facts are correct, and `git diff main` has the same three lines
-as the prompt. One detail is for the reviewer:
+as the prompt. Two details are for the reviewer:
 
 - **The answer points at a new problem, but does not see it.** The model
   left "$80 per year" because the pricing page has no yearly price. The
@@ -190,6 +190,8 @@ as the prompt. One detail is for the reviewer:
   than the monthly one. A human must catch that. The resumed audit in
   [chapter 5](/agent-inkling-2-mini/budgets) saw that $80 did not match $8 a
   month, but no run saw the new problem.
+- **The branch is real.** This repository has it:
+  `git diff origin/main origin/agent/faq-facts` shows the three lines.
 
 Merge the branch when the diff is right. Delete it when it is not:
 
