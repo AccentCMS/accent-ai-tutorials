@@ -7,7 +7,7 @@ minutes: 12
 lead: accent agent is a normal command. It reads stdin, writes stdout and stderr, and exits. Three patterns turn it into a tool for the boring parts.
 learn:
   - Which stream carries which line
-  - A pipe from the agent into update-frontmatter, in 4 seconds
+  - A pipe from the agent into update-frontmatter, in 6 seconds
   - Safe mode with </dev/null, where every write is denied
   - Agent work on a git branch, reviewed as one diff
 menu:
@@ -47,10 +47,10 @@ case "$LEAD" in
 esac
 ```
 
-The recorded run took 4.1 seconds for both commands:
+The recorded run took 5.6 seconds for both commands:
 
 ```text
-changes: {"action":"set","field":"lead","new_value":"Quillby 2.4 adds offline sync on every plan, a new editor toolbar, and separate notebooks for work and home.","old_value":"What changed in Quillby 2.4."}
+changes: {"action":"set","field":"lead","new_value":"Quillby 2.4 brings offline sync on every plan, a new editor toolbar, and separate work and home notebooks.","old_value":"What changed in Quillby 2.4."}
 file_path: /path/to/accent-ai-tutorials/content/03.playground/01.release-notes/default.md
 unchanged: false
 url: /playground/release-notes
@@ -60,7 +60,7 @@ written: true
 ```diff
  author: Release team
 -lead: What changed in Quillby 2.4.
-+lead: Quillby 2.4 adds offline sync on every plan, a new editor toolbar, and separate notebooks for work and home.
++lead: Quillby 2.4 brings offline sync on every plan, a new editor toolbar, and separate work and home notebooks.
  ---
 ```
 
@@ -86,10 +86,10 @@ write as soon as the model asks for it. This recording asked for an edit
 on purpose:
 
 ```agent
-#! inkling-2-mini · stdin from /dev/null | 13.9 s | 1 write denied | +0 bytes written
+#! inkling-2-mini · stdin from /dev/null | 15.3 s | 1 write denied | +0 bytes written
 $ accent agent "Fix the spelling mistakes in /playground/release-notes. Change nothing else." --max-steps 6 </dev/null
 [tool] get_page
-[approval needed] call call_08pevtwm
+[approval needed] call call_6hkfmww6
   update_body /playground/release-notes
   file: /path/to/accent-ai-tutorials/content/03.playground/01.release-notes/default.md
   lines: 6 removed, 6 added
@@ -103,8 +103,10 @@ $ accent agent "Fix the spelling mistakes in /playground/release-notes. Change n
   +editor toolbar, and more than thirty bug fixes. We received hundreds of
    requests for these features, so thank you for the feedback.
   …
-[approval needed] reply with: approve call_08pevtwm  |  deny call_08pevtwm <reason>
-I found the spelling mistakes in `/playground/release-notes`, but the edit did not go through — the write was denied ("user channel closed"), so the page is unchanged. Here's what's wrong in the current body, so you can apply it once the channel is back:
+[approval needed] reply with: approve call_6hkfmww6  |  deny call_6hkfmww6 <reason>
+The edit didn't go through — the write was denied ("user channel closed"), so nothing was changed on the page. I won't try to force it through.
+
+Here's the exact fix I had prepared, in case you want to apply it or re-run me with the channel open:
 
 - "recieved" → "received"
 - "availible" → "available"
@@ -112,7 +114,8 @@ I found the spelling mistakes in `/playground/release-notes`, but the edit did n
 - "occured" → "occurred"
 - "teh" → "the"
 - "accomodate" → "accommodate"
-…
+
+Everything else in the body stays as-is — I left the headings, punctuation, and the "known issues" heading untouched.
 [done]
 # git status: no change
 ```
@@ -139,11 +142,11 @@ git diff main
 ```
 
 ```agent
-#! inkling-2-mini · approve-all on a branch | 27.6 s | 1 write | +3 facts fixed
+#! inkling-2-mini · approve-all on a branch | 20.6 s | 1 write | +3 facts fixed
 $ python3 tools/approve-all.py "Make /playground/faq agree with /playground/pricing. Change only the facts that disagree." --max-steps 8
 [tool] get_page
 [tool] get_page
-[approval needed] call call_jke755pg
+[approval needed] call call_j3gbqnjq
   update_body /playground/faq
   file: /path/to/accent-ai-tutorials/content/03.playground/03.faq/default.md
   lines: 3 removed, 3 added
@@ -168,16 +171,16 @@ $ python3 tools/approve-all.py "Make /playground/faq agree with /playground/pric
    
    ## How long does Quillby keep the version history?
    
-[approval needed] reply with: approve call_jke755pg  |  deny call_jke755pg <reason>
-approve call_jke755pg
+[approval needed] reply with: approve call_j3gbqnjq  |  deny call_j3gbqnjq <reason>
+approve call_j3gbqnjq
 [tool] update_body
-Done. I changed only the three facts in `/playground/faq` that contradicted `/playground/pricing`:
+Done. The changes to /playground/faq:
 
-- Free plan notebooks: 5 → **3** (pricing lists Free with 3 notebooks)
-- Pro price: $8/month → **$6/month** (pricing lists Pro at $6/month)
-- Offline sync devices: 3 → **5** (pricing lists Pro with up to 5 devices)
+- **Free plan notebooks:** 5 → 3 (matches pricing's Free plan)
+- **Pro price:** $8/month → $6/month (matches pricing's "Pro: $6 per month")
+- **Pro offline sync devices:** up to 3 → up to 5 (matches pricing's "Up to 5 devices")
 
-Left as-is: the "$80 per year" figure (pricing doesn't state an annual price, so it's not contradicted), the version-history durations (Pro 30 days / Team 1 year — already matches), and the "share on Team plan" answer (matches "Shared notebooks" on Team).
+Facts that already agreed were left untouched: version history (Pro 30 days, Team 1 year), sharing on the Team plan, and the "or $80 per year" figure, which pricing doesn't contradict.
 [done]
 ```
 
@@ -187,9 +190,9 @@ as the prompt. Two details are for the reviewer:
 - **The answer points at a new problem, but does not see it.** The model
   left "$80 per year" because the pricing page has no yearly price. The
   real problem is worse: 12 × $6 is $72, so the yearly plan now costs more
-  than the monthly one. A human must catch that. The resumed audit in
-  [chapter 5](/agent-inkling-2-mini/budgets) saw that $80 did not match $8 a
-  month, but no run saw the new problem.
+  than the monthly one. The resumed audit in
+  [chapter 5](/agent-inkling-2-mini/budgets) did the sum, but this session
+  did not. A reviewer must catch it.
 - **The branch is real.** This repository has it:
   `git diff origin/main origin/agent/faq-facts` shows the three lines.
 

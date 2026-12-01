@@ -57,9 +57,9 @@ budget runs out. Then you look at `git diff`.
 <ol class="rules">
 <li><strong>Put the site under git before the first session.</strong> The prompt shows each write, but <code>git diff</code> shows the whole session in one place, and <code>git restore</code> is your undo.</li>
 <li><strong>Ask before you edit.</strong> A read-only goal never asks for approval and finds real problems. <a href="/agent-inkling-2-mini/read-only/">Chapter 2</a></li>
-<li><strong>Read the diff at the prompt.</strong> In one recording the model fixed a word that the goal did not ask for. The answer did not say so. The diff did. <a href="/agent-inkling-2-mini/steer-and-deny/">Chapter 4</a></li>
+<li><strong>Read the diff at the prompt.</strong> The prompt shows each write before it happens. For six spelling fixes it said <code>6 removed, 6 added</code>, and each pair differed by one word. <a href="/agent-inkling-2-mini/first-edit/">Chapter 3</a></li>
 <li><strong>Set <code>max_completion_tokens: 16384</code> for a thinking model.</strong> At the default 4096, inkling thought until the limit and wrote no answer. <a href="/agent-inkling-2-mini/setup/">Chapter 1</a></li>
-<li><strong>Trust the diff, not the summary.</strong> Asked for a better lead, the agent rewrote the first paragraph of the body instead of the <code>lead</code> field. <a href="/agent-inkling-2-mini/goals/">Chapter 6</a></li>
+<li><strong>Trust the diff, not the summary.</strong> After a denial, the model deleted a sentence. The answer said that everything else was unchanged, which was true, and did not name the sentence. The diff did. <a href="/agent-inkling-2-mini/steer-and-deny/">Chapter 4</a></li>
 </ol>
 
 ## Use this site as your workbench
@@ -112,9 +112,9 @@ git restore content/03.playground
 
 ## About the recordings
 
-- **Setup.** `accent` 0.30.0-rc.1, Ollama 0.40.19, `inkling-2-mini`
+- **Setup.** `accent` 0.30.0-rc.2, Ollama 0.40.19, `inkling-2-mini`
   (26.4B, nvfp4, thinking on by default), on an Apple Silicon Mac with 96 GB.
-  The recordings were made on 2026-11-30.
+  The recordings were made on 2026-12-01.
 - **What is real.** The tool lines, the prompts, the diffs, the replies,
   the answers and the times are copied from the recordings. The recording
   also gave a `--session-log` path and a local endpoint, which the
@@ -130,7 +130,7 @@ git restore content/03.playground
 
 <div class="stats">
 <div class="stat"><b>16</b><span>real sessions with inkling-2-mini, recorded for this guide</span></div>
-<div class="stat"><b>20.2 s</b><span>to find every contradiction across three pages</span></div>
+<div class="stat"><b>41.2 s</b><span>to find every contradiction across three pages</span></div>
 <div class="stat"><b>1</b><span>prompt for six spelling fixes, with the full diff</span></div>
 <div class="stat"><b>0</b><span>bytes written when stdin is <code>/dev/null</code></span></div>
 </div>
@@ -138,29 +138,25 @@ git restore content/03.playground
 ---section: hero---
 
 ```agent
-#! inkling-2-mini · read-only audit | 20.2 s | +0 writes
+#! inkling-2-mini · read-only audit | 41.2 s | +0 writes
 $ accent agent "Compare /playground/pricing, /playground/faq and /playground/release-notes. List every fact on which two pages disagree. For each one, quote the sentence from each page. Do not edit anything."
 [tool] get_page
 [tool] get_page
 [tool] get_page
-I compared the three pages. Here are the factual disagreements (quotes from each page):
+Here is the comparison of the three pages. Note that the Pricing page uses bullet lists rather than full sentences, so its quotes are the bullet lines/headers.
 
-**1. Free plan notebooks**
-- Pricing (/playground/pricing): "3 notebooks" (under "## Free")
+**Disagreement 1 — Free plan notebook count**
+- Pricing (/playground/pricing): "## Free" → "- 3 notebooks"
 - FAQ (/playground/faq): "The Free plan includes 5 notebooks."
 
-(Release notes make no claim about Free plan notebooks.)
+**Disagreement 2 — Pro price**
+- Pricing: "## Pro: $6 per month"
+- FAQ: "Pro costs $8 per month, or $80 per year."
 
-**2. Pro plan price**
-- Pricing (/playground/pricing): "## Pro: $6 per month"
-- FAQ (/playground/faq): "Pro costs $8 per month, or $80 per year."
-
-(Release notes make no claim about price.)
-
-**3. Offline sync device limit**
-- Pricing (/playground/pricing): "Up to 5 devices" (under Pro)
-- FAQ (/playground/faq): "Offline sync works on up to 3 devices on the Pro plan."
-- Release notes (/playground/release-notes): "Offline sync works on up to 5 devices."
+**Disagreement 3 — device limit for Pro / offline sync**
+- Pricing: "## Pro: $6 per month" → "- Up to 5 devices"
+- FAQ: "Offline sync works on up to 3 devices on the Pro plan."
+- Release notes: "Offline sync works on up to 5 devices."
 …
 [done]
 ```

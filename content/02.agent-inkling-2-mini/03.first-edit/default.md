@@ -20,10 +20,10 @@ The release notes contain six spelling mistakes. The goal is short and
 clear:
 
 ```agent
-#! inkling-2-mini · spelling fix | 16.2 s | 1 prompt | +6 fixes written
+#! inkling-2-mini · spelling fix | 14.0 s | 1 prompt | +6 fixes written
 $ accent agent "Fix the spelling mistakes in /playground/release-notes. Change nothing else." --max-steps 10 --max-seconds 300
 [tool] get_page
-[approval needed] call call_8zov6z65
+[approval needed] call call_6rc4kf9f
   update_body /playground/release-notes
   file: /path/to/accent-ai-tutorials/content/03.playground/01.release-notes/default.md
   lines: 6 removed, 6 added
@@ -61,19 +61,19 @@ $ accent agent "Fix the spelling mistakes in /playground/release-notes. Change n
   -- On some Android tablets, the toolbar does not accomodate the screen width.
   +- On some Android tablets, the toolbar does not accommodate the screen width.
      A fix is planned for 2.4.1.
-[approval needed] reply with: approve call_8zov6z65  |  deny call_8zov6z65 <reason>
-approve call_8zov6z65
+[approval needed] reply with: approve call_6rc4kf9f  |  deny call_6rc4kf9f <reason>
+approve call_6rc4kf9f
 [tool] update_body
-Fixed the spelling mistakes in /playground/release-notes. Changes made:
+Fixed the spelling mistakes in `/playground/release-notes`:
 
-- "recieved" → "received"
-- "availible" → "available"
-- "Seperate" → "Separate"
-- "occured" → "occurred"
-- "teh" → "the"
-- "accomodate" → "accommodate"
+- recieved → received
+- availible → available
+- Seperate → Separate
+- occured → occurred
+- teh → the
+- accomodate → accommodate
 
-Everything else — including the lowercase "known issues" heading and the "Bug Fixes" capitalization — was left untouched, since those are styling choices rather than spelling errors.
+Nothing else was changed (headings like "Bug Fixes" / "known issues" were left as-is).
 [done]
 ```
 
