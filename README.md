@@ -61,7 +61,8 @@ another model.
 The home page, the chapter sidebar, the breadcrumb, the pager and the
 counts come from the directory layout. Nothing else needs a change.
 
-The branch `agent/faq-facts` is a real agent edit, recorded with 0.29. Chapter 7 makes the same edit on a branch of that name.
+The branch `agent/faq-facts` is the real agent edit of chapter 7, recorded
+with 0.30.0-rc.1.
 
 ## Write a transcript
 
