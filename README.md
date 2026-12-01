@@ -11,9 +11,9 @@ tutorial runs real commands against them and shows the recorded session.
 
 | # | Tutorial | What it covers |
 |---|---|---|
-| 1 | **accent agent with inkling-2-mini** | 9 chapters, 16 recorded sessions with `inkling-2-mini` through Ollama 0.40.19 and `accent` 0.30.0-rc.1: connect a model, ask before you edit, read the diff, steer and deny, budgets and resume, goals, scripting, known limits, and a cheat sheet |
+| 1 | **accent agent with inkling-2-mini** | 9 chapters, 16 recorded sessions with `inkling-2-mini` through Ollama 0.40.19 and `accent` 0.30.0-rc.2: connect a model, ask before you edit, read the diff, steer and deny, budgets and resume, goals, scripting, known limits, and a cheat sheet |
 
-> **Status: private draft.** Tutorial 1 documents `accent` 0.30.0-rc.1.
+> **Status: private draft.** Tutorial 1 documents `accent` 0.30.0-rc.2.
 > Check it again against 0.30.0 before the site opens.
 
 ## Run it
@@ -62,7 +62,7 @@ The home page, the chapter sidebar, the breadcrumb, the pager and the
 counts come from the directory layout. Nothing else needs a change.
 
 The branch `agent/faq-facts` is the real agent edit of chapter 7, recorded
-with 0.30.0-rc.1.
+with 0.30.0-rc.2.
 
 ## Write a transcript
 
@@ -70,7 +70,7 @@ A fenced block with the language `agent` renders as a terminal window:
 
 ````text
 ```agent
-#! inkling-2-mini · read-only audit | 20.2 s | +0 writes
+#! inkling-2-mini · read-only audit | 41.2 s | +0 writes
 $ accent agent "…"
 [tool] get_page
 [approval needed] call call_x

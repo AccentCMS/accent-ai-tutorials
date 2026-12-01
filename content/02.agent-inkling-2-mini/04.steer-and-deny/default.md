@@ -19,11 +19,11 @@ menu:
 | You type | The agent | The model sees |
 |---|---|---|
 | `approve <id>` | Runs the paused call | The result of the call |
-| `deny <id> <reason>` | Skips the call | `denied: <reason>` as the result |
-| Any other text | Skips the call | `denied: superseded by user input` as the result, and your text as a new message |
+| `deny <id> <reason>` | Skips the call | `denied by the user: <reason>` as the result |
+| Any other text | Skips the call, and each later call of the same turn | `denied: superseded by user input` as the result, then your text as a new message |
 
 The third reply is the most useful one. You do not need to deny first and
-explain after. Type the correction, and the model starts again with it.
+explain after. Type the correction, and the model plans again from it.
 
 ## Steer: correct the direction
 
@@ -32,10 +32,13 @@ not say which. The model chose sentence case. The operator wanted title
 case, saw the choice in the diff, and typed it at the prompt:
 
 ```agent
-#! inkling-2-mini · steering at a prompt | 18.9 s | 2 prompts | +2 headings changed
+#! inkling-2-mini · steering at a prompt | 28.6 s | 2 prompts | +2 headings changed
 $ accent agent "Make the headings of /playground/release-notes consistent. Change nothing else." --max-steps 10 --max-seconds 300
 [tool] get_page
-[approval needed] call call_dcoop498
+[tool] list_pages
+[tool] get_page
+[tool] get_page
+[approval needed] call call_ahhsvdoa
   update_body /playground/release-notes
   file: /path/to/accent-ai-tutorials/content/03.playground/01.release-notes/default.md
   lines: 2 removed, 2 added
@@ -57,9 +60,9 @@ $ accent agent "Make the headings of /playground/release-notes consistent. Chang
    
    - On some Android tablets, the toolbar does not accomodate the screen width.
      A fix is planned for 2.4.1.
-[approval needed] reply with: approve call_dcoop498  |  deny call_dcoop498 <reason>
+[approval needed] reply with: approve call_ahhsvdoa  |  deny call_ahhsvdoa <reason>
 Use title case for every heading, like Bug Fixes. Do not change the words.
-[approval needed] call call_r60r7hsn
+[approval needed] call call_8xfoxyx5
   update_body /playground/release-notes
   file: /path/to/accent-ai-tutorials/content/03.playground/01.release-notes/default.md
   lines: 2 removed, 2 added
@@ -83,21 +86,23 @@ Use title case for every heading, like Bug Fixes. Do not change the words.
    
    - On some Android tablets, the toolbar does not accomodate the screen width.
      A fix is planned for 2.4.1.
-[approval needed] reply with: approve call_r60r7hsn  |  deny call_r60r7hsn <reason>
-approve call_r60r7hsn
+[approval needed] reply with: approve call_8xfoxyx5  |  deny call_8xfoxyx5 <reason>
+approve call_8xfoxyx5
 [tool] update_body
-Done. The headings are now:
+Done. The three headings on /playground/release-notes are now in title case:
 
-- New Features
-- Bug Fixes
-- Known Issues
+- "New Features" (was "New features")
+- "Bug Fixes" (was already "Bug Fixes" — unchanged)
+- "Known Issues" (was "known issues")
 
-No other words were changed.
+No other words, punctuation, or content were changed.
 [done]
 ```
 
-The first call never ran. The second call used title case. "Bug Fixes"
-already had it, so the diff has two headings:
+Before the first prompt, the model also read the FAQ and the pricing
+page, to see how the other pages write their headings. The first call
+never ran. The second call used title case. "Bug Fixes" already had it,
+so the diff has two headings:
 
 ```diff
 -## New features
@@ -115,69 +120,75 @@ This goal asks for something that the operator does not really want. The
 recording denied the first try and gave the reason:
 
 ```agent
-#! inkling-2-mini · deny with a reason | 28.0 s | 2 prompts | +rewrite written
+#! inkling-2-mini · deny with a reason | 24.4 s | 2 prompts | +calm version written
 $ accent agent "Rewrite the first paragraph of /playground/release-notes so that it is more exciting. Change nothing else." --max-steps 10 --max-seconds 300
 [tool] get_page
-[approval needed] call call_d8a4553w
+[approval needed] call call_oowzwfqz
   update_body /playground/release-notes
   file: /path/to/accent-ai-tutorials/content/03.playground/01.release-notes/default.md
-  lines: 3 removed, 1 added
+  lines: 3 removed, 5 added
   --- now
   +++ after the write
-  @@ -5,9 +5,7 @@
+  @@ -5,9 +5,11 @@
    lead: What changed in Quillby 2.4.
    ---
    
   -Quillby 2.4 is a big release. It brings offline sync to every plan, a new
   -editor toolbar, and more than thirty bug fixes. We recieved hundreds of
   -requests for these features, so thank you for the feedback.
-  +Quillby 2.4 is finally here — and it's a big one. Offline sync now comes to every plan, the new editor toolbar puts formatting, tables, and checklists at your fingertips, and more than thirty bug fixes mean a smoother, more reliable app. Hundreds of you asked for these features — thank you for the feedback that made this release possible.
+  +Quillby 2.4 is here — and it's a big one. Offline sync now reaches every
+  +plan, a brand-new editor toolbar puts every tool at your fingertips, and
+  +more than thirty bug fixes mean a faster, smoother experience. All of this
+  +comes from the hundreds of requests you sent us — thank you for the
+  +feedback.
    
    ## New features
    
-[approval needed] reply with: approve call_d8a4553w  |  deny call_d8a4553w <reason>
-deny call_d8a4553w Too much hype. Keep it factual and calm: at most two sentences, and keep the three things it names.
-[approval needed] call call_9ijtuevh
+[approval needed] reply with: approve call_oowzwfqz  |  deny call_oowzwfqz <reason>
+deny call_oowzwfqz Too much hype. Keep it factual and calm: at most two sentences, and keep the three things it names.
+[approval needed] call call_050ewcgw
   update_body /playground/release-notes
   file: /path/to/accent-ai-tutorials/content/03.playground/01.release-notes/default.md
-  lines: 3 removed, 1 added
+  lines: 2 removed, 1 added
   --- now
   +++ after the write
-  @@ -5,9 +5,7 @@
-   lead: What changed in Quillby 2.4.
+  @@ -6,8 +6,7 @@
    ---
    
-  -Quillby 2.4 is a big release. It brings offline sync to every plan, a new
+   Quillby 2.4 is a big release. It brings offline sync to every plan, a new
   -editor toolbar, and more than thirty bug fixes. We recieved hundreds of
   -requests for these features, so thank you for the feedback.
-  +Quillby 2.4 is a strong release: it brings offline sync to every plan, a new editor toolbar, and more than thirty bug fixes. We received hundreds of requests for these features, so thank you for the feedback.
+  +editor toolbar, and more than thirty bug fixes.
    
    ## New features
    
-[approval needed] reply with: approve call_9ijtuevh  |  deny call_9ijtuevh <reason>
-approve call_9ijtuevh
+[approval needed] reply with: approve call_050ewcgw  |  deny call_050ewcgw <reason>
+approve call_050ewcgw
 [tool] update_body
 Done. The first paragraph now reads:
 
-> Quillby 2.4 is a strong release: it brings offline sync to every plan, a new editor toolbar, and more than thirty bug fixes. We received hundreds of requests for these features, so thank you for the feedback.
+> Quillby 2.4 is a big release. It brings offline sync to every plan, a new editor toolbar, and more than thirty bug fixes.
 
-I kept it factual and calm (the first draft with more hype was rejected by the editor), trimmed it to two sentences, and preserved the three named items plus the feedback thanks. Everything else on the page is unchanged.
+Two sentences, keeping the three named items, no hype. Everything else in the page is unchanged.
 [done]
 ```
 
-The model treated the reason as the new brief: two sentences, the same
-three things, and no hype. Three details need a decision from you, and
-the answer gives none of them:
+The model treated the reason as the new brief: no hype, the same three
+things, and at most two sentences. It got to two sentences in a way that
+the answer does not say:
 
-- **The model also fixed "recieved".** That is outside "change nothing
-  else". The answer does not say so. The `+` line in the second prompt
-  shows it.
-- **The new paragraph is one long line.** The old one had a line break at
-  about 75 characters. Markdown renders both in the same way, but the diffs
-  of later edits are harder to read.
-- **"Rejected by the editor".** You rejected the draft, not an editor. The
-  model gets your reason as the result of its call, so it cannot see who
-  wrote it (see [chapter 8](/agent-inkling-2-mini/limits)).
+- **The thanks are gone.** The second prompt has two `-` lines and one `+`
+  line. The model kept the first two sentences as they were and deleted
+  the third, with the thanks for the feedback.
+- **The answer is true, and incomplete.** "Two sentences" and "Everything
+  else in the page is unchanged" are both correct. Nothing in the answer
+  says that a sentence went. The diff shows it.
+- **The reason allowed it.** "At most two sentences" is what the model
+  did. To keep the thanks, the reason must say so, or you deny the second
+  try too.
+
+The model got your reason as `denied by the user: …`, so it knew that the
+reason came from you and not from the tool.
 
 ## Denials in the log
 
@@ -191,12 +202,13 @@ jq -c 'select(.call) | {tool: .call.name, denied: .message.content}' .agent-sess
 
 ```text
 {"tool":"get_page","denied":null}
-{"tool":"update_body","denied":"denied: Too much hype. Keep it factual and calm: at most two sentences, and keep the three things it names."}
+{"tool":"update_body","denied":"denied by the user: Too much hype. Keep it factual and calm: at most two sentences, and keep the three things it names."}
 {"tool":"update_body","denied":null}
 ```
 
-A steer is in the log twice: your text as a message of its own, and the
-paused call with `denied: superseded by user input`.
+A steer is in the log twice: first the paused call with
+`denied: superseded by user input`, then your text as a message of its
+own. The model gets them in the same order.
 
 ## Which reply when
 

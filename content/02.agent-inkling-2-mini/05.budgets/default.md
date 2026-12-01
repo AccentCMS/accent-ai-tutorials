@@ -35,7 +35,7 @@ This goal asks for work on five pages. The step budget allows three tool
 calls:
 
 ```agent
-#! inkling-2-mini · --max-steps 3 | 32.4 s | 6 calls | +a complete plan
+#! inkling-2-mini · --max-steps 3 | 33.2 s | 6 calls | +a complete plan
 $ accent agent "Fix every page under /playground: the spelling, the heading case, and each fact that disagrees with /playground/pricing." --max-steps 3 --max-seconds 300
 [tool] list_pages
 [tool] get_page
@@ -43,27 +43,29 @@ $ accent agent "Fix every page under /playground: the spelling, the heading case
 [tool] get_page
 [tool] get_page
 [tool] get_page
-# 27 seconds with no output: the summary turn is not streamed
-Budget is reached, so here's where things stand. **No edits have been made yet** — I've only read the pages. Nothing has been written or published.
+# 22 seconds of thinking with no output. Then the summary streams in 7 seconds.
+Budget is reached, so I've stopped before making any edits. Here's where things stand:
 
 ## What I did
-Read all five pages under /playground and took /playground/pricing as the source of truth:
-…
-## What remains (findings to fix)
+Read all five pages under /playground (/playground, /playground/faq, /playground/release-notes, /playground/team, /playground/pricing) and cross-checked each against /playground/pricing, which is the source of truth:
+- Free: 3 notebooks, 1 device, offline sync
+- Pro: $6/month, unlimited notebooks, up to 5 devices, offline sync, 30-day version history
+- Team: $10/user/month, everything in Pro, shared notebooks, 1-year history, priority support
 
-**/playground/faq** — needs the most work:
-- Spelling: none apparent, but facts disagree with pricing:
-  - "Free plan includes 5 notebooks" → should be **3**
-  - "Pro costs $8 per month, or $80 per year" → should be **$6 per month** (drop the unverified $80/year figure)
-  - "Offline sync works on up to 3 devices on Pro" → should be **up to 5**
-  - Version history (30 days Pro / 1 year Team) and "share a notebook on Team" — both match pricing, leave alone
+## What remains (not yet edited)
 
-**/playground/release-notes** — spelling and heading case:
+**/playground/faq** — 3 factual corrections vs pricing:
+- Free plan: "5 notebooks" → 3
+- Pro cost: "$8 per month, or $80 per year" → $6/month (pricing gives no yearly figure, so the $80/yr claim should be dropped rather than invented)
+- Pro offline sync devices: "up to 3" → up to 5
+
+**/playground/release-notes** — spelling:
 - "recieved" → "received"; "availible" → "available"; "Seperate" → "Separate"; "occured" → "occurred"; "teh" → "the"; "accomodate" → "accommodate"
-- Headings: "## Bug Fixes" → "Bug fixes"; "## known issues" → "Known issues"
+- Heading case: "## Bug Fixes" → "Bug fixes"; "## known issues" → "Known issues" (to match "New features" sentence case)
+- Fact vs pricing: "Offline sync works on up to 5 devices" is unqualified; pricing ties 5 devices to Pro (Free is 1), so it should be qualified to Pro
 …
-## Remaining
-Apply the fixes above (spelling + heading case + the three fact corrections in FAQ), then re-read the pages to verify. Note that writes above the draft line pause for operator approval, so edits will need confirmation before they land.
+## Blocked on
+Finishing the edits in the remaining pages requires more budget. Once available, the fixes are mechanical: the 3 FAQ corrections, the 6 spelling fixes + 2 heading-case fixes + 1 fact qualification in release-notes, then a re-read to verify.
 [done]
 ```
 
@@ -75,9 +77,10 @@ Three lessons from this run:
 - **The end of a budget is a summary.** When a budget runs out, the agent
   asks the model to summarize what it did and what remains. Here the
   summary is a correct plan, made with reads only.
-- **The summary comes all at once.** Each other turn is a stream, but the
-  summary turn is not. The session showed nothing for 27 seconds, and then
-  the whole plan.
+- **The summary streams.** The model thought for 22 seconds with no
+  output, and then the plan came on the screen in 7 seconds, as it wrote
+  it. The summary of an exhausted time budget gets 30 seconds more, and
+  then stops with its text so far.
 
 > [!TIP]
 > Use a tiny step budget as a planning mode: `--max-steps 2` on a large
@@ -120,32 +123,30 @@ $ accent agent "Compare /playground/pricing, /playground/faq and /playground/rel
 ```
 
 ```agent
-#! inkling-2-mini · --resume | 41.7 s | 0 new reads | +full answer
+#! inkling-2-mini · --resume | 27.2 s | 0 new reads | +full answer
 $ accent agent "Compare /playground/pricing, /playground/faq and /playground/release-notes. List every fact on which two pages disagree. Do not edit anything." --session-log audit.jsonl --resume --max-steps 10
 [resume] restored 4 messages from audit.jsonl
-Here's the comparison. No edits made.
+Here are the disagreements I found across the three pages:
 
-## Facts on which the three pages disagree
+1. **Free plan notebook count** — `/playground/pricing` says the Free plan includes **3 notebooks**; `/playground/faq` says it includes **5 notebooks**. (Both agree Pro has unlimited notebooks.)
 
-| Fact | /playground/pricing | /playground/faq | /playground/release-notes |
-|---|---|---|---|
-| Free plan notebooks | 3 | 5 | (not stated) |
-| Pro monthly price | $6 per month | $8 per month (or $80/year) | (not stated) |
-| Pro device limit (offline sync) | Up to 5 devices | Up to 3 devices | Up to 5 devices |
-…
-## One ambiguity worth flagging (not a hard disagreement)
+2. **Pro monthly price** — `/playground/pricing` says Pro is **$6 per month**; `/playground/faq` says Pro is **$8 per month** (or $80 per year). Note the FAQ's $80/year figure is also inconsistent with Pricing's $6/month ($72/year), but the clearest conflict is the monthly price.
 
-The release notes say "Offline sync works on up to 5 devices" without qualification. Read globally, that would conflict with pricing's Free plan (1 device); read as the Pro limit, it matches pricing and conflicts with the FAQ's "3 devices." I'd treat the FAQ's 3-device figure as the outlier against both the pricing page and the release notes.
+3. **Offline sync device limit** — `/playground/pricing` says Pro supports **up to 5 devices**, and `/playground/release-notes` says offline sync works on **up to 5 devices**; `/playground/faq` says offline sync works on **up to 3 devices** on the Pro plan. So the FAQ disagrees with both the pricing page and the release notes.
 
-Also, as an internal note (not a cross-page conflict): the FAQ's own figures are inconsistent — $8/month implies $96/year, not $80/year.
+Everything else agrees or is simply absent from one page (not a disagreement): version history (Pro 30 days / Team 1 year, on pricing and FAQ), Team's shared notebooks (pricing and FAQ), and offline sync being available on every plan (pricing lead and release notes).
+
+One ambiguity worth flagging, not a hard contradiction: Pricing gives the Free plan a **1-device** limit while the release notes say offline sync works on up to 5 devices without specifying the plan. If "up to 5 devices" is meant to apply to all plans, it would conflict with the Free plan's 1-device limit — but as written it most plausibly refers to the Pro plan, in which case there is no conflict.
+
+Nothing was edited.
 [done]
 ```
 
 The four messages are the turn with the three calls and their three
 results. The resumed session read nothing again and answered at once. It
-also found two problems that the goal did not ask for: the release notes
-give no plan for "up to 5 devices", and $80 a year does not match $8 a
-month.
+also found two points that the goal did not ask for: $80 a year does not
+match $6 a month on the pricing page (12 × $6 is $72), and the release
+notes give no plan for "up to 5 devices".
 
 Rules for `--resume`:
 
@@ -155,6 +156,7 @@ Rules for `--resume`:
 - Without `--resume`, a new session starts from nothing, and appends to the
   same log.
 - A kill in the middle of a turn leaves calls with no result in the log.
-  In a test, Ollama accepted such a history, and the model read the
-  missing pages again. A hosted provider can refuse it (see
-  [chapter 8](/agent-inkling-2-mini/limits)).
+  The resume runs none of them. It gives each one the result "no result:
+  the session stopped before this call ended, so it may not have run",
+  and writes it to the log. In a test with a kill after the first of
+  three reads, the resumed model read the three pages again.

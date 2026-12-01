@@ -34,7 +34,7 @@ concurrency:
 env:
   # The recordings in the guide were made with this version. Change it
   # together with the recordings.
-  ACCENT_VERSION: v0.30.0-rc.1
+  ACCENT_VERSION: v0.30.0-rc.2
 
 jobs:
   build:
