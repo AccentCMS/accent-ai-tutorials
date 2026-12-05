@@ -228,6 +228,9 @@ pre:hover .copy-btn, .copy-btn:focus { opacity: 1; }
 .ln-you.deny { color: var(--term-deny); box-shadow: inset 3px 0 0 var(--term-deny); }
 .ln-you.deny::before { background: var(--term-deny); }
 .ln-done { color: var(--term-done); }
+.ln-warn { color: var(--term-deny); }
+.ln-warn .tag { font-weight: 700; }
+.ln-think { color: var(--term-dim); }
 .ln-note { color: var(--term-dim); font-style: italic; }
 .ln-cut { color: var(--term-dim); text-align: center; letter-spacing: 0.3em; }
 .ln-text { color: var(--term-text); }

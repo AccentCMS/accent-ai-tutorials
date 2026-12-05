@@ -20,10 +20,11 @@ The release notes contain six spelling mistakes. The goal is short and
 clear:
 
 ```agent
-#! inkling-2-mini · spelling fix | 14.0 s | 1 prompt | +6 fixes written
+#! inkling-2-mini · spelling fix | 13.2 s | 1 prompt | +6 fixes written
 $ accent agent "Fix the spelling mistakes in /playground/release-notes. Change nothing else." --max-steps 10 --max-seconds 300
 [tool] get_page
-[approval needed] call call_6rc4kf9f
+[thought] 7 s
+[approval needed] call call_ymqljici
   update_body /playground/release-notes
   file: /path/to/accent-ai-tutorials/content/03.playground/01.release-notes/default.md
   lines: 6 removed, 6 added
@@ -61,25 +62,25 @@ $ accent agent "Fix the spelling mistakes in /playground/release-notes. Change n
   -- On some Android tablets, the toolbar does not accomodate the screen width.
   +- On some Android tablets, the toolbar does not accommodate the screen width.
      A fix is planned for 2.4.1.
-[approval needed] reply with: approve call_6rc4kf9f  |  deny call_6rc4kf9f <reason>
-approve call_6rc4kf9f
+[approval needed] reply with: approve call_ymqljici  |  deny call_ymqljici <reason>
+approve call_ymqljici
 [tool] update_body
 Fixed the spelling mistakes in `/playground/release-notes`:
 
-- recieved → received
-- availible → available
-- Seperate → Separate
-- occured → occurred
-- teh → the
-- accomodate → accommodate
+- "recieved" → "received"
+- "availible" → "available"
+- "Seperate" → "Separate"
+- "occured" → "occurred"
+- "teh" → "the"
+- "accomodate" → "accommodate"
 
-Nothing else was changed (headings like "Bug Fixes" / "known issues" were left as-is).
+Everything else — wording, headings (including the lowercase "known issues"), frontmatter, and layout — is unchanged.
 [done]
 ```
 
-The model read the page once and sent one write. The session stopped at
-the write and showed it. After the approval, the write ran, and the model
-answered.
+The model read the page once, thought for 7 seconds, and sent one write.
+The session stopped at the write and showed it. After the approval, the
+write ran, and the model answered.
 
 ## What the prompt shows
 

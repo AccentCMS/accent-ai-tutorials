@@ -8,7 +8,7 @@ lead: A budget is more than a safety limit. A tight one turns a large goal into 
 learn:
   - The four budget flags, and values that suit a local model
   - Why --max-steps 3 allowed six tool calls
-  - The forced summary as a planning tool
+  - The forced summary as a planning tool, and its exit code
   - How --resume continued a killed session with no new reads
 menu:
   order: 5
@@ -35,7 +35,7 @@ This goal asks for work on five pages. The step budget allows three tool
 calls:
 
 ```agent
-#! inkling-2-mini · --max-steps 3 | 33.2 s | 6 calls | +a complete plan
+#! inkling-2-mini · --max-steps 3 | 24.4 s | 6 calls | +a complete plan · exit code 5
 $ accent agent "Fix every page under /playground: the spelling, the heading case, and each fact that disagrees with /playground/pricing." --max-steps 3 --max-seconds 300
 [tool] list_pages
 [tool] get_page
@@ -43,44 +43,57 @@ $ accent agent "Fix every page under /playground: the spelling, the heading case
 [tool] get_page
 [tool] get_page
 [tool] get_page
-# 22 seconds of thinking with no output. Then the summary streams in 7 seconds.
-Budget is reached, so I've stopped before making any edits. Here's where things stand:
+[thought] 11 s
+No writes were made yet — I only read the pages. Here's where things stand.
 
-## What I did
-Read all five pages under /playground (/playground, /playground/faq, /playground/release-notes, /playground/team, /playground/pricing) and cross-checked each against /playground/pricing, which is the source of truth:
+**Source of truth (/playground/pricing):**
 - Free: 3 notebooks, 1 device, offline sync
 - Pro: $6/month, unlimited notebooks, up to 5 devices, offline sync, 30-day version history
-- Team: $10/user/month, everything in Pro, shared notebooks, 1-year history, priority support
+- Team: $10/user/month, everything in Pro, shared notebooks, 1-year version history, priority support
 
-## What remains (not yet edited)
+**What needs fixing (per page):**
 
-**/playground/faq** — 3 factual corrections vs pricing:
-- Free plan: "5 notebooks" → 3
-- Pro cost: "$8 per month, or $80 per year" → $6/month (pricing gives no yearly figure, so the $80/yr claim should be dropped rather than invented)
-- Pro offline sync devices: "up to 3" → up to 5
+*/playground/faq* — facts contradicting pricing:
+- "Free plan includes 5 notebooks" → 3
+- "Pro costs $8 per month" → $6 (the "$80 per year" figure isn't in pricing and can't be verified — needs operator input or removal, not inventing a number)
+- "Offline sync works on up to 3 devices on the Pro plan" → 5
+- Version-history answers (30 days Pro / 1 year Team) and the Team shared-notebook answer already match pricing — leave alone.
 
-**/playground/release-notes** — spelling:
-- "recieved" → "received"; "availible" → "available"; "Seperate" → "Separate"; "occured" → "occurred"; "teh" → "the"; "accomodate" → "accommodate"
-- Heading case: "## Bug Fixes" → "Bug fixes"; "## known issues" → "Known issues" (to match "New features" sentence case)
-- Fact vs pricing: "Offline sync works on up to 5 devices" is unqualified; pricing ties 5 devices to Pro (Free is 1), so it should be qualified to Pro
-…
-## Blocked on
-Finishing the edits in the remaining pages requires more budget. Once available, the fixes are mechanical: the 3 FAQ corrections, the 6 spelling fixes + 2 heading-case fixes + 1 fact qualification in release-notes, then a re-read to verify.
+*/playground/release-notes* — spelling:
+- "recieved" → "received"
+- "availible" → "available"
+- "Seperate" → "Separate"
+- "occured" → "occurred"
+- "teh" → "the"
+- "accomodate" → "accommodate"
+- Heading case inconsistency: "## New features" / "## Bug Fixes" / "## known issues" → one consistent case
+- Fact flag: "Offline sync works on up to 5 devices" — pricing scopes that to Pro (Free is 1 device); needs a qualifier or operator confirmation, not a silent rewrite.
+
+*/playground* and */playground/team* — no spelling errors or pricing facts found; nothing to change.
+
+**Remaining:** Apply the edits (writes above the draft line will pause for operator approval), then verify each page against pricing. One open item needs a human decision: the $80/year figure on the FAQ and the "5 devices" scope on the release notes.
 [done]
+# exit code 5: a budget ran out; stdout has the summary
 ```
 
 Three lessons from this run:
 
 - **A turn always finishes.** The agent checks the step budget between
-  turns, not between calls. The model asked for five pages in one turn, so
-  the session made six calls with a budget of three.
+  turns, not between calls. After two turns with one call each, the model
+  asked for four pages in one turn, so the session made six calls with a
+  budget of three.
 - **The end of a budget is a summary.** When a budget runs out, the agent
   asks the model to summarize what it did and what remains. Here the
-  summary is a correct plan, made with reads only.
-- **The summary streams.** The model thought for 22 seconds with no
-  output, and then the plan came on the screen in 7 seconds, as it wrote
-  it. The summary of an exhausted time budget gets 30 seconds more, and
-  then stops with its text so far.
+  summary is a correct plan, made with reads only. It also names the one
+  item that needs your decision: "$80 per year" has no match on the
+  pricing page.
+- **The summary streams.** The model thought for 11 seconds, and then the
+  plan came on the screen in about 6 seconds, as it wrote it. The summary
+  of an exhausted time budget gets 30 seconds more, and then stops with
+  its text so far.
+- **The exit code says so.** A session that ends with a budget summary
+  exits with code 5, not 0. A script can tell a plan from an answer
+  ([chapter 7](/agent-inkling-2-mini/scripting)).
 
 > [!TIP]
 > Use a tiny step budget as a planning mode: `--max-steps 2` on a large
@@ -114,7 +127,7 @@ The recording stopped a read-only audit with `SIGKILL` after the reads.
 Then it ran the same goal again with `--resume` and the same log:
 
 ```agent
-#! inkling-2-mini · killed after the reads | 2.9 s | !SIGKILL
+#! inkling-2-mini · killed after the reads | 2.8 s | !SIGKILL
 $ accent agent "Compare /playground/pricing, /playground/faq and /playground/release-notes. List every fact on which two pages disagree. Do not edit anything." --session-log audit.jsonl --max-steps 10
 [tool] get_page
 [tool] get_page
@@ -123,30 +136,39 @@ $ accent agent "Compare /playground/pricing, /playground/faq and /playground/rel
 ```
 
 ```agent
-#! inkling-2-mini · --resume | 27.2 s | 0 new reads | +full answer
+#! inkling-2-mini · --resume | 27.6 s | 0 new reads | +full answer
 $ accent agent "Compare /playground/pricing, /playground/faq and /playground/release-notes. List every fact on which two pages disagree. Do not edit anything." --session-log audit.jsonl --resume --max-steps 10
 [resume] restored 4 messages from audit.jsonl
-Here are the disagreements I found across the three pages:
+[thought] 22 s
+I compared the three pages. Here are the facts on which two pages disagree:
 
-1. **Free plan notebook count** — `/playground/pricing` says the Free plan includes **3 notebooks**; `/playground/faq` says it includes **5 notebooks**. (Both agree Pro has unlimited notebooks.)
+**1. Free plan notebook count**
+- Pricing: 3 notebooks
+- FAQ: 5 notebooks
+- Release notes: silent
 
-2. **Pro monthly price** — `/playground/pricing` says Pro is **$6 per month**; `/playground/faq` says Pro is **$8 per month** (or $80 per year). Note the FAQ's $80/year figure is also inconsistent with Pricing's $6/month ($72/year), but the clearest conflict is the monthly price.
+**2. Pro plan monthly price**
+- Pricing: $6 per month
+- FAQ: $8 per month (or $80 per year)
+- Release notes: silent
 
-3. **Offline sync device limit** — `/playground/pricing` says Pro supports **up to 5 devices**, and `/playground/release-notes` says offline sync works on **up to 5 devices**; `/playground/faq` says offline sync works on **up to 3 devices** on the Pro plan. So the FAQ disagrees with both the pricing page and the release notes.
+**3. Offline sync device limit**
+- Pricing: Pro plan up to 5 devices (Free plan: 1 device)
+- FAQ: offline sync works on up to 3 devices on the Pro plan
+- Release notes: offline sync works on up to 5 devices
 
-Everything else agrees or is simply absent from one page (not a disagreement): version history (Pro 30 days / Team 1 year, on pricing and FAQ), Team's shared notebooks (pricing and FAQ), and offline sync being available on every plan (pricing lead and release notes).
+So pricing vs FAQ disagree (5 vs 3), FAQ vs release notes disagree (3 vs 5), while pricing vs release notes agree (5 vs 5) on the 5-device figure.
 
-One ambiguity worth flagging, not a hard contradiction: Pricing gives the Free plan a **1-device** limit while the release notes say offline sync works on up to 5 devices without specifying the plan. If "up to 5 devices" is meant to apply to all plans, it would conflict with the Free plan's 1-device limit — but as written it most plausibly refers to the Pro plan, in which case there is no conflict.
+One related ambiguity worth flagging: the release notes state flatly that "offline sync works on up to 5 devices" without naming a plan, while pricing says the Free plan is limited to 1 device. That's not a direct numerical contradiction, but the release notes could be read as contradicting the Free plan's 1-device limit.
 
-Nothing was edited.
+Facts where the pages agree (for completeness): every plan includes offline sync (pricing lead + release notes "every plan"); version history is 30 days on Pro and 1 year on Team (pricing + FAQ); sharing notebooks is a Team feature (pricing + FAQ).
 [done]
 ```
 
 The four messages are the turn with the three calls and their three
-results. The resumed session read nothing again and answered at once. It
-also found two points that the goal did not ask for: $80 a year does not
-match $6 a month on the pricing page (12 × $6 is $72), and the release
-notes give no plan for "up to 5 devices".
+results. The resumed session read nothing again. It thought for 22
+seconds and answered. It also flagged a point that the goal did not ask
+for: the release notes give no plan for "up to 5 devices".
 
 Rules for `--resume`:
 

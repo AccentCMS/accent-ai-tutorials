@@ -5,6 +5,8 @@
 //   #! title | stat | +good stat | !bad stat   the window title bar (first line only)
 //   $ command \                                a command (continues while a line ends in \)
 //   [tool] / [approval needed] / [done]        the lines that accent agent prints
+//   [question] / [note] / [thought]            a question of the model, a note of the
+//                                              agent, the seconds that the model thought
 //   indented lines after [approval needed] call  the preview of the call: a diff
 //   the line after [approval needed] reply with  what you type (approve, deny, or steering)
 //   # text                                     a note from the guide, not terminal output
@@ -86,7 +88,7 @@
         el.appendChild(document.createTextNode(line));
         commands.push(line);
         inCmd = /\\$/.test(line);
-      } else if (expectReply && !/^\[(tool|approval needed|question|done|resume)\]/.test(line)) {
+      } else if (expectReply && !/^\[(tool|approval needed|question|note|thought|thinking|done|resume)\]/.test(line)) {
         el = span('ln ln-you' + (line.indexOf('deny ') === 0 ? ' deny' : ''), line);
         expectReply = false;
       } else if (line.indexOf('[tool]') === 0) {
@@ -101,6 +103,11 @@
       } else if (line.indexOf('[question]') === 0) {
         el = tagged('ln-pause', '[question]', line.slice(10));
         expectReply = true;
+      } else if (line.indexOf('[note]') === 0) {
+        el = tagged('ln-warn', '[note]', line.slice(6));
+      } else if (line.indexOf('[thought]') === 0 || line.indexOf('[thinking]') === 0) {
+        var t = line.indexOf('[thought]') === 0 ? '[thought]' : '[thinking]';
+        el = tagged('ln-think', t, line.slice(t.length));
       } else if (line.indexOf('[done]') === 0) {
         el = tagged('ln-done', '[done]', line.slice(6));
       } else if (line.indexOf('[resume]') === 0) {
