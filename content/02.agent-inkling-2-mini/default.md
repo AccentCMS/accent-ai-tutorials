@@ -6,7 +6,7 @@ headline: Edit your site with inkling-2-mini. Stay in control.
 highlight: inkling-2-mini
 lead: A hands-on tutorial for accent agent with inkling-2-mini through Ollama. Ask before you edit, read each diff before you approve it, and script the boring parts. Every session on these pages ran on this site.
 guide: 1
-sessions: 18
+sessions: 17
 stack:
   - accent 0.30
   - Ollama
@@ -56,7 +56,7 @@ sequenceDiagram
 The session ends when the model answers without a tool call, or when a
 budget runs out. The exit code tells which. Then you look at `git diff`.
 
-## Five rules from eighteen sessions
+## Five rules from seventeen sessions
 
 <ol class="rules">
 <li><strong>Put the site under git before the first session.</strong> The prompt shows each write, but <code>git diff</code> shows the whole session in one place, and <code>git restore</code> is your undo.</li>
@@ -141,7 +141,7 @@ git restore content/03.playground
 ---section: stats---
 
 <div class="stats">
-<div class="stat"><b>18</b><span>real sessions with inkling-2-mini, recorded for this guide</span></div>
+<div class="stat"><b>17</b><span>real sessions with inkling-2-mini, recorded for this guide</span></div>
 <div class="stat"><b>44.3 s</b><span>to find every contradiction across three pages</span></div>
 <div class="stat"><b>1</b><span>prompt for six spelling fixes, with the full diff</span></div>
 <div class="stat"><b>0</b><span>bytes written when stdin is <code>/dev/null</code></span></div>
