@@ -1,0 +1,3 @@
+{"goal": "Add a sentence about our support hours to the contact section of /playground/team. Ask me for the hours before you write anything.",
+ "panelOnly": true, "timeout": 300,
+ "actions": [{"type": "answer", "text": "Monday to Friday, 9:00 to 17:00 Zurich time."}, {"type": "approve"}]}

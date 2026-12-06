@@ -50,6 +50,7 @@ the key and the token out of git.
 | `content/01.tutorials` | The tutorials index. Each tutorial is a directory below it |
 | `content/01.tutorials/01.agent-shell` | Tutorial 1. Its chapters are the pages below it, ordered by `chapter:` |
 | `content/01.tutorials/02.agent-admin` | Tutorial 2. Its screenshots sit next to the page that shows them |
+| `content/01.tutorials/*/.recording` | The scripts that recorded each tutorial, with a README. The site does not publish them |
 | `content/02.blog` | The blog. Each post is a directory below it, with a `date:` |
 | `content/03.playground` | The practice pages, with planted mistakes. Both tutorials still share them; they are out of the navigation and out of search engines (`noindex`) |
 | `themes/guide` | The theme: templates (`series`, `guide`, `chapter`, `blog`, `post`, `playground`), styles, fonts, and `guide.js`, which renders the session transcripts |
@@ -69,7 +70,9 @@ the key and the token out of git.
    `chapter:` (its number), `minutes:`, and `learn:` (a list). A chapter
    whose URL ends in `/cheat-sheet` gets a button on the tutorial page.
 3. Run the sessions for real against `/playground`, and copy them into
-   `agent` blocks (see below). Name the versions in the tutorial.
+   `agent` blocks (see below). Name the versions in the tutorial. Keep
+   the scripts that ran them in a `.recording` directory of the
+   tutorial.
 4. For a screenshot, put the PNG next to the `default.md` of the page, and
    wrap the Markdown image in `<figure class="shot">` with a
    `<figcaption>`. Leave a blank line before and after the image.

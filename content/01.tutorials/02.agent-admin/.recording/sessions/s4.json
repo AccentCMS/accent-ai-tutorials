@@ -1,0 +1,5 @@
+{"goal": "Use sentence case for every heading on /playground/release-notes.",
+ "panelOnly": true, "timeout": 300,
+ "actions": [{"type": "steer", "at": 2, "shot": true, "text": "Also link the words \"every plan\" in the first paragraph to /playground/pricing."},
+             {"type": "later", "then": "dot-and-review", "navigate": "/_admin/pages", "wait": 1500},
+             {"type": "approve"}]}

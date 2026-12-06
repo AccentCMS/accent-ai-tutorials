@@ -11,3 +11,7 @@
 output/
 logs/
 _site/
+
+# Raw session recordings (the .recording scripts of each tutorial write them).
+/recordings/
+/node_modules/
