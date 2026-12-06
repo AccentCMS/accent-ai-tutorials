@@ -17,6 +17,10 @@ site:
   extra:
     github: https://github.com/AccentCMS/accent-ai-tutorials
     download: https://accentcms.dev/download
+  # Extra <meta> tags on every page. Google Search Console reads
+  # google-site-verification to confirm the owner of the site.
+  meta:
+    google-site-verification: "yS18C91qoSaQvcIS0JI33YvZ-KKx_kDXfJarTH7dqGw"
 
 # Content-hash the theme's CSS and JS in `accent build`, so a reader never
 # keeps an old stylesheet or script after a deploy. base.html.jinja uses
