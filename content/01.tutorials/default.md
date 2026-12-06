@@ -1,8 +1,8 @@
 ---
 title: Tutorials
 template: series
-headline: Learn Accent from real sessions.
-lead: Each tutorial runs real commands against its own practice pages and shows what came back, the slow runs and the mistakes too.
+headline: Tutorials
+lead: Each tutorial is a set of chapters built from recorded sessions, and names the versions that it used. Start with the shell, or go to the admin chat if you work in the browser.
 menu:
   order: 1
 ---

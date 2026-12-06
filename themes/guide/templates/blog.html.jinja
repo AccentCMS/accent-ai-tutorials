@@ -12,7 +12,7 @@
     <p class="feed-link"><a href="{{ '/' ~ (page.url | trim('/')) ~ '/feed.xml' }}">Subscribe to the feed</a></p>
   </div>
 </section>
-<div class="wrap narrow">
+<div class="wrap">
   <ul class="post-list">
     {% for post in page.collection %}
     <li><a class="post-card" href="{{ post.url }}">{% if post.date %}<time datetime="{{ post.date }}">{{ post.date | date("%-d %B %Y") }}</time>{% endif %}<strong>{{ post.title }}</strong>{% if post.lead %}<span>{{ post.lead }}</span>{% endif %}</a></li>
@@ -20,6 +20,6 @@
     <li class="post-empty">No posts yet.</li>
     {% endfor %}
   </ul>
-  {% if page.content %}<div class="content">{{ page.content | safe }}</div>{% endif %}
+  {% if page.content %}<div class="content home-content">{{ page.content | safe }}</div>{% endif %}
 </div>
 {% endblock %}

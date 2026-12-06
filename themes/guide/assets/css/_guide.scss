@@ -113,7 +113,7 @@ a:hover { color: var(--accent-ink); }
 .site-nav a.active { color: var(--ink); border-bottom-color: var(--accent); }
 
 main { padding: 3rem 0 4rem; }
-.page-home main, .page-series main { padding-top: 0; }
+.page-home main, .page-series main, .page-blog main { padding-top: 0; }
 
 // ---- Type ---------------------------------------------------------------
 
@@ -289,6 +289,32 @@ pre:hover .copy-btn, .copy-btn:focus { opacity: 1; }
 
 .home-content { max-width: var(--narrow); margin: 0 auto; }
 .home-content > h2:first-child { margin-top: 0; }
+
+// The blog: the newest posts on the home page, and every post on /blog/.
+.home-posts { max-width: var(--narrow); margin: 0 0 3.5rem; }
+.home-posts > h2 { margin-top: 0; }
+.post-list { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.8rem; }
+.post-list li { margin: 0; }
+.post-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.1rem 1.3rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--brand);
+  border-radius: var(--radius);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+.post-card:hover { color: var(--ink); border-color: var(--accent); }
+.post-card time { font: 0.78rem var(--mono); color: var(--muted); }
+.post-card strong { font: 600 1.3rem/1.25 var(--serif); }
+.post-card span { color: var(--ink-2); font-size: 0.97rem; }
+.post-all, .post-back, .feed-link { font-weight: 600; }
+.post-empty { color: var(--muted); }
+.page-blog .post-list { max-width: var(--narrow); margin: 0 0 3rem; }
 
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 2rem 0; }
 .stat { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1rem; }

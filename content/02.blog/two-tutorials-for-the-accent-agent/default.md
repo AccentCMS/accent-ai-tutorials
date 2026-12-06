@@ -2,7 +2,7 @@
 title: Two tutorials for the Accent agent
 template: post
 date: 2026-12-06
-lead: Accent 0.30 brings a content agent that reads your pages, proposes edits, and writes only after you approve them. Two tutorials show it at work, in the shell and in the admin.
+lead: Accent 0.30 adds a content agent that reads your pages, proposes edits, and writes only after you approve them. Two tutorials show it at work, in the shell and in the admin.
 ---
 
 Accent 0.30 adds a content agent. A model reads your pages through a small
@@ -10,7 +10,8 @@ set of tools, proposes each change as a diff, and writes only after you
 approve it. We wanted to show what that is like in practice, with a model
 that runs on a laptop, and without cutting out the slow runs and the
 mistakes. So each tutorial on this site is built from recorded sessions:
-the goals, the diffs, the answers and the times are what came back.
+the goals, the diffs, the answers and the times are what came back. We
+recorded them with the release candidate 0.30.0-rc.3.
 
 ## Tutorial 1: accent agent in the shell
 
@@ -30,8 +31,9 @@ log. It has six chapters and 11 recorded sessions.
 
 ## Three rules from the recordings
 
-- **Read the diff, not the reply.** In one session, the model said that it
-  had changed a line, and then sent the same diff again.
+- **Read the diff, not the reply.** After a denial, the model wrote
+  "Re-sending the edit with that change", and then sent the same diff
+  again.
 - **Give the full goal.** Name the page and the fact. A short reply after
   the end of a session starts a new run that does not know the old one.
 - **Keep git as your undo.** Each practice page comes back with one
