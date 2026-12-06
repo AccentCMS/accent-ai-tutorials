@@ -12,6 +12,7 @@ tutorial runs real commands against them and shows the recorded session.
 | # | Tutorial | What it covers |
 |---|---|---|
 | 1 | **accent agent with inkling-2-mini** | 9 chapters, 17 recorded sessions with `inkling-2-mini` through Ollama 0.40.19 and `accent` 0.30.0-rc.3: connect a model, ask before you edit, read the diff, steer and deny, budgets and resume, goals, scripting, known limits, and a cheat sheet |
+| 2 | **accent agent in the admin chat** | 6 chapters, 11 recorded sessions in the agent chat panel of the admin, with a Core+ license, `inkling-2-mini` and `accent` 0.30.0-rc.3: unlock the admin, the chat panel, approve a write, steer, deny and Later, the audit and session logs, limits and a cheat sheet |
 
 Read the tutorials at <https://accentcms.github.io/accent-ai-tutorials/>.
 
@@ -32,12 +33,17 @@ The `agent:` block in `config.yaml` points at Ollama on
 `http://127.0.0.1:11434` with `inkling-2-mini`. Use `--model` to try
 another model.
 
+Tutorial 2 needs a license key for Core+ or higher in `ACCENTCMS_LICENSE`,
+an admin token in `ACCENT_ADMIN_TOKEN`, and `agent.enabled: true`. Keep
+the key and the token out of git.
+
 ## Layout
 
 | Path | What it is |
 |---|---|
 | `content/01.home` | The home page of the series. It lists every tutorial |
 | `content/02.agent-inkling-2-mini` | Tutorial 1. Its chapters are the pages below it, ordered by `chapter:` |
+| `content/04.agent-admin-chat` | Tutorial 2. Its screenshots sit next to the page that shows them |
 | `content/03.playground` | The practice pages, with planted mistakes. All tutorials share them |
 | `themes/guide` | The theme: templates (`series`, `guide`, `chapter`, `playground`), styles, and `guide.js`, which renders the session transcripts |
 | `tools/approve-all.py` | Approves every write of a session; refuses to run on `main` (chapter 7) |
@@ -56,6 +62,9 @@ another model.
    whose URL ends in `/cheat-sheet` gets a button on the tutorial page.
 3. Run the sessions for real against `/playground`, and copy them into
    `agent` blocks (see below). Name the versions in the tutorial.
+4. For a screenshot, put the PNG next to the `default.md` of the page, and
+   wrap the Markdown image in `<figure class="shot">` with a
+   `<figcaption>`. Leave a blank line before and after the image.
 
 The home page, the chapter sidebar, the breadcrumb, the pager and the
 counts come from the directory layout. Nothing else needs a change.
