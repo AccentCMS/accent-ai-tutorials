@@ -17,7 +17,7 @@
   {% set guides = pages | selectattr("custom.guide", "defined") | sort(attribute="custom.guide") %}
   <ul class="guide-list">
     {% for g in guides %}
-    {% set chapters = pages | selectattr("url", "startingwith", "/" ~ (g.url | trim("/")) ~ "/") | rejectattr("url", "equalto", g.url) | list %}
+    {% set chapters = pages | selectattr("url", "startingwith", "/" ~ (g.url | trim("/")) ~ "/") | selectattr("custom.chapter", "defined") | list %}
     {% set ns = namespace(minutes=0) %}
     {% for c in chapters %}{% set ns.minutes = ns.minutes + (c.custom.minutes or 0) %}{% endfor %}
     <li>

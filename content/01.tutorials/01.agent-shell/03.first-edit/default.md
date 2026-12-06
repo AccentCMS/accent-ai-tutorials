@@ -88,7 +88,7 @@ write ran, and the model answered.
 | Line | What it tells you |
 |---|---|
 | `[approval needed] call <id>` | The session waits for you. The ID names this call |
-| `update_body /playground/release-notes` | The tool and the page |
+| `update_body /tutorials/agent-shell/playground/release-notes` | The tool and the page |
 | `file:` | The file that the write changes |
 | `lines: 6 removed, 6 added` | The size of the change. Look here first |
 | `--- now` / `+++ after the write` | A diff of the file: `-` lines go, `+` lines come |
@@ -115,7 +115,7 @@ write, together with all other writes of the session. Look at the words,
 not the lines:
 
 ```bash
-git diff --word-diff content/03.playground
+git diff --word-diff content/01.tutorials/01.agent-shell/playground
 ```
 
 ```worddiff
@@ -145,8 +145,8 @@ jq -c 'select(.call) | {tool: .call.name, url: .call.arguments.url, denied: .mes
 ```
 
 ```text
-{"tool":"get_page","url":"/playground/release-notes","denied":null}
-{"tool":"update_body","url":"/playground/release-notes","denied":null}
+{"tool":"get_page","url":"/tutorials/agent-shell/playground/release-notes","denied":null}
+{"tool":"update_body","url":"/tutorials/agent-shell/playground/release-notes","denied":null}
 ```
 
 A call that you deny is in the log too, with your reason in `denied`
@@ -157,7 +157,7 @@ gives each task its own log.
 
 ```bash
 git commit -am "Fix the spelling in the 2.4 release notes"   # keep
-git restore content/03.playground                            # undo
+git restore content/01.tutorials/01.agent-shell/playground                            # undo
 ```
 
 If you ran `accent serve` in a second terminal, the release notes page in

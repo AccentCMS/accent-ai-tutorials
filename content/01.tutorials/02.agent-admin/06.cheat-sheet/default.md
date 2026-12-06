@@ -77,11 +77,11 @@ sign-in lasts 8 hours.
 ## Goals that worked
 
 ```text
-Compare /playground/faq with /playground/pricing. List every fact on the FAQ page that disagrees with the pricing page. Do not edit anything.
-Fix the spelling mistakes on /playground/release-notes. Change nothing else.
-Make /playground/faq agree with /playground/pricing. The pricing page is correct.
-Use sentence case for every heading on /playground/release-notes.
-Change the price of the Pro plan on /playground/pricing. Change nothing else.
+Compare /tutorials/agent-admin/playground/faq with /tutorials/agent-admin/playground/pricing. List every fact on the FAQ page that disagrees with the pricing page. Do not edit anything.
+Fix the spelling mistakes on /tutorials/agent-admin/playground/release-notes. Change nothing else.
+Make /tutorials/agent-admin/playground/faq agree with /tutorials/agent-admin/playground/pricing. The pricing page is correct.
+Use sentence case for every heading on /tutorials/agent-admin/playground/release-notes.
+Change the price of the Pro plan on /tutorials/agent-admin/playground/pricing. Change nothing else.
 ```
 
 ## Files
@@ -95,5 +95,5 @@ Change the price of the Pro plan on /playground/pricing. Change nothing else.
 ## Reset the practice pages
 
 ```bash
-git restore content/03.playground
+git restore content/01.tutorials/02.agent-admin/playground
 ```

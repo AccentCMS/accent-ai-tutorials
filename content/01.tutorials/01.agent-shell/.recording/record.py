@@ -18,10 +18,10 @@ W = subprocess.run(["git", "-C", S, "rev-parse", "--show-toplevel"], capture_out
 R = os.environ.get("RECORD_OUT") or os.path.join(W, "recordings", "agent-shell")
 ONLY = set(sys.argv[1:])
 
-LIST = "List every page under /playground. For each page, give the title, the word count, and one sentence about what it contains. Do not edit anything."
-AUDIT = "Compare /playground/pricing, /playground/faq and /playground/release-notes. List every fact on which two pages disagree."
-LEADG = "Suggest a better lead for /playground/release-notes: one sentence of at most 20 words that names the three main changes. Answer with the sentence only. Do not edit anything."
-HEADS = "Make every heading of /playground/release-notes use sentence case. Change nothing else."
+LIST = "List every page under /tutorials/agent-shell/playground. For each page, give the title, the word count, and one sentence about what it contains. Do not edit anything."
+AUDIT = "Compare /tutorials/agent-shell/playground/pricing, /tutorials/agent-shell/playground/faq and /tutorials/agent-shell/playground/release-notes. List every fact on which two pages disagree."
+LEADG = "Suggest a better lead for /tutorials/agent-shell/playground/release-notes: one sentence of at most 20 words that names the three main changes. Answer with the sentence only. Do not edit anything."
+HEADS = "Make every heading of /tutorials/agent-shell/playground/release-notes use sentence case. Change nothing else."
 GEMMA = ["--model", "gemma4:31b-it-q8_0"]
 
 A = ["accent", "agent"]
@@ -34,7 +34,7 @@ SESSIONS = [
          cmd=A + [AUDIT + " For each one, quote the sentence from each page. Do not edit anything.",
                   "--max-steps", "10", "--max-seconds", "300"]),
     dict(name="03-spelling", replies=["approve"], default="deny",
-         cmd=A + ["Fix the spelling mistakes in /playground/release-notes. Change nothing else.",
+         cmd=A + ["Fix the spelling mistakes in /tutorials/agent-shell/playground/release-notes. Change nothing else.",
                   "--max-steps", "10", "--max-seconds", "300"]),
     # The goal does not say which case. The operator reads the diff and asks
     # for the other one.
@@ -44,14 +44,14 @@ SESSIONS = [
                    "else": "steer: Use sentence case for every heading, like New features. Do not change the words."},
                   "approve"],
          answers=["Title case, like Bug Fixes. Do not change the words."],
-         cmd=A + ["Make the headings of /playground/release-notes consistent. Change nothing else.",
+         cmd=A + ["Make the headings of /tutorials/agent-shell/playground/release-notes consistent. Change nothing else.",
                   "--max-steps", "10", "--max-seconds", "300"]),
     dict(name="04b-deny", default="deny",
          replies=["deny: Too much hype. Keep it factual and calm: at most two sentences, and keep the three things it names.", "approve"],
-         cmd=A + ["Rewrite the first paragraph of /playground/release-notes so that it is more exciting. Change nothing else.",
+         cmd=A + ["Rewrite the first paragraph of /tutorials/agent-shell/playground/release-notes so that it is more exciting. Change nothing else.",
                   "--max-steps", "10", "--max-seconds", "300"]),
     dict(name="05a-steps3", default="approve",
-         cmd=A + ["Fix every page under /playground: the spelling, the heading case, and each fact that disagrees with /playground/pricing.",
+         cmd=A + ["Fix every page under /tutorials/agent-shell/playground: the spelling, the heading case, and each fact that disagrees with /tutorials/agent-shell/playground/pricing.",
                   "--max-steps", "3", "--max-seconds", "300"]),
     dict(name="05b-kill", default="deny", kill=2, fresh_log="audit.jsonl",
          cmd=A + [AUDIT + " Do not edit anything.", "--session-log", "audit.jsonl", "--max-steps", "10"]),
@@ -60,32 +60,32 @@ SESSIONS = [
     dict(name="06a-lead-text", default="deny",
          cmd=A + [LEADG, "--max-steps", "4", "--max-seconds", "200"]),
     dict(name="06b-lead-write", replies=["approve"], default="deny",
-         cmd=A + ["Write a better lead for /playground/release-notes: one sentence of at most 20 words that names the three main changes. Change nothing else.",
+         cmd=A + ["Write a better lead for /tutorials/agent-shell/playground/release-notes: one sentence of at most 20 words that names the three main changes. Change nothing else.",
                   "--max-steps", "6", "--max-seconds", "300"]),
     # The same goal: the operator reads the diff and denies a body change.
     dict(name="06c-lead-deny", default="deny",
          replies=["deny: Not the body. The lead is the field lead in the frontmatter of the page. Set it with update_frontmatter.", "approve"],
-         cmd=A + ["Write a better lead for /playground/release-notes: one sentence of at most 20 words that names the three main changes. Change nothing else.",
+         cmd=A + ["Write a better lead for /tutorials/agent-shell/playground/release-notes: one sentence of at most 20 words that names the three main changes. Change nothing else.",
                   "--max-steps", "6", "--max-seconds", "300"]),
     # A goal that names the field.
     dict(name="06d-lead-field", replies=["approve"], default="deny",
-         cmd=A + ["Set the frontmatter field lead of /playground/release-notes to a better lead: one sentence of at most 20 words that names the three main changes. Change nothing else.",
+         cmd=A + ["Set the frontmatter field lead of /tutorials/agent-shell/playground/release-notes to a better lead: one sentence of at most 20 words that names the three main changes. Change nothing else.",
                   "--max-steps", "6", "--max-seconds", "300"]),
     # Chapter 7, pattern 1: the answer from stdout into update-frontmatter.
     dict(name="07a-pipe", shell=True, no_endpoint=True, stdin_null=True,
          cmd=["bash", "-c",
               'LEAD=$(accent agent "$GOAL" --max-steps 4 --endpoint "$ACCENT_PROXY_ENDPOINT" 2>/dev/null </dev/null); '
               'case "$LEAD" in ""|"["*) echo "no lead: $LEAD" >&2; exit 1 ;; esac; '
-              'accent content update-frontmatter /playground/release-notes --set "lead=$LEAD" --format plain'],
+              'accent content update-frontmatter /tutorials/agent-shell/playground/release-notes --set "lead=$LEAD" --format plain'],
          env={"GOAL": LEADG}),
     dict(name="07b-safe", stdin_null=True,
-         cmd=A + ["Fix the spelling mistakes in /playground/release-notes. Change nothing else.", "--max-steps", "6"]),
+         cmd=A + ["Fix the spelling mistakes in /tutorials/agent-shell/playground/release-notes. Change nothing else.", "--max-steps", "6"]),
     dict(name="07c-approve-all", stdin_null=True,
          cmd=["python3", "tools/approve-all.py",
-              "Make /playground/faq agree with /playground/pricing. Change only the facts that disagree.",
+              "Make /tutorials/agent-shell/playground/faq agree with /tutorials/agent-shell/playground/pricing. Change only the facts that disagree.",
               "--max-steps", "8"]),
     dict(name="08-team-section", replies=["approve"], default="deny",
-         cmd=A + ["Add one sentence to the first paragraph of /playground/team: we answer in English, German and Portuguese. Change nothing else.",
+         cmd=A + ["Add one sentence to the first paragraph of /tutorials/agent-shell/playground/team: we answer in English, German and Portuguese. Change nothing else.",
                   "--max-steps", "8", "--max-seconds", "300"]),
     # Chapter 1, which model: the same two goals with both models, warm.
     dict(name="09a-inkling-headings", default="approve",
@@ -124,7 +124,7 @@ _rest = [x for x in SESSIONS if x["name"] not in ("12a-inkling-list-low", "12b-i
 _i = [x["name"] for x in _rest].index("10d-gemma-warmup")
 SESSIONS = _rest[:_i] + [_by["12a-inkling-list-low"], _by["12b-inkling-4096-low"]] + _rest[_i:]
 
-PRICE = "Change the price of the Pro plan on /playground/pricing. Change nothing else."
+PRICE = "Change the price of the Pro plan on /tutorials/agent-shell/playground/pricing. Change nothing else."
 SESSIONS += [
     # f463: a goal that the model cannot do without an answer.
     dict(name="13a-question", replies=["approve"], default="deny", answers=["$7 per month"],
@@ -143,7 +143,7 @@ SESSIONS += [
               'LEAD=$(accent agent "$GOAL" --max-steps 4 --max-completion-tokens 64 --endpoint "$ACCENT_PROXY_ENDPOINT" 2>/dev/null </dev/null); '
               'echo "exit code of accent agent: $?" >&2; '
               'case "$LEAD" in ""|"["*) echo "no lead: $LEAD" >&2; exit 1 ;; esac; '
-              'accent content update-frontmatter /playground/release-notes --set "lead=$LEAD" --format plain'],
+              'accent content update-frontmatter /tutorials/agent-shell/playground/release-notes --set "lead=$LEAD" --format plain'],
          env={"GOAL": LEADG}),
     # Chapter 1: the default limit, three more warm runs.
     dict(name="13g-4096-run2", default="deny",
@@ -167,7 +167,7 @@ SESSIONS += [dict(name=f"14{c}-noask-list", default="deny",
 
 # Chapter 7, pattern 1 for rc.3: the exit code decides.
 PIPE_IF = ('if LEAD=$(accent agent "$GOAL" --max-steps 4 {extra}--endpoint "$ACCENT_PROXY_ENDPOINT" 2>/dev/null </dev/null); then '
-           'accent content update-frontmatter /playground/release-notes --set "lead=$LEAD" --format plain; '
+           'accent content update-frontmatter /tutorials/agent-shell/playground/release-notes --set "lead=$LEAD" --format plain; '
            'else echo "no lead (exit code $?)" >&2; fi')
 SESSIONS += [
     dict(name="15a-pipe-if", shell=True, no_endpoint=True, stdin_null=True,
@@ -195,7 +195,7 @@ summary = []
 for s in SESSIONS:
     if ONLY and s["name"] not in ONLY:
         continue
-    git("restore", "content/03.playground")
+    git("restore", "content/01.tutorials/01.agent-shell/playground")
     if s.get("cold"):
         unload()
     if s.get("fresh_log"):
@@ -219,10 +219,10 @@ for s in SESSIONS:
     r = subprocess.run(args + ["--"] + cmd, capture_output=True, text=True, env=env)
     line = r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-500:]
     print(line, flush=True)
-    diff = git("diff", "content/03.playground")
+    diff = git("diff", "content/01.tutorials/01.agent-shell/playground")
     open(os.path.join(R, s["name"] + ".diff"), "w").write(diff)
     summary.append({"name": s["name"], "result": line, "diff_lines": diff.count("\n")})
     json.dump(summary, open(os.path.join(R, "summary-" + ("-".join(sorted(ONLY)) if ONLY else "all")[:60] + ".json"), "w"), indent=1)
-git("restore", "content/03.playground")
+git("restore", "content/01.tutorials/01.agent-shell/playground")
 unload("gemma4:31b-it-q8_0")
 print("ALL DONE", flush=True)

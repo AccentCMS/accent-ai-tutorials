@@ -50,9 +50,9 @@ The agent suggests the sentence. `accent content update-frontmatter`
 writes it, but only when the agent exits with 0:
 
 ```bash
-if LEAD=$(accent agent "Suggest a better lead for /playground/release-notes: one sentence of at most 20 words that names the three main changes. Answer with the sentence only. Do not edit anything." \
+if LEAD=$(accent agent "Suggest a better lead for /tutorials/agent-shell/playground/release-notes: one sentence of at most 20 words that names the three main changes. Answer with the sentence only. Do not edit anything." \
     --max-steps 4 2>/dev/null </dev/null); then
-  accent content update-frontmatter /playground/release-notes --set "lead=$LEAD" --format plain
+  accent content update-frontmatter /tutorials/agent-shell/playground/release-notes --set "lead=$LEAD" --format plain
 else
   echo "no lead (exit code $?)" >&2
 fi
@@ -62,9 +62,9 @@ The recorded run took 5.3 seconds for both commands:
 
 ```text
 changes: {"action":"set","field":"lead","new_value":"Quillby 2.4 adds offline sync for every plan, a new editor toolbar, and separate work and home notebooks.","old_value":"What changed in Quillby 2.4."}
-file_path: /path/to/accent-ai-tutorials/content/03.playground/01.release-notes/default.md
+file_path: /path/to/accent-ai-tutorials/content/01.tutorials/01.agent-shell/playground/01.release-notes/default.md
 unchanged: false
-url: /playground/release-notes
+url: /tutorials/agent-shell/playground/release-notes
 written: true
 ```
 
@@ -160,7 +160,7 @@ branch as one diff. The helper `tools/approve-all.py` in this site starts
 
 ```bash
 git switch -c agent/faq-facts
-python3 tools/approve-all.py "Make /playground/faq agree with /playground/pricing. Change only the facts that disagree." \
+python3 tools/approve-all.py "Make /tutorials/agent-shell/playground/faq agree with /tutorials/agent-shell/playground/pricing. Change only the facts that disagree." \
   --max-steps 8
 git diff main
 ```
@@ -247,7 +247,7 @@ not a recorded run):
 
 ```bash
 git switch -c agent/spelling
-for url in /playground/release-notes /playground/faq /playground/pricing; do
+for url in /tutorials/agent-shell/playground/release-notes /tutorials/agent-shell/playground/faq /tutorials/agent-shell/playground/pricing; do
   python3 tools/approve-all.py "Fix the spelling mistakes in $url. Change nothing else." \
     --max-steps 6 --session-log "logs/spelling${url//\//-}.jsonl"
 done

@@ -19,7 +19,7 @@ The release notes contain six spelling mistakes. The goal is short and
 clear:
 
 ```text
-Fix the spelling mistakes on /playground/release-notes. Change nothing else.
+Fix the spelling mistakes on /tutorials/agent-admin/playground/release-notes. Change nothing else.
 ```
 
 The agent read the page at 0.6 s. The model then thought for 11 s. At
@@ -27,7 +27,7 @@ The agent read the page at 0.6 s. The model then thought for 11 s. At
 
 <figure class="shot">
 
-![The Agent write approval dialog over the dashboard. The diff shows update_body for /playground/release-notes, 6 lines removed and 6 added. Behind the dialog, the panel header shows a Review pending write button.](dialog.png)
+![The Agent write approval dialog over the dashboard. The diff shows update_body for /tutorials/agent-admin/playground/release-notes, 6 lines removed and 6 added. Behind the dialog, the panel header shows a Review pending write button.](dialog.png)
 
 <figcaption>The approval dialog. The status line of the panel says <i>A write is waiting for your approval.</i></figcaption>
 </figure>
@@ -38,8 +38,8 @@ The box in the dialog holds the same preview as the prompt of
 `accent agent` in a terminal:
 
 ```diff
-update_body /playground/release-notes
-file: /path/to/accent-ai-tutorials/content/03.playground/01.release-notes/default.md
+update_body /tutorials/agent-admin/playground/release-notes
+file: /path/to/accent-ai-tutorials/content/01.tutorials/02.agent-admin/playground/01.release-notes/default.md
 lines: 6 removed, 6 added
 --- now
 +++ after the write
@@ -63,7 +63,7 @@ lines: 6 removed, 6 added
 
 | Part | What it tells you |
 |---|---|
-| `update_body /playground/release-notes` | The tool and the page. `update_body` changes the text below the frontmatter |
+| `update_body /tutorials/agent-admin/playground/release-notes` | The tool and the page. `update_body` changes the text below the frontmatter |
 | `file:` | The file that the write changes |
 | `lines: 6 removed, 6 added` | The size of the change. Six fixes, six pairs |
 | `--- now` / `+++ after the write` | A diff of the file: `-` lines go, `+` lines come |
@@ -94,7 +94,7 @@ After **Approve**, the panel showed *Write approved.* and
 ended at 15.8 s:
 
 ```text
-Fixed the spelling mistakes in `/playground/release-notes`. Changes made:
+Fixed the spelling mistakes in `/tutorials/agent-admin/playground/release-notes`. Changes made:
 
 - "recieved" → "received"
 - "availible" → "available"
@@ -134,7 +134,7 @@ The admin has no undo button for an agent write. You have two ways back:
 - Restore the file from git:
 
 ```bash
-git restore content/03.playground
+git restore content/01.tutorials/02.agent-admin/playground
 ```
 
 > [!NOTE]

@@ -19,7 +19,7 @@ aliases: ["/agent-inkling-2-mini/goals/"]
 
 | Part | Example | Why |
 |---|---|---|
-| **Target** | `/playground/release-notes` | The model reads one page instead of the site. |
+| **Target** | `/tutorials/agent-shell/playground/release-notes` | The model reads one page instead of the site. |
 | **Change** | "Fix the spelling mistakes" | One kind of change for each session. |
 | **Limit** | "Change nothing else." / "Do not edit anything." | The model reports what it left alone, and why. |
 | **Answer** | "Answer with the sentence only." / "Quote the sentence from each page." | An answer that you can check or use in a script. |
@@ -35,7 +35,7 @@ aliases: ["/agent-inkling-2-mini/goals/"]
 | Make the headings consistent | 24.4 s | 2 | Title case, after one steering message |
 | Rewrite the first paragraph to be more exciting | 28.2 s | 2 | Calm version, after one denial with a reason; a sentence deleted that the answer did not name |
 | Change the price of the Pro plan | 36.7 s | 1 | One question for the price, then the price that you gave |
-| Fix every page under /playground (`--max-steps 3`) | 24.4 s | 0 | No writes; a correct plan; exit code 5 |
+| Fix every page under /tutorials/agent-shell/playground (`--max-steps 3`) | 24.4 s | 0 | No writes; a correct plan; exit code 5 |
 | Compare three pages, resumed after a kill | 27.6 s | 0 | Full answer with no new reads |
 | Suggest a better lead, sentence only | 5.8 s | 0 | One sentence, ready to use after a fact check |
 | Write a better lead | 14.9 s | 1 | The `lead` field, one sentence |
@@ -116,7 +116,7 @@ paragraph in its diff, would be the other meaning of "lead". Deny it, and
 name the field in the reason.
 
 To leave the model no choice, name the field in the goal: "Set the
-frontmatter field lead of /playground/release-notes to …". The recording
+frontmatter field lead of /tutorials/agent-shell/playground/release-notes to …". The recording
 of that goal gave the same call, with a different sentence, in 11.2
 seconds.
 

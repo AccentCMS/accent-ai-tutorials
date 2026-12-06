@@ -1,3 +1,3 @@
-{"goal": "Fix the spelling mistakes on /playground/release-notes. Change nothing else.",
+{"goal": "Fix the spelling mistakes on /tutorials/agent-admin/playground/release-notes. Change nothing else.",
  "panelOnly": true, "thinkingShotsAt": [], "timeout": 300,
  "actions": [{"type": "approve"}]}

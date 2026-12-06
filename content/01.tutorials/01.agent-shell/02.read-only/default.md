@@ -118,19 +118,19 @@ recorded run.
 Try each of these on the practice pages, and then on your own site:
 
 ```bash
-accent agent "List the pages under /playground that have no date in their frontmatter. Do not edit anything."
+accent agent "List the pages under /tutorials/agent-shell/playground that have no date in their frontmatter. Do not edit anything."
 ```
 
 ```bash
-accent agent "Find every spelling mistake on the pages under /playground. Give the page, the wrong word and the correct word. Do not edit anything."
+accent agent "Find every spelling mistake on the pages under /tutorials/agent-shell/playground. Give the page, the wrong word and the correct word. Do not edit anything."
 ```
 
 ```bash
-accent agent "Which headings under /playground do not use sentence case? Give the page and the heading. Do not edit anything."
+accent agent "Which headings under /tutorials/agent-shell/playground do not use sentence case? Give the page and the heading. Do not edit anything."
 ```
 
 ```bash
-accent agent "Read /playground/release-notes as a new customer. Which three sentences are unclear, and why? Do not edit anything."
+accent agent "Read /tutorials/agent-shell/playground/release-notes as a new customer. Which three sentences are unclear, and why? Do not edit anything."
 ```
 
 > [!TIP]

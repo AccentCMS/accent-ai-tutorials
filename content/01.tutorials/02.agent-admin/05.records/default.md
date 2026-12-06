@@ -24,11 +24,11 @@ cat content/.admin/audit.log
 ```
 
 ```json
-{"ts":"2026-12-06T15:02:32.943399+00:00","actor":"agent","action":"update_body","path":"/playground/release-notes","fields":["body"]}
-{"ts":"2026-12-06T15:03:26.241530+00:00","actor":"agent","action":"update_body","path":"/playground/release-notes","fields":["body"]}
-{"ts":"2026-12-06T15:05:30.775178+00:00","actor":"agent","action":"update_body","path":"/playground/faq","fields":["body"]}
+{"ts":"2026-12-06T15:02:32.943399+00:00","actor":"agent","action":"update_body","path":"/tutorials/agent-admin/playground/release-notes","fields":["body"]}
+{"ts":"2026-12-06T15:03:26.241530+00:00","actor":"agent","action":"update_body","path":"/tutorials/agent-admin/playground/release-notes","fields":["body"]}
+{"ts":"2026-12-06T15:05:30.775178+00:00","actor":"agent","action":"update_body","path":"/tutorials/agent-admin/playground/faq","fields":["body"]}
 …
-{"ts":"2026-12-06T15:11:10.544289+00:00","actor":"agent","action":"update_body","path":"/playground/pricing","fields":["body"]}
+{"ts":"2026-12-06T15:11:10.544289+00:00","actor":"agent","action":"update_body","path":"/tutorials/agent-admin/playground/pricing","fields":["body"]}
 ```
 
 | Field | Meaning |

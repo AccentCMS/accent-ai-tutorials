@@ -67,7 +67,7 @@ budget runs out. The exit code tells which. Then you look at `git diff`.
 
 ## Use this site as your workbench
 
-This site is itself an Accent site. The [Playground](/playground) section
+This site is itself an Accent site. The [Playground](/tutorials/agent-shell/playground) section
 holds four practice pages with planted mistakes. Every chapter runs
 `accent agent` against those pages. Open two terminals in this directory:
 
@@ -78,7 +78,7 @@ accent serve --no-tls
 
 ```bash
 # Terminal 2: run the sessions from the chapters.
-accent agent "List every page under /playground. Do not edit anything."
+accent agent "List every page under /tutorials/agent-shell/playground. Do not edit anything."
 ```
 
 Open <http://127.0.0.1:4410/playground/release-notes> and keep it open
@@ -117,7 +117,7 @@ you see a `[thinking] 18 s` counter instead, which goes away when the
 model writes. After each exercise, reset the practice pages:
 
 ```bash
-git restore content/03.playground
+git restore content/01.tutorials/01.agent-shell/playground
 ```
 
 ## About the recordings

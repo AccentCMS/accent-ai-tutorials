@@ -6,8 +6,8 @@
 
 Hands-on tutorials for the AI features of
 [Accent CMS](https://accentcms.dev). The site is
-itself an Accent site. Its playground pages are the practice material: each
-tutorial runs real commands against them and shows the recorded session.
+itself an Accent site. Each tutorial has its own practice pages: it runs
+real commands against them and shows the recorded session.
 
 | # | Tutorial | What it covers |
 |---|---|---|
@@ -31,7 +31,8 @@ In a second terminal, run the sessions from the chapters. Each chapter
 starts from clean practice pages:
 
 ```bash
-git restore content/03.playground
+git restore content/01.tutorials/01.agent-shell/playground   # tutorial 1
+git restore content/01.tutorials/02.agent-admin/playground   # tutorial 2
 ```
 
 The `agent:` block in `config.yaml` points at Ollama on
@@ -52,7 +53,7 @@ the key and the token out of git.
 | `content/01.tutorials/02.agent-admin` | Tutorial 2. Its screenshots sit next to the page that shows them |
 | `content/01.tutorials/*/.recording` | The scripts that recorded each tutorial, with a README. The site does not publish them |
 | `content/02.blog` | The blog. Each post is a directory below it, with a `date:` |
-| `content/03.playground` | The practice pages, with planted mistakes. Both tutorials still share them; they are out of the navigation and out of search engines (`noindex`) |
+| `content/01.tutorials/*/playground` | The practice pages of each tutorial, with planted mistakes. They have `noindex`, so search engines leave them out. `/playground/…` redirects to the pages of tutorial 1 |
 | `themes/guide` | The theme: templates (`series`, `guide`, `chapter`, `blog`, `post`, `playground`), styles, fonts, and `guide.js`, which renders the session transcripts |
 | `tools/approve-all.py` | Approves every write of a session; refuses to run on `main` (chapter 7) |
 | `.github/workflows/pages.yml` | Builds on every push; publishes to GitHub Pages when the repository is public |
@@ -69,11 +70,16 @@ the key and the token out of git.
 2. Put each chapter in a directory below it, with `template: chapter`,
    `chapter:` (its number), `minutes:`, and `learn:` (a list). A chapter
    whose URL ends in `/cheat-sheet` gets a button on the tutorial page.
-3. Run the sessions for real against `/playground`, and copy them into
+   Only pages with a `chapter:` number are chapters.
+3. Give the tutorial its own practice pages in a `playground` directory
+   below it, with `template: playground`, `noindex: true`, and `reset:`
+   (the `git restore` command that resets them). The tutorial page links
+   to them, and each practice page shows the reset command.
+4. Run the sessions for real against the practice pages, and copy them into
    `agent` blocks (see below). Name the versions in the tutorial. Keep
    the scripts that ran them in a `.recording` directory of the
    tutorial.
-4. For a screenshot, put the PNG next to the `default.md` of the page, and
+5. For a screenshot, put the PNG next to the `default.md` of the page, and
    wrap the Markdown image in `<figure class="shot">` with a
    `<figcaption>`. Leave a blank line before and after the image.
 

@@ -19,7 +19,7 @@ The FAQ page disagrees with the pricing page. This goal names the page
 that is correct:
 
 ```text
-Make /playground/faq agree with /playground/pricing. The pricing page is correct.
+Make /tutorials/agent-admin/playground/faq agree with /tutorials/agent-admin/playground/pricing. The pricing page is correct.
 ```
 
 The agent read both pages, and the model thought for 4 s. At 6.1 s, the
@@ -60,7 +60,7 @@ the page again to check it. The session ended at 22.8 s, and the answer
 said:
 
 ```text
-Done. I updated `/playground/faq` to agree with `/playground/pricing`:
+Done. I updated `/tutorials/agent-admin/playground/faq` to agree with `/tutorials/agent-admin/playground/pricing`:
 
 - Free plan notebooks: 5 → **3**
 - Pro price: $8/month, $80/year → **$6/month, $60/year** (per your note to keep the yearly price)
@@ -95,13 +95,13 @@ you send during a run goes to the model as a steer. It does not start a
 new goal. This goal fixes the headings:
 
 ```text
-Use sentence case for every heading on /playground/release-notes.
+Use sentence case for every heading on /tutorials/agent-admin/playground/release-notes.
 ```
 
 At 2.4 s, after the agent read the page, a second message went in:
 
 ```text
-Also link the words "every plan" in the first paragraph to /playground/pricing.
+Also link the words "every plan" in the first paragraph to /tutorials/agent-admin/playground/pricing.
 ```
 
 The panel showed it as your message at 2.6 s. The model took both into
@@ -142,12 +142,12 @@ header has **Review pending write**:
 </figure>
 
 **Review pending write** opened the same dialog again. After **Approve**,
-the agent read the page, ran `list_pages` to check that `/playground/pricing`
+the agent read the page, ran `list_pages` to check that `/tutorials/agent-admin/playground/pricing`
 exists, and asked for the second write at 25.1 s:
 
 ```diff
 -Quillby 2.4 is a big release. It brings offline sync to every plan, a new
-+Quillby 2.4 is a big release. It brings offline sync to [every plan](/playground/pricing), a new
++Quillby 2.4 is a big release. It brings offline sync to [every plan](/tutorials/agent-admin/playground/pricing), a new
 ```
 
 After the second **Approve**, the session ended at 29.3 s.
@@ -162,7 +162,7 @@ After the second **Approve**, the session ended at 29.3 s.
 When the goal lacks a fact, the model can ask. This goal names no price:
 
 ```text
-Change the price of the Pro plan on /playground/pricing. Change nothing else.
+Change the price of the Pro plan on /tutorials/agent-admin/playground/pricing. Change nothing else.
 ```
 
 The agent read the page. At 4.8 s, the question came:
@@ -191,7 +191,7 @@ A model does not always use a question. This goal asks for one:
 
 ```text
 Add a sentence about our support hours to the contact section of
-/playground/team. Ask me for the hours before you write anything.
+/tutorials/agent-admin/playground/team. Ask me for the hours before you write anything.
 ```
 
 The model read the page and gave its question as the **final answer**,
@@ -210,7 +210,7 @@ seven pages, and then asked:
 The message "Monday to Friday, 9:00 to 17:00 Zurich time." is ambiguous — where should these hours go? For example: update the "Meet the team" page contact section to state support hours, add a support-hours line to the FAQ, or something else?
 ```
 
-After the answer `Put them in the contact section of /playground/team.`,
+After the answer `Put them in the contact section of /tutorials/agent-admin/playground/team.`,
 the write was correct:
 
 ```diff

@@ -29,7 +29,7 @@ Start with the same kind of goal as tutorial 1: compare two pages, and
 change nothing.
 
 ```text
-Compare /playground/faq with /playground/pricing. List every fact on the
+Compare /tutorials/agent-admin/playground/faq with /tutorials/agent-admin/playground/pricing. List every fact on the
 FAQ page that disagrees with the pricing page. Do not edit anything.
 ```
 

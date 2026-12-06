@@ -42,7 +42,7 @@ node record.mjs sessions/s2.json
 ```
 
 **Commit your changes first.** Before each session, `record.mjs` runs
-`git restore content/03.playground`, which removes changes to the
+`git restore content/01.tutorials/02.agent-admin/playground`, which removes changes to the
 practice pages that are not committed.
 
 The screenshots and a JSON log of each session go to

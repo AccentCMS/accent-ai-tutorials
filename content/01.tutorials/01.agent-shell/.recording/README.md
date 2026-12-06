@@ -25,7 +25,7 @@ python3 content/01.tutorials/01.agent-shell/.recording/record.py 03-spelling  # 
 ```
 
 **Commit your changes first.** Before each session, `record.py` runs
-`git restore content/03.playground`, which removes changes to the
+`git restore content/01.tutorials/01.agent-shell/playground`, which removes changes to the
 practice pages that are not committed.
 
 The raw recordings go to `recordings/agent-shell/` (ignored by git): for

@@ -74,12 +74,12 @@ every turn of the model.
 
 ## Use this site as your workbench
 
-This site is itself an Accent site. The [Playground](/playground) section
+This site is itself an Accent site. The [Playground](/tutorials/agent-admin/playground) section
 holds four practice pages with planted mistakes. Every chapter runs the
 admin chat against those pages. After each exercise, reset them:
 
 ```bash
-git restore content/03.playground
+git restore content/01.tutorials/02.agent-admin/playground
 ```
 
 ## About the recordings

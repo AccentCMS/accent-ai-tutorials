@@ -1,15 +1,17 @@
 {% extends "base.html.jinja" %}
 {% block body_class %}page-home page-guide{% endblock %}
 
-{#- The landing page of one tutorial. Its chapters are the pages below it,
-    ordered by `chapter:`. Named sections: `hero` (the terminal next to the
+{#- The landing page of one tutorial. Its chapters are the pages below it
+    that have a `chapter:` number, in that order. Its practice pages are
+    the page below it with a `reset:` command, and the pages below that. Named sections: `hero` (the terminal next to the
     headline) and `stats` (above the chapter list). -#}
 {% from "partials/highlight.html.jinja" import mark %}
 {% block content %}
 {#- The prefix is the URL without its slashes at the ends, so the list
     works with each `site.trailing_slash`. -#}
 {% set prefix = "/" ~ (page.url | trim("/")) ~ "/" %}
-{% set chapters = pages | selectattr("url", "startingwith", prefix) | rejectattr("url", "equalto", page.url) | sort(attribute="custom.chapter") %}
+{% set chapters = pages | selectattr("url", "startingwith", prefix) | selectattr("custom.chapter", "defined") | sort(attribute="custom.chapter") %}
+{% set practice = pages | selectattr("url", "startingwith", prefix) | selectattr("custom.reset", "defined") | first %}
 {% set sheet = (chapters | selectattr("url", "endingwith", "/cheat-sheet") | first) or (chapters | selectattr("url", "endingwith", "/cheat-sheet/") | first) %}
 <section class="hero">
   <div class="wrap hero-grid">
@@ -28,6 +30,7 @@
       <p class="hero-actions">
         {% if chapters %}<a class="btn btn-primary" href="{{ (chapters | first).url }}">Start with chapter 1</a>{% endif %}
         {% if sheet %}<a class="btn" href="{{ sheet.url }}">Open the cheat sheet</a>{% endif %}
+        {% if practice %}<a class="btn" href="{{ practice.url }}">The practice pages</a>{% endif %}
       </p>
     </div>
     <div class="hero-term">

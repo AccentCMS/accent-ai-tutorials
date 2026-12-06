@@ -247,13 +247,13 @@ The approval prompt shows the diff of each write before it happens (see
   [chapter 7](/tutorials/agent-shell/scripting)).
 
 This site is already a git repository. That is why each chapter can tell
-you to run `git restore content/03.playground`.
+you to run `git restore content/01.tutorials/01.agent-shell/playground`.
 
 ## Which model?
 
 The same two goals ran with both models on the practice pages, each model
 already in memory: the inventory above, three times with each model, and
-"Make every heading of /playground/release-notes use sentence case. Change
+"Make every heading of /tutorials/agent-shell/playground/release-notes use sentence case. Change
 nothing else."
 
 | | `inkling-2-mini` | `gemma4:31b-it-q8_0` |
@@ -284,5 +284,5 @@ Run a goal more than once before you compare two models.
 To try the other model, change only the model:
 
 ```bash
-accent agent "List every page under /playground. Do not edit anything." --model gemma4:31b-it-q8_0 --reasoning-effort none
+accent agent "List every page under /tutorials/agent-shell/playground. Do not edit anything." --model gemma4:31b-it-q8_0 --reasoning-effort none
 ```
