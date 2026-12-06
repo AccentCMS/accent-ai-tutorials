@@ -18,6 +18,7 @@
     })();
   </script>
   {% include "partials/head_meta.html.jinja" %}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.name }}: blog" href="{{ url('/blog/feed.xml') }}">
   <link rel="icon" type="image/x-icon" href="{{ url('/theme/assets/img/favicon.ico') }}">
   <link rel="icon" type="image/svg+xml" href="{{ url('/theme/assets/img/accent-logo.svg') }}">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ url('/theme/assets/img/favicon-32x32.png') }}">
@@ -38,16 +39,17 @@
 <body class="{% block body_class %}page-default{% endblock %}">
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="brand" href="{{ url('/home') }}" aria-label="{{ site.name }}: home"><img class="brand-logo" src="{{ url('/theme/assets/img/accent-logo.svg') }}" alt="" width="34" height="34"><span class="brand-cmd">accent</span><span class="brand-sub">AI tutorials</span></a>
+      <a class="brand" href="{{ url('/') }}" aria-label="{{ site.name }}: home"><img class="brand-logo" src="{{ url('/theme/assets/img/accent-logo.svg') }}" alt="" width="34" height="34"><span class="brand-cmd">accent</span><span class="brand-sub">AI tutorials</span></a>
       {#- Context URLs carry site.base_path on a sub-path build (GitHub
           Pages); compare paths without it. -#}
       {% set bp = site.base_path or '' %}
       {% set u = page.url or '' %}
       {% set u = u[bp | length:] if bp and u is startingwith(bp ~ '/') else u %}
-      {% set in_playground = u == '/playground' or u is startingwith('/playground/') %}
+      {% set in_tutorials = u == '/tutorials' or u is startingwith('/tutorials/') %}
+      {% set in_blog = u == '/blog' or u is startingwith('/blog/') %}
       <nav class="site-nav" aria-label="Main">
-        <a href="{{ url('/home') }}"{% if not in_playground %} class="active"{% endif %}>Tutorials</a>
-        <a href="{{ url('/playground') }}"{% if in_playground %} class="active"{% endif %}>Playground</a>
+        <a href="{{ url('/tutorials') }}"{% if in_tutorials %} class="active" aria-current="true"{% endif %}>Tutorials</a>
+        <a href="{{ url('/blog') }}"{% if in_blog %} class="active" aria-current="true"{% endif %}>Blog</a>
       </nav>
       <div class="header-tools">
         <button id="search-trigger" class="search-trigger" type="button" aria-label="Search the tutorials" aria-expanded="false" aria-controls="search-overlay" aria-keyshortcuts="/">

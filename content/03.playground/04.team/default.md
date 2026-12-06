@@ -1,6 +1,7 @@
 ---
 title: Meet the team
 lead: The people who build Quillby. This page has a named section.
+noindex: true
 ---
 
 Quillby is built by a team of six in Zurich and Lisbon. We answer every
