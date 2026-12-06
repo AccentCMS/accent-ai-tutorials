@@ -117,9 +117,9 @@ jq -c 'select(.call) | {tool: .call.name, url: .call.arguments.url, denied: .mes
 ```
 
 [Chapter 4](/agent-inkling-2-mini/steer-and-deny) used this query to show the
-denied calls. From 0.30 on, the records of the messages and their tool
-calls keep their form, so a script that reads the log keeps working after
-an upgrade.
+denied calls. The records of the messages and their tool calls keep
+their form, so a script that reads the log keeps working after an
+upgrade.
 
 ## Resume a killed session
 

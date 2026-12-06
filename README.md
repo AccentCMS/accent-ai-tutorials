@@ -11,10 +11,9 @@ tutorial runs real commands against them and shows the recorded session.
 
 | # | Tutorial | What it covers |
 |---|---|---|
-| 1 | **accent agent with inkling-2-mini** | 9 chapters, 18 recorded sessions with `inkling-2-mini` through Ollama 0.40.19 and `accent` 0.30.0-rc.3: connect a model, ask before you edit, read the diff, steer and deny, budgets and resume, goals, scripting, known limits, and a cheat sheet |
+| 1 | **accent agent with inkling-2-mini** | 9 chapters, 17 recorded sessions with `inkling-2-mini` through Ollama 0.40.19 and `accent` 0.30.0-rc.3: connect a model, ask before you edit, read the diff, steer and deny, budgets and resume, goals, scripting, known limits, and a cheat sheet |
 
-> **Status: private draft.** Tutorial 1 documents `accent` 0.30.0-rc.3.
-> Check it again against 0.30.0 before the site opens.
+Read the tutorials at <https://accentcms.github.io/accent-ai-tutorials/>.
 
 ## Run it
 

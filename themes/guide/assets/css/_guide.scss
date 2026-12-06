@@ -370,10 +370,14 @@ pre:hover .copy-btn, .copy-btn:focus { opacity: 1; }
 // ---- Small screens ------------------------------------------------------
 
 @media (max-width: 960px) {
-  .hero-grid { grid-template-columns: 1fr; }
-  .chapter-grid { grid-template-columns: 1fr; gap: 0; }
-  .chapter-nav { position: static; margin-bottom: 2rem; }
-  .stats { grid-template-columns: repeat(2, 1fr); }
+  // minmax(0, …): a plain 1fr track is never narrower than its widest
+  // content, so one long line of a terminal would widen the whole page.
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .chapter-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  // One column: the chapter comes first, and the list of chapters follows
+  // it, so that a chapter does not open with a screen of links.
+  .chapter-nav { position: static; order: 2; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
@@ -381,8 +385,26 @@ pre:hover .copy-btn, .copy-btn:focus { opacity: 1; }
   h1, .hero h1 { font-size: 2.1rem; }
   .header-row { height: auto; padding: 0.7rem 1.5rem; flex-wrap: wrap; gap: 0.6rem 1.2rem; }
   .site-nav { margin-left: 0; gap: 1rem; }
-  .pager { grid-template-columns: 1fr; }
+  .pager { grid-template-columns: minmax(0, 1fr); }
   .pager-next { grid-column: 1; }
+  // The terminal bar: the title gets the first row, and the stats wrap
+  // below it, so that no stat is cut off at the right edge.
+  .term-bar { flex-wrap: wrap; row-gap: 0.4rem; }
+  .term-title { flex: 1 1 calc(100% - 3.5rem); white-space: normal; }
+  // Tables: code in a cell, such as a flag or a URL, can break, and a
+  // table that is still too wide scrolls in its own box, not the page.
+  .content table { display: block; overflow-x: auto; font-size: 0.88rem; }
+  .content th, .content td { padding: 0.5rem 0.6rem; }
+  .content th { font-size: 0.72rem; letter-spacing: 0.02em; }
+  .content td code, .content th code { overflow-wrap: anywhere; }
+  // A terminal line wraps. A smaller font and side padding fit about 40
+  // characters on a line of a 375px screen instead of 33.
+  .term pre, pre { font-size: 0.75rem; }
+  .ln { padding: 0 0.75rem; }
+  // A sequence diagram is about 1000px wide. Shrunk to a phone, its text is
+  // 5px high. Keep it large enough to read, and let it scroll in its box.
+  .diagram-wrapper--mermaid { overflow-x: auto; }
+  .diagram-wrapper--mermaid svg { min-width: 760px; }
 }
 
 // Syntax-highlighted blocks carry an inline background from the code theme.
@@ -641,6 +663,9 @@ kbd {
 }
 
 @media (max-width: 780px) {
+  // The header wraps to three rows here. Pinned, it would cover a sixth of
+  // a phone screen, so it scrolls away with the page.
+  .site-header { position: static; }
   .header-row { height: auto; padding-top: 0.7rem; padding-bottom: 0.7rem; flex-wrap: wrap; gap: 0.6rem 1rem; }
   .header-tools { margin-left: auto; }
   .site-nav { order: 3; width: 100%; margin-left: 0; gap: 1rem; }
@@ -678,6 +703,8 @@ kbd {
 // below the sticky header.
 // guide.js sets --header-h to the height of the header.
 html { scroll-padding-top: calc(var(--header-h, 61px) + 1.4rem); }
+// Up to 780px the header scrolls away, so nothing covers a heading.
+@media (max-width: 780px) { html { scroll-padding-top: 1rem; } }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

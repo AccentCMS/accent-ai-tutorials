@@ -3,7 +3,6 @@
 
 
 // The callout's title line, and its collapsed form.
-// Feature f355
 .callout-title {
   font-weight: 600;
   margin: 0 0 0.5em;
@@ -14,7 +13,6 @@ details.callout > summary {
 }
 
 // Tabs component styles, from the default theme. `tabs.js` switches panels.
-// Feature f355
 .tabs {
   margin: 1.5em 0;
   border: 1px solid var(--color-border);
@@ -70,7 +68,6 @@ details.callout > summary {
 }
 
 // Canonical components with no older equivalent in this theme.
-// Feature f355
 .accordion {
   margin: 1rem 0;
 
@@ -121,7 +118,6 @@ figure.image {
 
 // Builtin component styles: the download card, the PDF card it shares a
 // shape with, and a video that fits its column.
-// Feature f351
 .download-card,
 .pdf-card {
   margin: 1.5em 0;
@@ -196,7 +192,7 @@ figure.video {
   }
 }
 
-// The mark component (Feature f399): editorial emphasis over code inside a
+// The mark component: editorial emphasis over code inside a
 // processed fence.
 .mark {
   border-radius: 2px;

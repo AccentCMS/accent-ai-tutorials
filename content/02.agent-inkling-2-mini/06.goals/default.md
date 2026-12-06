@@ -40,7 +40,6 @@ menu:
 | Write a better lead | 14.9 s | 1 | The `lead` field, one sentence |
 | Set the frontmatter field lead to a better lead | 11.2 s | 1 | The `lead` field, one sentence |
 | Make the FAQ agree with the pricing page | 32.2 s | 1 | 3 correct facts; "$80 per year" left as it was |
-| Add one sentence to /playground/team | 8.1 s | 1 | Sentence added, named section kept |
 
 The worst result came from a completion limit that was too small, not
 from the goal. The price goal lacked a fact, and the model asked for it.
