@@ -21,17 +21,17 @@ The release notes contain six spelling mistakes. The goal is short and
 clear:
 
 ```agent
-#! inkling-2-mini · spelling fix | 13.2 s | 1 prompt | +6 fixes written
-$ accent agent "Fix the spelling mistakes in /playground/release-notes. Change nothing else." --max-steps 10 --max-seconds 300
+#! inkling-2-mini · spelling fix | 18.6 s | 1 prompt | +6 fixes written
+$ accent agent "Fix the spelling mistakes in /tutorials/agent-shell/playground/release-notes. Change nothing else." --max-steps 10 --max-seconds 300
 [tool] get_page
-[thought] 7 s
-[approval needed] call call_ymqljici
-  update_body /playground/release-notes
-  file: /path/to/accent-ai-tutorials/content/03.playground/01.release-notes/default.md
+[thought] 10 s
+[approval needed] call call_mn4si6m2
+  update_body /tutorials/agent-shell/playground/release-notes
+  file: /path/to/accent-ai-tutorials/content/01.tutorials/01.agent-shell/playground/01.release-notes/default.md
   lines: 6 removed, 6 added
   --- now
   +++ after the write
-  @@ -6,25 +6,25 @@
+  @@ -8,25 +8,25 @@
    ---
    
    Quillby 2.4 is a big release. It brings offline sync to every plan, a new
@@ -63,10 +63,10 @@ $ accent agent "Fix the spelling mistakes in /playground/release-notes. Change n
   -- On some Android tablets, the toolbar does not accomodate the screen width.
   +- On some Android tablets, the toolbar does not accommodate the screen width.
      A fix is planned for 2.4.1.
-[approval needed] reply with: approve call_ymqljici  |  deny call_ymqljici <reason>
-approve call_ymqljici
+[approval needed] reply with: approve call_mn4si6m2  |  deny call_mn4si6m2 <reason>
+approve call_mn4si6m2
 [tool] update_body
-Fixed the spelling mistakes in `/playground/release-notes`:
+Done. Fixed these spelling mistakes in the page body, changing nothing else:
 
 - "recieved" → "received"
 - "availible" → "available"
@@ -75,11 +75,11 @@ Fixed the spelling mistakes in `/playground/release-notes`:
 - "teh" → "the"
 - "accomodate" → "accommodate"
 
-Everything else — wording, headings (including the lowercase "known issues"), frontmatter, and layout — is unchanged.
+Note: the "known issues" heading is lowercase, but that's a casing/style choice rather than a spelling error, so I left it as-is.
 [done]
 ```
 
-The model read the page once, thought for 7 seconds, and sent one write.
+The model read the page once, thought for 10 seconds, and sent one write.
 The session stopped at the write and showed it. After the approval, the
 write ran, and the model answered.
 
@@ -106,7 +106,8 @@ Before you approve, check three things:
 - **Each `-` and `+` pair.** Here, each pair differs by one word.
 - **What stays.** The model left the two headings alone. "Bug Fixes" and
   "known issues" are a matter of case, not spelling, and the goal said
-  "change nothing else".
+  "change nothing else". In its answer, the model said why it left
+  "known issues" as it was.
 
 ## Review the edit
 
@@ -157,7 +158,7 @@ gives each task its own log.
 
 ```bash
 git commit -am "Fix the spelling in the 2.4 release notes"   # keep
-git restore content/01.tutorials/01.agent-shell/playground                            # undo
+git restore content/01.tutorials/01.agent-shell/playground    # undo
 ```
 
 If you ran `accent serve` in a second terminal, the release notes page in

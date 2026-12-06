@@ -7,7 +7,7 @@ minutes: 8
 lead: A read-only session never stops for approval and never writes a file. It is also where a small local model is at its best.
 learn:
   - The six tools, and which of them can write
-  - A cross-page audit that found every planted contradiction in 44 seconds
+  - A cross-page audit that found every planted contradiction in 57 seconds
   - Read-only goals that are worth a run on any site
 menu:
   order: 2
@@ -45,51 +45,54 @@ the FAQ and the release notes do not agree on some numbers. This goal
 asks the model to find them:
 
 ```agent
-#! inkling-2-mini · read-only audit | 44.3 s | 3 reads | +0 writes
-$ accent agent "Compare /playground/pricing, /playground/faq and /playground/release-notes. List every fact on which two pages disagree. For each one, quote the sentence from each page. Do not edit anything." --max-steps 10 --max-seconds 300
+#! inkling-2-mini · read-only audit | 57.0 s | 6 reads | +0 writes
+$ accent agent "Compare /tutorials/agent-shell/playground/pricing, /tutorials/agent-shell/playground/faq and /tutorials/agent-shell/playground/release-notes. List every fact on which two pages disagree. For each one, quote the sentence from each page. Do not edit anything." --max-steps 10 --max-seconds 300
 [tool] get_page
 [tool] get_page
 [tool] get_page
-[thought] 34 s
-Here are the disagreements I found across the three pages:
+[thought] 22 s
+[tool] get_computed
+[tool] get_computed
+[tool] get_computed
+[thought] 22 s
+Here are the disagreements across the three pages. (No edits made.)
 
-**1. Free plan notebook count**
-- Pricing (/playground/pricing): "- 3 notebooks" (under "## Free")
-- FAQ (/playground/faq): "The Free plan includes 5 notebooks."
+**1. Free plan notebook count — Pricing vs FAQ**
+- Pricing (`## Free`): "- 3 notebooks"
+- FAQ (`## How many notebooks does the Free plan include?`): "The Free plan includes 5 notebooks."
 
-**2. Pro plan monthly price**
-- Pricing (/playground/pricing): "## Pro: $6 per month"
-- FAQ (/playground/faq): "Pro costs $8 per month, or $80 per year."
+**2. Pro monthly price — Pricing vs FAQ**
+- Pricing (`## Pro: $6 per month`): "Pro: $6 per month"
+- FAQ (`## How much does Pro cost?`): "Pro costs $8 per month, or $80 per year."
 
-**3. Devices for Pro / offline sync**
-- Pricing (/playground/pricing): "- Up to 5 devices" (under "## Pro")
-- FAQ (/playground/faq): "Offline sync works on up to 3 devices on the Pro plan."
-- Release notes (/playground/release-notes): "Offline sync works on up to 5 devices."
+**3. Pro plan device limit — Pricing vs FAQ**
+- Pricing (`## Pro: $6 per month`): "- Up to 5 devices"
+- FAQ (`## On how many devices does offline sync work?`): "Offline sync works on up to 3 devices on the Pro plan."
 
-  → FAQ disagrees with both Pricing and Release notes (3 vs 5). Pricing and Release notes agree numerically (5).
+**4. Device limit for offline sync — FAQ vs Release notes**
+- FAQ (`## On how many devices does offline sync work?`): "Offline sync works on up to 3 devices on the Pro plan."
+- Release notes (`## New features`): "Offline sync works on up to 5 devices."
 
-**4. Free plan device limit vs. the release notes' offline-sync device limit (possible, ambiguous)**
-- Pricing (/playground/pricing): "- 1 device" (under "## Free"), and its lead: "Every plan includes offline sync."
-- Release notes (/playground/release-notes): "It brings offline sync to every plan … Offline sync works on up to 5 devices."
+**5. Free plan device limit — Pricing vs Release notes (ambiguous, flagged)**
+- Pricing (`## Free`): "- 1 device"
+- Release notes (`## New features`): "Offline sync works on up to 5 devices." — This sentence is unqualified by plan; if read as applying to all plans, it conflicts with the Free plan's 1-device limit. It is consistent with the Pro plan's 5 devices, so it may simply be a general statement about Pro. Worth flagging rather than asserting.
 
-  If offline sync works on up to 5 devices on every plan, the Free plan's "1 device" is in tension with that. I'm flagging this as a likely conflict rather than a clean one, since the release notes don't state whether the 5-device limit is per plan or for offline sync specifically.
-
-Everything else matches: Pro/Team version history (30 days / 1 year), Pro unlimited notebooks, Team sharing ("Yes, on the Team plan" ↔ "Shared notebooks"), and "offline sync on every plan" (Pricing lead ↔ Release notes: "brings offline sync to every plan").
-
-Note: the Release notes page contains several typos ("recieved", "availible", "Seperate", "occured", "teh", "accomodate") and a lowercase "known issues" heading, but those aren't factual disagreements, so they're not listed above.
+Facts that agree (not listed as disagreements): version history (Pro 30 days, Team 1 year), shared notebooks on Team, offline sync on every plan, and the Free plan including offline sync.
 [done]
 ```
 
-Three reads and one answer. The model found all three contradictions,
-and quoted each sentence or list line exactly. It also flagged a fourth
+Six reads and one answer. The model read the three pages, and then
+called `get_computed` for each of them. These pages declare no model, so
+the three calls returned no values, and the answer did not need them. The
+model found all three contradictions, and quoted each sentence or list
+line exactly. It gave the device count twice: the FAQ against the pricing
+page, and the FAQ against the release notes. It also flagged a fifth
 point as possible, not certain: the release notes give "up to 5 devices"
-with no plan, and the Free plan has 1 device. For that point it quoted the
-frontmatter too: "Every plan includes offline sync." is in the `lead`
-field of the pricing page. Then it listed the facts that agree, and the
-typos that it saw and did not count as facts.
+with no plan, and the Free plan has 1 device. Then it listed the facts
+that agree.
 
-Most of the 44 seconds was thinking: the `[thought]` line shows 34 seconds
-before the answer. The time of a thinking model varies from run to run
+Most of the 57 seconds was thinking: the two `[thought]` lines show
+22 seconds each. The time of a thinking model varies from run to run
 (see [chapter 1](/tutorials/agent-shell/setup)). The session did not change
 a file:
 

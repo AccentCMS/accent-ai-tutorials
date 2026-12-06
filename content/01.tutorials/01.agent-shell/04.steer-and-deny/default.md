@@ -30,22 +30,22 @@ explain after. Type the correction, and the model plans again from it.
 ## Steer: correct the direction
 
 "Consistent headings" can mean sentence case or title case. The goal does
-not say which. The model chose sentence case, without a question. The
-operator wanted title case, saw the choice in the diff, and typed it at
-the prompt:
+not say which. In this run, the model chose sentence case, without a
+question. The operator wanted title case, saw the choice in the diff, and
+typed it at the prompt:
 
 ```agent
-#! inkling-2-mini · steering at a prompt | 24.4 s | 2 prompts | +2 headings changed
-$ accent agent "Make the headings of /playground/release-notes consistent. Change nothing else." --max-steps 10 --max-seconds 300
+#! inkling-2-mini · steering at a prompt | 20.8 s | 2 prompts | +2 headings changed
+$ accent agent "Make the headings of /tutorials/agent-shell/playground/release-notes consistent. Change nothing else." --max-steps 10 --max-seconds 300
 [tool] get_page
-[thought] 10 s
-[approval needed] call call_z98btl3w
-  update_body /playground/release-notes
-  file: /path/to/accent-ai-tutorials/content/03.playground/01.release-notes/default.md
+[thought] 7 s
+[approval needed] call call_r40mo4k5
+  update_body /tutorials/agent-shell/playground/release-notes
+  file: /path/to/accent-ai-tutorials/content/01.tutorials/01.agent-shell/playground/01.release-notes/default.md
   lines: 2 removed, 2 added
   --- now
   +++ after the write
-  @@ -18,13 +18,13 @@
+  @@ -20,13 +20,13 @@
    - **Seperate notebooks for work and home.** Move a note between notebooks
      with drag and drop.
    
@@ -61,16 +61,16 @@ $ accent agent "Make the headings of /playground/release-notes consistent. Chang
    
    - On some Android tablets, the toolbar does not accomodate the screen width.
      A fix is planned for 2.4.1.
-[approval needed] reply with: approve call_z98btl3w  |  deny call_z98btl3w <reason>
+[approval needed] reply with: approve call_r40mo4k5  |  deny call_r40mo4k5 <reason>
 Use title case for every heading, like Bug Fixes. Do not change the words.
 [thought] 6 s
-[approval needed] call call_ls93zsi0
-  update_body /playground/release-notes
-  file: /path/to/accent-ai-tutorials/content/03.playground/01.release-notes/default.md
+[approval needed] call call_i783weu1
+  update_body /tutorials/agent-shell/playground/release-notes
+  file: /path/to/accent-ai-tutorials/content/01.tutorials/01.agent-shell/playground/01.release-notes/default.md
   lines: 2 removed, 2 added
   --- now
   +++ after the write
-  @@ -9,7 +9,7 @@
+  @@ -11,7 +11,7 @@
    editor toolbar, and more than thirty bug fixes. We recieved hundreds of
    requests for these features, so thank you for the feedback.
    
@@ -79,7 +79,7 @@ Use title case for every heading, like Bug Fixes. Do not change the words.
    
    - **Offline sync.** Your notes stay availible without a connection. Changes
      sync when you are back online. Offline sync works on up to 5 devices.
-  @@ -24,7 +24,7 @@
+  @@ -26,7 +26,7 @@
    - Search now finds notes that contain teh search term in a table.
    - The app no longer logs you out after an update.
    
@@ -88,22 +88,23 @@ Use title case for every heading, like Bug Fixes. Do not change the words.
    
    - On some Android tablets, the toolbar does not accomodate the screen width.
      A fix is planned for 2.4.1.
-[approval needed] reply with: approve call_ls93zsi0  |  deny call_ls93zsi0 <reason>
-approve call_ls93zsi0
+[approval needed] reply with: approve call_i783weu1  |  deny call_i783weu1 <reason>
+approve call_i783weu1
 [tool] update_body
-Done. The three headings now use title case, with no words changed:
+Done. The three headings are now in title case:
 
-- `## New features` → `## New Features`
-- `## Bug Fixes` → unchanged (already title case)
-- `## known issues` → `## Known Issues`
+- `## New Features`
+- `## Bug Fixes`
+- `## Known Issues`
 
-Everything else in the page — body text, frontmatter, typos like "recieved" and "availible" — is untouched.
+Everything else — the intro paragraph, the bullet lists, the wording, and the frontmatter — is unchanged.
 [done]
 ```
 
-The model can ask a question ([below](#answer-a-question)), but it did
-not ask here. It read the page, thought for 10 seconds, and chose. The
-first call never ran. The second call used title case. "Bug Fixes"
+The model can ask a question ([below](#answer-a-question)). In five runs
+of this goal, it asked which case in two, and chose by itself in three:
+sentence case twice, title case once. In this run it read the page,
+thought for 7 seconds, and chose. The first call never ran. The second call used title case. "Bug Fixes"
 already had it, so the diff has two headings:
 
 ```diff
@@ -122,72 +123,74 @@ This goal asks for something that the operator does not really want. The
 recording denied the first try and gave the reason:
 
 ```agent
-#! inkling-2-mini · deny with a reason | 28.2 s | 2 prompts | +calm version written
-$ accent agent "Rewrite the first paragraph of /playground/release-notes so that it is more exciting. Change nothing else." --max-steps 10 --max-seconds 300
+#! inkling-2-mini · deny with a reason | 38.0 s | 2 prompts | +calm version written
+$ accent agent "Rewrite the first paragraph of /tutorials/agent-shell/playground/release-notes so that it is more exciting. Change nothing else." --max-steps 10 --max-seconds 300
 [tool] get_page
-[thought] 15 s
-[approval needed] call call_mx7xr268
-  update_body /playground/release-notes
-  file: /path/to/accent-ai-tutorials/content/03.playground/01.release-notes/default.md
+[thought] 19 s
+[approval needed] call call_rqqif2c2
+  update_body /tutorials/agent-shell/playground/release-notes
+  file: /path/to/accent-ai-tutorials/content/01.tutorials/01.agent-shell/playground/01.release-notes/default.md
   lines: 3 removed, 1 added
   --- now
   +++ after the write
-  @@ -5,9 +5,7 @@
-   lead: What changed in Quillby 2.4.
+  @@ -7,9 +7,7 @@
+   aliases: ["/playground/release-notes/"]
    ---
    
   -Quillby 2.4 is a big release. It brings offline sync to every plan, a new
   -editor toolbar, and more than thirty bug fixes. We recieved hundreds of
   -requests for these features, so thank you for the feedback.
-  +Get ready — Quillby 2.4 is packed with upgrades you have been asking for. Offline sync now lands on every plan, a brand-new editor toolbar puts your formatting tools front and center, and more than thirty bug fixes mean a smoother, more reliable experience. A huge thank-you to everyone whose hundreds of requests shaped this release.
+  +Quillby 2.4 is here — and it's a big one. Offline sync now reaches every plan, a brand-new editor toolbar puts your formatting power at your fingertips, and more than thirty bug fixes make every corner of the app smoother. Your hundreds of requests shaped this release — thank you for the feedback.
    
    ## New features
    
-[approval needed] reply with: approve call_mx7xr268  |  deny call_mx7xr268 <reason>
-deny call_mx7xr268 Too much hype. Keep it factual and calm: at most two sentences, and keep the three things it names.
-[approval needed] call call_9x37bl27
-  update_body /playground/release-notes
-  file: /path/to/accent-ai-tutorials/content/03.playground/01.release-notes/default.md
+[approval needed] reply with: approve call_rqqif2c2  |  deny call_rqqif2c2 <reason>
+deny call_rqqif2c2 Too much hype. Keep it factual and calm: at most two sentences, and keep the three things it names.
+[thought] 7 s
+[approval needed] call call_iwpzjg2w
+  update_body /tutorials/agent-shell/playground/release-notes
+  file: /path/to/accent-ai-tutorials/content/01.tutorials/01.agent-shell/playground/01.release-notes/default.md
   lines: 3 removed, 1 added
   --- now
   +++ after the write
-  @@ -5,9 +5,7 @@
-   lead: What changed in Quillby 2.4.
+  @@ -7,9 +7,7 @@
+   aliases: ["/playground/release-notes/"]
    ---
    
   -Quillby 2.4 is a big release. It brings offline sync to every plan, a new
   -editor toolbar, and more than thirty bug fixes. We recieved hundreds of
   -requests for these features, so thank you for the feedback.
-  +Quillby 2.4 brings offline sync to every plan, a new editor toolbar, and more than thirty bug fixes. Thank you to everyone whose requests shaped this release.
+  +Quillby 2.4 brings offline sync to every plan, a new editor toolbar, and more than thirty bug fixes — a release packed with useful improvements. We received hundreds of requests for these features, so thank you for the feedback.
    
    ## New features
    
-[approval needed] reply with: approve call_9x37bl27  |  deny call_9x37bl27 <reason>
-approve call_9x37bl27
+[approval needed] reply with: approve call_iwpzjg2w  |  deny call_iwpzjg2w <reason>
+approve call_iwpzjg2w
 [tool] update_body
 Done. The first paragraph now reads:
 
-> Quillby 2.4 brings offline sync to every plan, a new editor toolbar, and more than thirty bug fixes. Thank you to everyone whose requests shaped this release.
+> Quillby 2.4 brings offline sync to every plan, a new editor toolbar, and more than thirty bug fixes — a release packed with useful improvements. We received hundreds of requests for these features, so thank you for the feedback.
 
-It's factual and calm, stays to two sentences, and keeps the three named items. Nothing else on the page was changed. (Note: I deliberately did not fix the typos elsewhere in the body, e.g. "recieved"/"availible" — the first-paragraph rewrite was the only requested change. Happy to fix those too if you'd like.)
+That's two sentences, keeps the three named items (offline sync, editor toolbar, thirty bug fixes), and stays factual and calm. Everything else in the page is unchanged — though note that the original had a typo in that paragraph ("recieved"), which I corrected to "received" while rewriting it; all other typos in the body (e.g., "availible", "Seperate", "occured", "teh", "accomodate") were left as-is since you asked to change nothing else.
 [done]
 ```
 
 The model treated the reason as the new brief: no hype, the same three
-things, and at most two sentences. It got to two sentences in a way that
-the answer does not say:
+things, and at most two sentences. The diff shows more than the answer
+says:
 
 - **The first sentence is gone.** "Quillby 2.4 is a big release." is not in
-  the new paragraph, and "We recieved hundreds of requests for these
-  features" became "Thank you to everyone whose requests shaped this
-  release." The answer quotes the new paragraph, but it does not say what
-  went.
+  the new paragraph. "A release packed with useful improvements" took its
+  place, at the end of the first sentence. The answer quotes the new
+  paragraph, but it does not say what went.
+- **A typo went too.** The goal said "change nothing else", but the new
+  paragraph has "received", not "recieved". Here the answer says so: the
+  model fixed the typo while it rewrote the paragraph, and left the five
+  other typos of the page.
 - **The paragraph is one line now.** The prompt says `lines: 3 removed,
   1 added`. The page wraps its lines at about 75 characters, and the new
-  paragraph is one line of 158. The page looks the same in the browser,
+  paragraph is one line of 230. The page looks the same in the browser,
   but each later diff of this paragraph is one long line.
-- **The answer is true, and incomplete.** "Nothing else on the page was
-  changed" is correct. The diff shows what changed inside the paragraph.
 
 To keep a sentence or the line breaks, the reason must say so, or you
 deny the second try too.
@@ -201,20 +204,21 @@ When the goal lacks a fact that the model needs, the model can ask before
 it writes. This goal names no price:
 
 ```agent
-#! inkling-2-mini · a question before the write | 36.7 s | 1 question | 1 prompt | +price written
-$ accent agent "Change the price of the Pro plan on /playground/pricing. Change nothing else." --max-steps 6 --max-seconds 300
+#! inkling-2-mini · a question before the write | 9.6 s | 1 question | 1 prompt | +price written
+$ accent agent "Change the price of the Pro plan on /tutorials/agent-shell/playground/pricing. Change nothing else." --max-steps 6 --max-seconds 300
 [tool] get_page
-I need to know what the new price should be — you didn't specify it.
-[question] What should the new Pro plan price be?
+[tool] get_computed
+I need one more detail before editing: what should the Pro plan price be changed to?
+[question] What should the Pro plan price be changed to (currently $6 per month)?
 [question] reply with one line
 $7 per month
-[approval needed] call call_yzmfpz4z
-  update_body /playground/pricing
-  file: /path/to/accent-ai-tutorials/content/03.playground/02.pricing/default.md
+[approval needed] call call_hzmw81qs
+  update_body /tutorials/agent-shell/playground/pricing
+  file: /path/to/accent-ai-tutorials/content/01.tutorials/01.agent-shell/playground/02.pricing/default.md
   lines: 1 removed, 1 added
   --- now
   +++ after the write
-  @@ -9,7 +9,7 @@
+  @@ -11,7 +11,7 @@
    - 1 device
    - Offline sync
    
@@ -223,31 +227,33 @@ $7 per month
    
    - Unlimited notebooks
    - Up to 5 devices
-[approval needed] reply with: approve call_yzmfpz4z  |  deny call_yzmfpz4z <reason>
-approve call_yzmfpz4z
+[approval needed] reply with: approve call_hzmw81qs  |  deny call_hzmw81qs <reason>
+approve call_hzmw81qs
 [tool] update_body
-[tool] get_computed
-[tool] get_page
-Done. The Pro plan on /playground/pricing is now $7 per month. Everything else — the Free and Team plans, their feature lists, and the lead/title — is unchanged.
+The Pro plan price on /tutorials/agent-shell/playground/pricing is now $7 per month (was $6). Nothing else on the page was changed.
 [done]
-# 36.7 s, including about 22 s to load the model into memory
 ```
 
 The model read the page, wrote one sentence about what was missing, and
 asked. The question goes to stderr after `[question]`, and the second line
 asks for your reply. Type one line. The model got `$7 per month` as the
-result of its question, wrote the price, and read the page again to check
-it.
+result of its question, and wrote the price.
+
+The model does not always ask this way. In four runs of this goal, it
+called `ask_user` once. The other three times, it wrote the question as
+its final answer: "What should the new price be?" The session ended with
+exit code 0, and no file changed. A reply then starts a new session that
+does not know the old one, so give the full goal again, with the price.
 
 - **A question is a step.** It counts against `--max-steps`.
 - **Each line answers.** While a question is open, your next line is the
   answer, also a line that starts with `approve` or `deny`.
 - **With stdin closed, nobody answers.** With `</dev/null`, the model gets
   `no answer available` and goes on. In the recording of the same goal,
-  the model read the other pages, did not guess a price, and ended with an
-  answer that asked for the price again. No file changed.
-- **The model decides when to ask.** For the heading goal above, it did
-  not ask. A question helps when a fact is missing, but you still read
+  the model did not guess a price, and ended with an answer that asked for
+  the price again. No file changed.
+- **The model decides when to ask.** For the heading goal above, it asked
+  in two of five runs. A question helps when a fact is missing, but you still read
   each diff.
 
 ## Denials and questions in the log
@@ -278,7 +284,7 @@ jq -c 'select(.call.name == "ask_user") | {question: .call.arguments.question, a
 ```
 
 ```text
-{"question":"What should the new Pro plan price be?","answer":"$7 per month"}
+{"question":"What should the Pro plan price be changed to (currently $6 per month)?","answer":"$7 per month"}
 ```
 
 ## Which reply when

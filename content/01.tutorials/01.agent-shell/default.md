@@ -61,8 +61,8 @@ budget runs out. The exit code tells which. Then you look at `git diff`.
 <li><strong>Put the site under git before the first session.</strong> The prompt shows each write, but <code>git diff</code> shows the whole session in one place, and <code>git restore</code> is your undo.</li>
 <li><strong>Ask before you edit.</strong> A read-only goal never asks for approval and finds real problems. <a href="/tutorials/agent-shell/read-only/">Chapter 2</a></li>
 <li><strong>Read the diff at the prompt.</strong> The prompt shows each write before it happens. For six spelling fixes it said <code>6 removed, 6 added</code>, and each pair differed by one word. <a href="/tutorials/agent-shell/first-edit/">Chapter 3</a></li>
-<li><strong>Set <code>max_completion_tokens: 16384</code> for a thinking model.</strong> In 2 of 10 runs of one goal, the last turn of inkling used more than the default limit of 4,096 tokens. At the limit, the session ends with no answer and exit code 3. <a href="/tutorials/agent-shell/setup/">Chapter 1</a></li>
-<li><strong>Trust the diff, not the summary.</strong> After a denial, the model deleted the first sentence of a paragraph and joined the paragraph into one line. The answer said that nothing else was changed, which was true, and named neither change. The diff did. <a href="/tutorials/agent-shell/steer-and-deny/">Chapter 4</a></li>
+<li><strong>Set <code>max_completion_tokens: 16384</code> for a thinking model.</strong> In 4 of 10 runs of one goal, the last turn of inkling needed more than the default limit of 4,096 tokens. At the limit, the session ends with no answer (exit code 3) or with an answer that stops in the middle (exit code 4). <a href="/tutorials/agent-shell/setup/">Chapter 1</a></li>
+<li><strong>Trust the diff, not the summary.</strong> After a denial, the model deleted the first sentence of a paragraph and joined the paragraph into one line. The answer quoted the new paragraph and named a typo that it fixed, but it named neither of these changes. The diff did. <a href="/tutorials/agent-shell/steer-and-deny/">Chapter 4</a></li>
 </ol>
 
 ## Use this site as your workbench
@@ -81,7 +81,7 @@ accent serve --no-tls
 accent agent "List every page under /tutorials/agent-shell/playground. Do not edit anything."
 ```
 
-Open <http://127.0.0.1:4410/playground/release-notes> and keep it open
+Open <http://127.0.0.1:4410/tutorials/agent-shell/playground/release-notes> and keep it open
 while you run chapter 3. The page changes in the browser when you approve
 the write.
 
@@ -124,7 +124,7 @@ git restore content/01.tutorials/01.agent-shell/playground
 
 - **Setup.** `accent` 0.30.0-rc.3, Ollama 0.40.19, `inkling-2-mini`
   (26.4B, nvfp4, thinking on by default), on an Apple Silicon Mac with 96 GB.
-  The recordings were made on 2026-12-05.
+  The recordings were made on 2026-12-06.
 - **What is real.** The tool lines, the prompts, the diffs, the replies,
   the answers and the times are copied from the recordings. The recording
   also gave a `--session-log` path and a local endpoint, which the
@@ -141,7 +141,7 @@ git restore content/01.tutorials/01.agent-shell/playground
 
 <div class="stats">
 <div class="stat"><b>17</b><span>real sessions with inkling-2-mini, recorded for this guide</span></div>
-<div class="stat"><b>44.3 s</b><span>to find every contradiction across three pages</span></div>
+<div class="stat"><b>57.0 s</b><span>to find every contradiction across three pages</span></div>
 <div class="stat"><b>1</b><span>prompt for six spelling fixes, with the full diff</span></div>
 <div class="stat"><b>0</b><span>bytes written when stdin is <code>/dev/null</code></span></div>
 </div>
@@ -149,26 +149,29 @@ git restore content/01.tutorials/01.agent-shell/playground
 ---section: hero---
 
 ```agent
-#! inkling-2-mini · read-only audit | 44.3 s | +0 writes
-$ accent agent "Compare /playground/pricing, /playground/faq and /playground/release-notes. List every fact on which two pages disagree. For each one, quote the sentence from each page. Do not edit anything."
+#! inkling-2-mini · read-only audit | 57.0 s | +0 writes
+$ accent agent "Compare /tutorials/agent-shell/playground/pricing, /tutorials/agent-shell/playground/faq and /tutorials/agent-shell/playground/release-notes. List every fact on which two pages disagree. For each one, quote the sentence from each page. Do not edit anything."
 [tool] get_page
 [tool] get_page
 [tool] get_page
-[thought] 34 s
-Here are the disagreements I found across the three pages:
+[thought] 22 s
+[tool] get_computed
+[tool] get_computed
+[tool] get_computed
+[thought] 22 s
+Here are the disagreements across the three pages. (No edits made.)
 
-**1. Free plan notebook count**
-- Pricing (/playground/pricing): "- 3 notebooks" (under "## Free")
-- FAQ (/playground/faq): "The Free plan includes 5 notebooks."
+**1. Free plan notebook count — Pricing vs FAQ**
+- Pricing (`## Free`): "- 3 notebooks"
+- FAQ (`## How many notebooks does the Free plan include?`): "The Free plan includes 5 notebooks."
 
-**2. Pro plan monthly price**
-- Pricing (/playground/pricing): "## Pro: $6 per month"
-- FAQ (/playground/faq): "Pro costs $8 per month, or $80 per year."
+**2. Pro monthly price — Pricing vs FAQ**
+- Pricing (`## Pro: $6 per month`): "Pro: $6 per month"
+- FAQ (`## How much does Pro cost?`): "Pro costs $8 per month, or $80 per year."
 
-**3. Devices for Pro / offline sync**
-- Pricing (/playground/pricing): "- Up to 5 devices" (under "## Pro")
-- FAQ (/playground/faq): "Offline sync works on up to 3 devices on the Pro plan."
-- Release notes (/playground/release-notes): "Offline sync works on up to 5 devices."
+**3. Pro plan device limit — Pricing vs FAQ**
+- Pricing (`## Pro: $6 per month`): "- Up to 5 devices"
+- FAQ (`## On how many devices does offline sync work?`): "Offline sync works on up to 3 devices on the Pro plan."
 …
 [done]
 ```
