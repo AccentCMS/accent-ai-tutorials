@@ -8,7 +8,7 @@ lead: The goal is the only instruction that the model receives from you. Four pa
 learn:
   - The four parts of a good goal
   - Every goal in this guide, and what it gave
-  - A one-answer goal that finished in 5 seconds
+  - A one-answer goal that finished in 6 seconds
   - How to check a frontmatter edit at the prompt
 menu:
   order: 6
@@ -27,35 +27,42 @@ menu:
 
 | Goal (shortened) | Time | Prompts | Result |
 |---|---|---|---|
-| List every page, with the word count… (`--max-completion-tokens 4096`) | 55.3 s | 0 | **No answer**: the model thought until the limit |
-| The same, with the limit of 16384 from the config | 79.8 s | 0 | Full list; the word counts are estimates, which the model marked with ~ |
-| Compare three pages, quote each disagreement | 41.2 s | 0 | All 3 contradictions, quoted exactly |
-| Fix the spelling. Change nothing else. | 14.0 s | 1 | 6 correct fixes |
-| Make the headings consistent | 28.6 s | 2 | Title case, after one steering message |
-| Rewrite the first paragraph to be more exciting | 24.4 s | 2 | Calm version, after one denial with a reason; a sentence deleted that the answer did not name |
-| Fix every page under /playground (`--max-steps 3`) | 33.2 s | 0 | No writes; a correct plan |
-| Compare three pages, resumed after a kill | 27.2 s | 0 | Full answer with no new reads, and two more findings |
-| Suggest a better lead, sentence only | 5.0 s | 0 | One sentence, ready to use |
-| Write a better lead | 12.9 s | 1 | The `lead` field, one sentence |
-| Set the frontmatter field lead to a better lead | 12.5 s | 1 | The `lead` field, one sentence |
-| Make the FAQ agree with the pricing page | 20.6 s | 1 | 3 correct facts; "$80 per year" left as it was |
-| Add one sentence to /playground/team | 9.7 s | 1 | Sentence added, named section kept |
+| List every page, with the word count… (`--max-completion-tokens 1024`) | 16.8 s | 0 | **No answer**, exit code 3: the model thought until the limit |
+| The same, with the limit of 16384 from the config | 33.9 s | 0 | Full list; the word counts are estimates, which the model marked with ~ |
+| Compare three pages, quote each disagreement | 44.3 s | 0 | All 3 contradictions, quoted exactly |
+| Fix the spelling. Change nothing else. | 13.2 s | 1 | 6 correct fixes |
+| Make the headings consistent | 24.4 s | 2 | Title case, after one steering message |
+| Rewrite the first paragraph to be more exciting | 28.2 s | 2 | Calm version, after one denial with a reason; a sentence deleted that the answer did not name |
+| Change the price of the Pro plan | 36.7 s | 1 | One question for the price, then the price that you gave |
+| Fix every page under /playground (`--max-steps 3`) | 24.4 s | 0 | No writes; a correct plan; exit code 5 |
+| Compare three pages, resumed after a kill | 27.6 s | 0 | Full answer with no new reads |
+| Suggest a better lead, sentence only | 5.8 s | 0 | One sentence, ready to use after a fact check |
+| Write a better lead | 14.9 s | 1 | The `lead` field, one sentence |
+| Set the frontmatter field lead to a better lead | 11.2 s | 1 | The `lead` field, one sentence |
+| Make the FAQ agree with the pricing page | 32.2 s | 1 | 3 correct facts; "$80 per year" left as it was |
+| Add one sentence to /playground/team | 8.1 s | 1 | Sentence added, named section kept |
 
-The worst result came from a goal that looked clear: an inventory at the
-default completion limit. The best results came from goals that named the
-page, the change and the form of the answer.
+The worst result came from a completion limit that was too small, not
+from the goal. The price goal lacked a fact, and the model asked for it.
+The best results came from goals that named the page, the change and the
+form of the answer.
 
 ## Ask for an answer that you can use
 
-The fastest session in this guide asks for one sentence and nothing else:
+One of the fastest sessions in this guide asks for one sentence and
+nothing else:
 
 ```agent
-#! inkling-2-mini · one answer | 5.0 s | 1 read | +ready to use
+#! inkling-2-mini · one answer | 5.8 s | 1 read | +ready to use
 $ accent agent "Suggest a better lead for /playground/release-notes: one sentence of at most 20 words that names the three main changes. Answer with the sentence only. Do not edit anything." --max-steps 4 --max-seconds 200
 [tool] get_page
-Quillby 2.4 adds offline sync, a new editor toolbar, and separate work and home notebooks.
+Quillby 2.4 adds offline sync across up to five devices, a new editor toolbar, and separate work and home notebooks.
 [done]
 ```
+
+The sentence is ready to use, but check its facts first. "Up to five
+devices" is true only for the Pro plan: the pricing page gives the Free
+plan 1 device. The model read only the release notes, which give no plan.
 
 The sentence can get into the page in two ways. The agent can write it
 with `update_frontmatter`, after your approval (next section). Or a script
@@ -70,13 +77,14 @@ page, so the model saw `lead: What changed in Quillby 2.4.` and chose the
 field:
 
 ```agent
-#! inkling-2-mini · a lead with no field name | 12.9 s | 1 prompt | +lead field written
+#! inkling-2-mini · a lead with no field name | 14.9 s | 1 prompt | +lead field written
 $ accent agent "Write a better lead for /playground/release-notes: one sentence of at most 20 words that names the three main changes. Change nothing else." --max-steps 6 --max-seconds 300
 [tool] get_page
-[approval needed] call call_80ztqm25
+[tool] get_computed
+[approval needed] call call_e6skwkxu
   update_frontmatter /playground/release-notes
   file: /path/to/accent-ai-tutorials/content/03.playground/01.release-notes/default.md
-  set lead: What changed in Quillby 2.4. -> Quillby 2.4 brings offline sync, a new editor toolbar, and separate work and home notebooks.
+  set lead: What changed in Quillby 2.4. -> Quillby 2.4 adds offline sync on every plan, a new editor toolbar, and separate work and home notebooks.
   lines: 1 removed, 1 added
   --- now
   +++ after the write
@@ -85,18 +93,18 @@ $ accent agent "Write a better lead for /playground/release-notes: one sentence 
    date: 2026-11-02
    author: Release team
   -lead: What changed in Quillby 2.4.
-  +lead: Quillby 2.4 brings offline sync, a new editor toolbar, and separate work and home notebooks.
+  +lead: Quillby 2.4 adds offline sync on every plan, a new editor toolbar, and separate work and home notebooks.
    ---
    
    Quillby 2.4 is a big release. It brings offline sync to every plan, a new
-[approval needed] reply with: approve call_80ztqm25  |  deny call_80ztqm25 <reason>
-approve call_80ztqm25
+[approval needed] reply with: approve call_e6skwkxu  |  deny call_e6skwkxu <reason>
+approve call_e6skwkxu
 [tool] update_frontmatter
-The lead now reads:
+Done. The lead is now:
 
-**"Quillby 2.4 brings offline sync, a new editor toolbar, and separate work and home notebooks."**
+"Quillby 2.4 adds offline sync on every plan, a new editor toolbar, and separate work and home notebooks."
 
-That's 15 words, naming the three main changes (offline sync, editor toolbar, separate work/home notebooks). No other fields or body content were touched.
+That's 18 words and names the three main changes (offline sync, editor toolbar, separate work/home notebooks). No other fields were changed.
 [done]
 ```
 
@@ -109,7 +117,7 @@ name the field in the reason.
 
 To leave the model no choice, name the field in the goal: "Set the
 frontmatter field lead of /playground/release-notes to …". The recording
-of that goal gave the same call, with a different sentence, in 12.5
+of that goal gave the same call, with a different sentence, in 11.2
 seconds.
 
 ## Checklist

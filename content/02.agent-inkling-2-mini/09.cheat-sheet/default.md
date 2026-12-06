@@ -19,6 +19,7 @@ agent:
     endpoint: http://127.0.0.1:11434  # no /v1
     model: inkling-2-mini             # override with --model
     max_completion_tokens: 16384      # for a thinking model
+    # reasoning_effort: low           # think less; none for gemma4
 ```
 
 ```bash
@@ -42,7 +43,10 @@ accent agent "<goal>" \
 | `--session-log` | `.agent-session.jsonl` | One file for each task |
 | `--resume` | off | Same goal, same log, after a crash |
 | `--model` | the config | Try another model for one session |
+| `--reasoning-effort` | the level of the model | `low` for `inkling-2-mini`, `none` for `gemma4` |
 | `--no-stream` | a stream | Show each turn only when it is complete |
+| `--show-thinking` | off | Write the thinking text to stderr |
+| `--no-ask` | off | No questions, for a script that answers only the approval prompts |
 
 ## At a prompt
 
@@ -53,6 +57,18 @@ The prompt shows the diff of the write. Read it, then type:
 | `approve <id>` | Run the call |
 | `deny <id> <reason>` | Skip it; the model reads the reason |
 | any other text | Skip it; the model reads your text as a new instruction |
+
+At a `[question]`, type one line. It is the answer.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | The model answered |
+| 1 | An error, for example no such model |
+| 3 | No answer: the completion limit is too small |
+| 4 | A limit cut the answer |
+| 5 | A budget ran out; stdout has the summary |
 
 ## Goal templates
 
@@ -85,16 +101,16 @@ accent agent "Set the frontmatter field lead of /page to a better lead: one sent
 
 ```bash
 # Agent text into frontmatter, in a script
-LEAD=$(accent agent "Suggest a lead for /page. One sentence. Answer with the sentence only. Do not edit anything." \
-  2>/dev/null </dev/null)
-case "$LEAD" in
-  ""|"["*) echo "no lead: $LEAD" >&2 ;;
-  *) accent content update-frontmatter /page --set "lead=$LEAD" --dry-run ;;
-esac
+if LEAD=$(accent agent "Suggest a lead for /page. One sentence. Answer with the sentence only. Do not edit anything." \
+    2>/dev/null </dev/null); then
+  accent content update-frontmatter /page --set "lead=$LEAD" --dry-run
+else
+  echo "no lead (exit code $?)" >&2
+fi
 ```
 
 ```bash
-# Batch on a branch
+# Batch on a branch (the script adds --no-ask)
 git switch -c agent/<task>
 python3 tools/approve-all.py "<goal>" --max-steps 8
 git diff main
@@ -112,3 +128,4 @@ jq -c 'select(.call) | {tool: .call.name, url: .call.arguments.url, denied: .mes
 3. Read the diff at the prompt, and again in git.
 4. `max_completion_tokens: 16384` for a thinking model.
 5. Trust the diff, not the summary.
+6. In a script, check the exit code, then read the answer.

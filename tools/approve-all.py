@@ -12,6 +12,10 @@ shows it, with each reply that it types.
 
 It answers only the agent's own `[approval needed]` lines on stderr. Text
 from the model (stdout) that looks like a prompt is never answered.
+
+It cannot answer a question of the model, so it runs `accent agent` with
+`--no-ask`. Without that flag, a question would wait until the time limit
+of the session (`--max-seconds`, 900 by default).
 """
 import re
 import subprocess
@@ -29,6 +33,8 @@ if branch in ("", "main", "master"):
 PROMPT = re.compile(r"^\[approval needed\] reply with: approve (\S+)  \|  deny ")
 
 cmd = ["accent", "agent", sys.argv[1], *sys.argv[2:]]
+if "--no-ask" not in cmd:
+    cmd.append("--no-ask")
 proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                         stderr=subprocess.PIPE, text=True, bufsize=1)
 
