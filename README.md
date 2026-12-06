@@ -11,8 +11,8 @@ real commands against them and shows the recorded session.
 
 | # | Tutorial | What it covers |
 |---|---|---|
-| 1 | **accent agent in the shell** | 9 chapters, 17 recorded sessions with `inkling-2-mini` through Ollama 0.40.19 and `accent` 0.30.0-rc.3: connect a model, ask before you edit, read the diff, steer and deny, budgets and resume, goals, scripting, known limits, and a cheat sheet |
-| 2 | **accent agent in the admin chat** | 6 chapters, 11 recorded sessions in the agent chat panel of the admin, with a Core+ license, `inkling-2-mini` and `accent` 0.30.0-rc.3: unlock the admin, the chat panel, approve a write, steer, deny and Later, the audit and session logs, limits and a cheat sheet |
+| 1 | **accent agent in the shell** | 9 chapters, 45 recorded sessions with `inkling-2-mini` (and 9 with `gemma4` for the comparison) through Ollama 0.40.19 and `accent` 0.30.0-rc.3: connect a model, ask before you edit, read the diff, steer and deny, budgets and resume, goals, scripting, known limits, and a cheat sheet |
+| 2 | **accent agent in the admin chat** | 6 chapters, 13 recorded sessions in the agent chat panel of the admin, with a Core+ license, `inkling-2-mini` and `accent` 0.30.0-rc.3: unlock the admin, the chat panel, approve a write, steer, deny and Later, the audit and session logs, limits and a cheat sheet |
 
 Read the tutorials at <https://accentcms.github.io/accent-ai-tutorials/>.
 The site has three parts: the home page at `/`, the tutorials under

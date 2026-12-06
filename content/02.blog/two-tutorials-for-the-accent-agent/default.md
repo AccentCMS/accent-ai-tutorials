@@ -18,7 +18,7 @@ recorded them with the release candidate 0.30.0-rc.3.
 [Tutorial 1](/tutorials/agent-shell/) runs `accent agent` in a terminal,
 with `inkling-2-mini` through Ollama. You ask before you edit, read each
 diff before you approve it, steer and deny, set budgets, and script the
-agent for jobs that repeat. It has nine chapters and 17 recorded sessions.
+agent for jobs that repeat. It has nine chapters and 45 recorded sessions.
 The agent in the shell needs no license key.
 
 ## Tutorial 2: accent agent in the admin chat
@@ -27,13 +27,13 @@ The agent in the shell needs no license key.
 With a Core+ license, the admin has a chat panel. You give a goal, and each
 write opens a dialog with the diff. You approve it, deny it with a reason,
 or put it off with **Later**. Each approved write adds a line to the audit
-log. It has six chapters and 11 recorded sessions.
+log. It has six chapters and 13 recorded sessions.
 
 ## Three rules from the recordings
 
-- **Read the diff, not the reply.** After a denial, the model wrote
-  "Re-sending the edit with that change", and then sent the same diff
-  again.
+- **Read the diff, not the reply.** After a denial, the model sent the
+  same diff again. Its final answer said that the first diff had kept a
+  price, which it had removed.
 - **Give the full goal.** Name the page and the fact. A short reply after
   the end of a session starts a new run that does not know the old one.
 - **Keep git as your undo.** Each practice page comes back with one
