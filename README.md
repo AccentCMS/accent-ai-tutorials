@@ -11,10 +11,15 @@ tutorial runs real commands against them and shows the recorded session.
 
 | # | Tutorial | What it covers |
 |---|---|---|
-| 1 | **accent agent with inkling-2-mini** | 9 chapters, 17 recorded sessions with `inkling-2-mini` through Ollama 0.40.19 and `accent` 0.30.0-rc.3: connect a model, ask before you edit, read the diff, steer and deny, budgets and resume, goals, scripting, known limits, and a cheat sheet |
+| 1 | **accent agent in the shell** | 9 chapters, 17 recorded sessions with `inkling-2-mini` through Ollama 0.40.19 and `accent` 0.30.0-rc.3: connect a model, ask before you edit, read the diff, steer and deny, budgets and resume, goals, scripting, known limits, and a cheat sheet |
 | 2 | **accent agent in the admin chat** | 6 chapters, 11 recorded sessions in the agent chat panel of the admin, with a Core+ license, `inkling-2-mini` and `accent` 0.30.0-rc.3: unlock the admin, the chat panel, approve a write, steer, deny and Later, the audit and session logs, limits and a cheat sheet |
 
 Read the tutorials at <https://accentcms.github.io/accent-ai-tutorials/>.
+The site has three parts: the home page at `/`, the tutorials under
+`/tutorials/` (tutorial 1 at `/tutorials/agent-shell/`, tutorial 2 at
+`/tutorials/agent-admin/`), and a blog at `/blog/` with a feed at
+`/blog/feed.xml`. The old URLs (`/home/`, `/agent-inkling-2-mini/…`,
+`/agent-admin-chat/…`) redirect to the new ones.
 
 ## Run it
 
@@ -41,19 +46,23 @@ the key and the token out of git.
 
 | Path | What it is |
 |---|---|
-| `content/01.home` | The home page of the series. It lists every tutorial |
-| `content/02.agent-inkling-2-mini` | Tutorial 1. Its chapters are the pages below it, ordered by `chapter:` |
-| `content/04.agent-admin-chat` | Tutorial 2. Its screenshots sit next to the page that shows them |
-| `content/03.playground` | The practice pages, with planted mistakes. All tutorials share them |
-| `themes/guide` | The theme: templates (`series`, `guide`, `chapter`, `playground`), styles, and `guide.js`, which renders the session transcripts |
+| `content/default.md` | The home page. It lists every tutorial and the newest posts |
+| `content/01.tutorials` | The tutorials index. Each tutorial is a directory below it |
+| `content/01.tutorials/01.agent-shell` | Tutorial 1. Its chapters are the pages below it, ordered by `chapter:` |
+| `content/01.tutorials/02.agent-admin` | Tutorial 2. Its screenshots sit next to the page that shows them |
+| `content/01.tutorials/*/.recording` | The scripts that recorded each tutorial, with a README. The site does not publish them |
+| `content/02.blog` | The blog. Each post is a directory below it, with a `date:` |
+| `content/03.playground` | The practice pages, with planted mistakes. Both tutorials still share them; they are out of the navigation and out of search engines (`noindex`) |
+| `themes/guide` | The theme: templates (`series`, `guide`, `chapter`, `blog`, `post`, `playground`), styles, fonts, and `guide.js`, which renders the session transcripts |
 | `tools/approve-all.py` | Approves every write of a session; refuses to run on `main` (chapter 7) |
 | `.github/workflows/pages.yml` | Builds on every push; publishes to GitHub Pages when the repository is public |
 
 ## Add a tutorial
 
-1. Make a directory under `content/`, for example `content/04.my-topic`.
-   Its `default.md` uses `template: guide` and gives a `guide:` number, the
-   order on the home page. Optional: `headline:` for the large heading,
+1. Make a directory under `content/01.tutorials/`, for example
+   `content/01.tutorials/03.my-topic`. Its `default.md` uses
+   `template: guide` and gives a `guide:` number, the order on the home
+   page. Optional: `headline:` for the large heading,
    `highlight:` for a word to keep on one line and mark in red,
    `sessions:` for the count of recordings, and `stack:` for the tools
    that the tutorial uses.
@@ -61,13 +70,25 @@ the key and the token out of git.
    `chapter:` (its number), `minutes:`, and `learn:` (a list). A chapter
    whose URL ends in `/cheat-sheet` gets a button on the tutorial page.
 3. Run the sessions for real against `/playground`, and copy them into
-   `agent` blocks (see below). Name the versions in the tutorial.
+   `agent` blocks (see below). Name the versions in the tutorial. Keep
+   the scripts that ran them in a `.recording` directory of the
+   tutorial.
 4. For a screenshot, put the PNG next to the `default.md` of the page, and
    wrap the Markdown image in `<figure class="shot">` with a
    `<figcaption>`. Leave a blank line before and after the image.
 
+Keep everything that a tutorial uses in its own directory: the pages,
+the screenshots and other files. The site loads nothing from other
+servers; the fonts are files of the theme.
+
 The home page, the chapter sidebar, the breadcrumb, the pager and the
 counts come from the directory layout. Nothing else needs a change.
+
+## Write a post
+
+Make a directory under `content/02.blog/` with a `default.md` that has
+`template: post`, a `date:` and a `lead:`. The blog page, the feed and the
+home page list the posts by date, newest first.
 
 The branch `agent/faq-facts` is the real agent edit of chapter 7, recorded
 with 0.30.0-rc.3.

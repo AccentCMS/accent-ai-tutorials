@@ -1,0 +1,3 @@
+{"goal": "Change the price of the Pro plan on /playground/pricing. Change nothing else.",
+ "panelOnly": true, "timeout": 240,
+ "actions": [{"type": "answer", "text": "$7 per month"}, {"type": "approve"}]}

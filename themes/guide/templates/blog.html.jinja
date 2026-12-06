@@ -1,0 +1,25 @@
+{% extends "base.html.jinja" %}
+{% block body_class %}page-blog{% endblock %}
+
+{#- The blog index. Its `content:` block collects the pages below it,
+    newest first, and `feed: true` writes their feed next to it. -#}
+{% block content %}
+<section class="series-hero">
+  <div class="wrap">
+    <p class="eyebrow">{{ site.name }}</p>
+    <h1>{{ page.custom.headline or page.title }}</h1>
+    {% if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
+    <p class="feed-link"><a href="{{ '/' ~ (page.url | trim('/')) ~ '/feed.xml' }}">Subscribe to the feed</a></p>
+  </div>
+</section>
+<div class="wrap">
+  <ul class="post-list">
+    {% for post in page.collection %}
+    <li><a class="post-card" href="{{ post.url }}">{% if post.date %}<time datetime="{{ post.date }}">{{ post.date | date("%-d %B %Y") }}</time>{% endif %}<strong>{{ post.title }}</strong>{% if post.lead %}<span>{{ post.lead }}</span>{% endif %}</a></li>
+    {% else %}
+    <li class="post-empty">No posts yet.</li>
+    {% endfor %}
+  </ul>
+  {% if page.content %}<div class="content home-content">{{ page.content | safe }}</div>{% endif %}
+</div>
+{% endblock %}

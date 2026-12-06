@@ -26,7 +26,7 @@
   <article class="page chapter">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <ol>
-        <li><a href="{{ url('/home') }}">Tutorials</a></li>
+        <li><a href="{{ url('/tutorials') }}">Tutorials</a></li>
         {% if guide %}<li><a href="{{ guide.url }}">{{ guide.nav_title or guide.title }}</a></li>{% endif %}
         <li aria-current="page">{{ page.nav_title or page.title }}</li>
       </ol>

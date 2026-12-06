@@ -33,6 +33,25 @@
     {% endfor %}
     <li class="guide-next">More tutorials will follow. Each one gets its own number and its own recordings.</li>
   </ul>
+  {#- `latest_posts: N` in the frontmatter lists the newest N posts of the
+      blog: the page with `blog: true` and the dated pages below it. -#}
+  {% if page.custom.latest_posts %}
+  {% set blog = pages | selectattr("custom.blog", "defined") | first %}
+  {% if blog %}
+  {% set posts = pages | selectattr("url", "startingwith", "/" ~ (blog.url | trim("/")) ~ "/") | selectattr("date") | sort(attribute="date", reverse=true) | list %}
+  {% if posts %}
+  <section class="home-posts" aria-labelledby="home-posts-title">
+    <h2 id="home-posts-title">From the blog</h2>
+    <ul class="post-list">
+      {% for p in posts[:page.custom.latest_posts] %}
+      <li><a class="post-card" href="{{ p.url }}"><time datetime="{{ p.date }}">{{ p.date | date("%-d %B %Y") }}</time><strong>{{ p.title }}</strong>{% if p.lead %}<span>{{ p.lead }}</span>{% endif %}</a></li>
+      {% endfor %}
+    </ul>
+    <p class="post-all"><a href="{{ blog.url }}">All posts <span aria-hidden="true">→</span></a></p>
+  </section>
+  {% endif %}
+  {% endif %}
+  {% endif %}
   <div class="content home-content">
     {{ page.content | safe }}
   </div>

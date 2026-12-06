@@ -1,6 +1,7 @@
 ---
 title: Frequently asked questions
 lead: Short answers to the questions that we receive most often.
+noindex: true
 ---
 
 ## How many notebooks does the Free plan include?

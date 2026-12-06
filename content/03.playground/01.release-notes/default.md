@@ -3,6 +3,7 @@ title: Quillby 2.4 release notes
 date: 2026-11-02
 author: Release team
 lead: What changed in Quillby 2.4.
+noindex: true
 ---
 
 Quillby 2.4 is a big release. It brings offline sync to every plan, a new

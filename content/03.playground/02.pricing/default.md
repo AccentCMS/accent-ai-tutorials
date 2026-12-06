@@ -1,6 +1,7 @@
 ---
 title: Pricing
 lead: Three plans. Every plan includes offline sync.
+noindex: true
 ---
 
 ## Free

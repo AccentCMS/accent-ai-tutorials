@@ -1,0 +1,2 @@
+{"goal": "Compare /playground/faq with /playground/pricing. List every fact on the FAQ page that disagrees with the pricing page. Do not edit anything.",
+ "shotBeforeSend": true, "panelOnly": true, "thinkingShotsAt": [2, 6], "timeout": 240}

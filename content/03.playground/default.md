@@ -4,6 +4,7 @@ lead: Practice pages for the tutorials. Every example runs against these pages. 
 template: playground
 menu:
   order: 3
+noindex: true
 ---
 
 These pages describe **Quillby**, a made-up notes app. They contain
