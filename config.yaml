@@ -13,9 +13,10 @@ site:
   name: "Accent AI tutorials"
   description: "Hands-on tutorials for the AI features of Accent CMS, built from real recorded sessions."
   # Values for the templates, read as site.extra.*. The header links the
-  # GitHub icon to `github`.
+  # GitHub icon to `github`, and the "Get Accent" button to `download`.
   extra:
     github: https://github.com/AccentCMS/accent-ai-tutorials
+    download: https://accentcms.dev/download
 
 # Content-hash the theme's CSS and JS in `accent build`, so a reader never
 # keeps an old stylesheet or script after a deploy. base.html.jinja uses
