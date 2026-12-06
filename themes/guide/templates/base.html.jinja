@@ -25,10 +25,10 @@
   <link rel="icon" type="image/png" sizes="16x16" href="{{ url('/theme/assets/img/favicon-16x16.png') }}">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ url('/theme/assets/img/apple-touch-icon.png') }}">
   <meta name="theme-color" content="#FF4F3E">
-  {#- The Accent brand faces for body text and code, loaded as the brand site loads them. -#}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600;700&display=swap">
+  {#- The Accent brand faces are files of this theme (assets/fonts); the
+      stylesheet declares them. Preload the body face so text does not
+      change its font after the first paint. -#}
+  <link rel="preload" href="{{ url('/theme/assets/fonts/source-sans-3-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
   {#- `| fingerprint` puts a content hash in each asset URL, so a reader
       never keeps an old stylesheet or script after a deploy. -#}
   {% for css in theme.assets.css %}
