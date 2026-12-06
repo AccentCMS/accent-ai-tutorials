@@ -122,6 +122,10 @@ export async function run(page, CFG) {
       await shot('question', panel);
       await page.locator('#agent-chat-input').fill(a.text);
       await page.locator('.agent-chat-form button[type=submit]').click(); note('you', 'answer: ' + a.text);
+      // The status says "Waiting for your answer" until the run goes on. A
+      // second answer sent before that would reach the model as a steer.
+      await page.waitForFunction((sel) => !/Waiting for your answer/.test((document.querySelector(sel) || {}).textContent || ''),
+        `${panel} .agent-chat-status`, { timeout: 15000 }).catch(() => {});
       continue;
     }
     if (/Session ended/.test(status) && actions.length && actions[0].type === 'answer') {

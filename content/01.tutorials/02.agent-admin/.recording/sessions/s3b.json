@@ -1,0 +1,3 @@
+{"goal": "Make /tutorials/agent-admin/playground/faq agree with /tutorials/agent-admin/playground/pricing. The pricing page is correct.",
+ "panelOnly": true, "timeout": 300,
+ "actions": [{"type": "deny", "reason": "Do not give a yearly price. The pricing page has none, so remove it."}, {"type": "approve"}]}
