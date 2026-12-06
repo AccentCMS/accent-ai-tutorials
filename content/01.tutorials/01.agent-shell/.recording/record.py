@@ -36,12 +36,14 @@ SESSIONS = [
     dict(name="03-spelling", replies=["approve"], default="deny",
          cmd=A + ["Fix the spelling mistakes in /tutorials/agent-shell/playground/release-notes. Change nothing else.",
                   "--max-steps", "10", "--max-seconds", "300"]),
-    # The goal does not say which case. The operator reads the diff and asks
-    # for the other one.
+    # The goal does not say which case. When the model asks, the operator
+    # answers title case and approves. When it chooses, the operator reads
+    # the diff and asks for the other case.
     dict(name="04a-steer", default="deny",
-         replies=[{"if": r"^  \+## Known issues$",
-                   "then": "steer: Use title case for every heading, like Bug Fixes. Do not change the words.",
-                   "else": "steer: Use sentence case for every heading, like New features. Do not change the words."},
+         replies=[{"asked": "approve",
+                   "not_asked": {"if": r"^  \+## Known issues$",
+                                 "then": "steer: Use title case for every heading, like Bug Fixes. Do not change the words.",
+                                 "else": "steer: Use sentence case for every heading, like New features. Do not change the words."}},
                   "approve"],
          answers=["Title case, like Bug Fixes. Do not change the words."],
          cmd=A + ["Make the headings of /tutorials/agent-shell/playground/release-notes consistent. Change nothing else.",

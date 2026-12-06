@@ -7,7 +7,8 @@ DIR is the folder of the raw recordings, such as recordings/agent-shell.
 - The command comes from N.timing.json, with the goal in double quotes and
   without the proxy --endpoint and the per-test --session-log.
 - Log lines (a timestamp and a level) are left out.
-- A `[thought] N s` line with N under MIN_THOUGHT (default 5) is left out.
+- A `[thought] N s` line with N under MIN_THOUGHT (default 5) is left out,
+  also when it landed inside a line of the model's text.
 - The local path of the worktree shows as /path/to/accent-ai-tutorials.
 - A `[done]` that the stream put at the end of a text line goes on a line
   of its own.
@@ -44,6 +45,11 @@ LOG = re.compile(r"^\d{4}-\d\d-\d\dT[\d:.]+Z\s+(INFO|WARN|DEBUG|ERROR)\b")
 text = "".join(json.loads(l)["x"] for l in open(os.path.join(D, N + ".events.jsonl")))
 text = text.replace(W + "/./", "/path/to/accent-ai-tutorials/").replace(W, "/path/to/accent-ai-tutorials")
 text = re.sub(r"(?<=\S)\[done\]", "\n[done]", text)
+# A short `[thought]` line from stderr can land inside a line of the model's
+# text, which arrives on stdout. Drop it there too; keep a long one on a line
+# of its own.
+text = re.sub(r"(?<=[^\n])\[thought\] (\d+) s\n",
+              lambda m: "" if int(m.group(1)) < MIN_THOUGHT else f"\n[thought] {m.group(1)} s\n", text)
 THOUGHT = re.compile(r"^\[thought\] (\d+) s$")
 for l in text.split("\n"):
     if LOG.match(l):

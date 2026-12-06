@@ -13,6 +13,9 @@ Replies, in order, one per `[approval needed] reply with:` line:
   "steer: <text>"      -> <text>
   {"if": RE, "then": R1, "else": R2}  -> R1 when RE matches the preview of
                                          this prompt, else R2
+  {"asked": R1, "not_asked": R2}      -> R1 when the model asked a question
+                                         before this prompt, else R2
+                                         (R1 and R2 can be any reply above)
 When the list is used up, --default decides (approve, or deny with
 "no more approvals in this test").
 
@@ -173,6 +176,8 @@ preview = []
 def reply_for(cid):
     i = timing["prompts"] - 1
     r = replies[i] if i < len(replies) else a.default
+    if isinstance(r, dict) and "asked" in r:
+        r = r["asked"] if timing["questions"] else r["not_asked"]
     if isinstance(r, dict):
         hit = re.search(r["if"], "\n".join(preview), re.M) is not None
         r = r["then"] if hit else r["else"]
