@@ -6,7 +6,7 @@ headline: Edit your site from the admin chat. Approve each write.
 highlight: admin chat
 lead: A hands-on tutorial for the agent chat panel of the Accent admin, with a Core+ license and inkling-2-mini through Ollama. Give a goal in the browser, read each diff in a dialog, and find every write in the audit log. Every session on these pages ran on this site.
 guide: 2
-sessions: 11
+sessions: 13
 stack:
   - accent 0.30
   - Core+ license
@@ -62,12 +62,12 @@ sequenceDiagram
 Each approved write adds one line to the audit log. The session log keeps
 every turn of the model.
 
-## Five rules from eleven sessions
+## Five rules from thirteen sessions
 
 <ol class="rules">
-<li><strong>Read the diff, not the reply.</strong> After a denial, the model wrote "Understood — removing the yearly price. Re-sending the edit with that change". The second diff was the same as the first. <a href="/tutorials/agent-admin/steer-deny-later/">Chapter 4</a></li>
+<li><strong>Read the diff, not the reply.</strong> After a denial, the model sent the same diff again. Its final answer said that the first diff had kept the yearly price. It had not. <a href="/tutorials/agent-admin/steer-deny-later/">Chapter 4</a></li>
 <li><strong>Do not press Enter when the dialog opens.</strong> The Approve button has the focus. Read the diff first, then click. <a href="/tutorials/agent-admin/approve/">Chapter 3</a></li>
-<li><strong>After "Session ended", write a full goal.</strong> The panel keeps the old messages on the screen, but the next message starts a new run that does not know them. A reply of one line made the model read seven pages and then ask what to do. <a href="/tutorials/agent-admin/steer-deny-later/">Chapter 4</a></li>
+<li><strong>After "Session ended", write a full goal.</strong> The panel keeps the old messages on the screen, but the next message starts a new run that does not know them. A reply of one line made the model read eight pages and then ask what to do. <a href="/tutorials/agent-admin/steer-deny-later/">Chapter 4</a></li>
 <li><strong>Use Later when you need time.</strong> The run waits. A dot on the Agent chat button shows on every admin screen, and <em>Review pending write</em> opens the same dialog again. <a href="/tutorials/agent-admin/steer-deny-later/">Chapter 4</a></li>
 <li><strong>Check the result in the Diff view of the page.</strong> The page editor shows the change against git, next to a live preview. <code>git restore</code> is still your undo. <a href="/tutorials/agent-admin/approve/">Chapter 3</a></li>
 </ol>
@@ -87,8 +87,8 @@ git restore content/01.tutorials/02.agent-admin/playground
 - **Setup.** `accent` 0.30.0-rc.3 with `accent serve --no-tls`, Ollama
   0.40.19 and `inkling-2-mini`, on the same Mac as tutorial 1. The model
   was loaded into memory before the first session, so no time on these
-  pages includes the load. Chromium, 1280 × 800 pixels. The recordings
-  were made on 2026-12-06.
+  pages includes the load. Chrome, 1280 × 800 pixels (the dashboard
+  1280 × 880). The recordings were made on 2026-12-06.
 - **License.** The recordings ran with a Pro key. Core+ unlocks the same
   admin and the same chat panel. Only the roles in
   [chapter 5](/tutorials/agent-admin/records/) need a Standard or Pro key.
@@ -104,9 +104,9 @@ git restore content/01.tutorials/02.agent-admin/playground
 ---section: stats---
 
 <div class="stats">
-<div class="stat"><b>11</b><span>real sessions in the admin chat with inkling-2-mini, recorded for this guide</span></div>
-<div class="stat"><b>22.8 s</b><span>for a write, a denial with a reason, and the corrected write</span></div>
-<div class="stat"><b>8</b><span>approved writes, and 8 lines in the audit log</span></div>
+<div class="stat"><b>13</b><span>real sessions in the admin chat with inkling-2-mini, recorded for this guide</span></div>
+<div class="stat"><b>33.6 s</b><span>for a write, a denial with a reason, and the corrected write</span></div>
+<div class="stat"><b>10</b><span>approved writes, and 10 lines in the audit log</span></div>
 <div class="stat"><b>0</b><span>lines in the audit log for a denied write</span></div>
 </div>
 

@@ -22,8 +22,8 @@ clear:
 Fix the spelling mistakes on /tutorials/agent-admin/playground/release-notes. Change nothing else.
 ```
 
-The agent read the page at 0.6 s. The model then thought for 11 s. At
-12.8 s, the dialog opened:
+The agent read the page at 1.6 s. The model then thought for 7 s. At
+10.5 s, the dialog opened:
 
 <figure class="shot">
 
@@ -43,7 +43,7 @@ file: /path/to/accent-ai-tutorials/content/01.tutorials/02.agent-admin/playgroun
 lines: 6 removed, 6 added
 --- now
 +++ after the write
-@@ -6,25 +6,25 @@
+@@ -7,25 +7,25 @@
  ---
  
  Quillby 2.4 is a big release. It brings offline sync to every plan, a new
@@ -91,19 +91,19 @@ Below the box are a field for a denial reason, and three buttons:
 
 After **Approve**, the panel showed *Write approved.* and
 *Running update_body…*. The model then wrote its answer. The session
-ended at 15.8 s:
+ended at 14.7 s:
 
 ```text
-Fixed the spelling mistakes in `/tutorials/agent-admin/playground/release-notes`. Changes made:
+Fixed the spelling mistakes in `/tutorials/agent-admin/playground/release-notes`:
 
-- "recieved" → "received"
-- "availible" → "available"
-- "Seperate" → "Separate"
-- "occured" → "occurred"
-- "teh" → "the"
-- "accomodate" → "accommodate"
+- recieved → received
+- availible → available
+- Seperate → Separate
+- occured → occurred
+- teh → the
+- accomodate → accommodate
 
-Everything else — including the headings' capitalization ("Bug Fixes", "known issues") and all wording — was left untouched.
+Everything else (headings, wording, frontmatter, structure) is unchanged.
 ```
 
 The answer matches the diff: six words, and the headings stay as they
@@ -111,8 +111,10 @@ were. [Chapter 4](/tutorials/agent-admin/steer-deny-later/) fixes the headings.
 
 ## Check the result in the page editor
 
-Open **Pages**, then **Quillby 2.4 release notes**. The editor shows the
-page with a live preview. Click **Diff**:
+Open **Pages**, then **Quillby 2.4 release notes** at
+`/tutorials/agent-admin/playground/release-notes` (tutorial 1 has a page
+with the same title). The editor shows the page with a live preview.
+Click **Diff**:
 
 <figure class="shot">
 
@@ -123,7 +125,7 @@ page with a live preview. Click **Diff**:
 
 The Diff view shows every change since the last commit, also changes
 from earlier sessions. It is the admin version of `git diff`. The public
-page at <http://127.0.0.1:4410/playground/release-notes> shows the change
+page at <http://127.0.0.1:4410/tutorials/agent-admin/playground/release-notes> shows the change
 too.
 
 ## Undo a write

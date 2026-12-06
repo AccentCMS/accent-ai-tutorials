@@ -39,43 +39,41 @@ The panel shows each step as it happens:
 
 ![The chat panel during a session. Below the goal are the lines Thought for 0 s, Running get_page twice, and Thinking … 2 s. The status line says Session running.](thinking.png)
 
-<figcaption>After 3.6 s: the agent read both pages, and the model thinks.</figcaption>
+<figcaption>After 5.5 s: the agent read both pages, and the model thinks.</figcaption>
 </figure>
 
 | Time | In the panel | What happened |
 |---|---|---|
 | 0.3 s | your goal, and *Session running.* | The server started the run |
-| 0.3 s | *Thinking … 0 s* | The model chose its first tools |
-| 1.1 s | *Thought for 0 s*, then *Running get_page…* (two times) | The agent read the FAQ page and the pricing page |
-| 1.4 s | *Thinking … 0 s*, *… 1 s*, up to *Thought for 5 s* | The model compared the pages |
-| 6.6 s | the answer, word by word | The model wrote its answer |
-| 10.5 s | the answer with a green border, and *Session ended — send a message to start a new one.* | The run ended |
+| 1.3 s | *Thinking … 0 s* | The model chose its first tools |
+| 2.1 s | *Thought for 0 s*, then *Running get_page…* (two times) | The agent read the FAQ page and the pricing page |
+| 3.4 s | *Thinking … 0 s*, *… 1 s*, up to *Thought for 5 s* | The model looked at the two pages |
+| 9.2 s | *Running get_computed…* (two times) | The agent read the computed values of the pages. These pages have none |
+| 10.8 s | *Thinking … 0 s*, up to *Thought for 7 s* | The model compared the pages |
+| 18.4 s | the answer, word by word | The model wrote its answer |
+| 21.5 s | the answer with a green border, and *Session ended — send a message to start a new one.* | The run ended |
 
-The session ended after 10.5 s. The model found the three facts that disagree.
+The session ended after 21.5 s. The model found the three facts that disagree.
 This is the answer as the panel showed it, with the Markdown as plain
 text:
 
 ```text
-Here's the comparison. The FAQ and pricing pages are consistent on most points, but three facts disagree:
+I compared the two pages (body text plus frontmatter; neither page exposes computed values). Here are the FAQ facts that disagree with the pricing page:
 
-**1. Number of notebooks on the Free plan**
-- FAQ: "The Free plan includes 5 notebooks."
-- Pricing: Free includes **3 notebooks**.
+1. **Free plan notebook count** — FAQ: "The Free plan includes 5 notebooks." Pricing: Free includes **3 notebooks**.
+2. **Pro monthly price** — FAQ: "Pro costs **$8 per month**, or $80 per year." Pricing: Pro is **$6 per month**.
+3. **Pro device limit for offline sync** — FAQ: "Offline sync works on up to **3 devices** on the Pro plan." Pricing: Pro includes offline sync and allows **up to 5 devices**.
 
-**2. Pro monthly price**
-- FAQ: "Pro costs $8 per month, or $80 per year."
-- Pricing: "**Pro: $6 per month**" (no yearly price stated, so the $80/year figure can't be verified or refuted).
+Facts that agree (no action needed): Pro unlimited notebooks, Pro 30-day version history, Team 1-year version history, Team shared notebooks.
 
-**3. Pro device limit**
-- FAQ: "Offline sync works on up to **3 devices** on the Pro plan."
-- Pricing: Pro includes "Up to **5 devices**" (with offline sync listed as included).
+One note: the FAQ's "$80 per year" figure is not addressed anywhere on the pricing page, so it isn't directly contradicted — it just can't be verified there. If you want, I can flag it as unverifiable alongside the three disagreements, but it is not a fact that disagrees with the pricing page.
 
-Facts that agree (no conflict):
-…
 No edits were made.
 ```
 
-It also listed the facts that agree, so that you can see what it checked.
+It also listed the facts that agree, so that you can see what it checked,
+and it kept "$80 per year" apart: the pricing page gives no yearly price,
+so it can neither confirm nor contradict it.
 
 <figure class="shot shot--panel">
 

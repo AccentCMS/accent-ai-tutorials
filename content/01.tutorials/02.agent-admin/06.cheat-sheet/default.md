@@ -20,12 +20,13 @@ The recordings of this guide hit these limits of the admin chat in
 |---|---|
 | Each run has fixed limits: 25 steps, 200,000 tokens, 15 minutes. The panel has no flags | Give a smaller goal. For a long job, use `accent agent` in a terminal, where you set the limits |
 | One run at a time for each sign-in. A message during a run is a steer, not a new goal | Wait for *Session ended* before you give the next goal |
+| A steer reaches the model at its next turn. The turn that is running does not see it, and while a write waits in the dialog, the steer waits too | To change a pending write, deny it, with the change in the reason |
 | A move to another admin screen clears the transcript. The pending write, a question and the final answer come back | Stay on one screen while the run goes on, or read the session log |
 | The preview in the dialog is plain text. It wraps long lines and shows about 15 lines | Scroll in the box. For a large change, check the Diff view of the page after the write |
 | The panel shows *Write denied.* without your reason | The session log keeps the reason |
 | The panel shows the Markdown of an answer as plain text | Read `**3 notebooks**` as **3 notebooks** |
 | A question can come as the final answer. Your reply then starts a new run that does not know the old one | Write the full goal again, with the page and the fact |
-| The reply of the model can name a change that the diff does not have | Compare each new diff with the one before it |
+| The text of the model can be wrong about its own diffs. After a denial, it sent the same diff again, and its final answer described the first diff wrongly | Compare each new diff with the one before it |
 | With Core+, the admin runs only on `accent serve`. Roles need `--production` and a Standard or Pro key | Use git as your record and your undo |
 | The session logs go to the temp folder of the system | Copy a log that you want to keep |
 

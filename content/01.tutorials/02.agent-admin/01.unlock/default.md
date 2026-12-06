@@ -131,5 +131,8 @@ curl -s http://127.0.0.1:11434/api/generate \
 
 The model then stays in memory for 30 minutes. `ollama ps` shows it.
 
-In the recordings, the load took 22 s. With the model in memory, the
-first goal of [chapter 2](/tutorials/agent-admin/chat-panel/) ended after 10.5 s.
+The time of the load depends on the disk and on the file cache of the
+system. On the Mac of the recordings, it took 2.2 s with the model file
+still in the cache; from the disk, it takes longer. With the model in
+memory, the first goal of [chapter 2](/tutorials/agent-admin/chat-panel/)
+ended after 21.5 s.
