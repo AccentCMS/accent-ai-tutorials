@@ -231,6 +231,9 @@ Three details are for the reviewer:
 - **The branch is real.** This repository has it:
   `git diff origin/main...origin/agent/faq-facts` shows the three lines.
   The three dots compare the branch with the commit that it started from.
+  You can also see the diff
+  [on GitHub](https://github.com/AccentCMS/accent-ai-tutorials/compare/main...agent/faq-facts),
+  without a clone.
 
 Merge the branch when the diff is right. Delete it when it is not:
 

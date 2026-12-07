@@ -97,7 +97,8 @@ Make a directory under `content/02.blog/` with a `default.md` that has
 home page list the posts by date, newest first.
 
 The branch `agent/faq-facts` is the real agent edit of chapter 7, recorded
-with 0.30.0-rc.3.
+with 0.30.0-rc.3. Chapter 7 links to its diff. Do not merge it: the
+practice pages must keep their mistakes.
 
 ## Write a transcript
 
