@@ -3,6 +3,15 @@
 {% block content %}
 <div class="wrap narrow">
   <article class="page">
+    {% if page.parent %}
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="{{ url('/tutorials') }}">Tutorials</a></li>
+        <li><a href="{{ page.parent.url }}">{{ page.parent.nav_title or page.parent.title }}</a></li>
+        <li aria-current="page">{{ page.title }}</li>
+      </ol>
+    </nav>
+    {% endif %}
     <h1>{{ page.title }}</h1>
     {% if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
     <div class="content">{{ page.content | safe }}</div>

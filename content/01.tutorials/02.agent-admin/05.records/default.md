@@ -16,19 +16,19 @@ aliases: ["/agent-admin-chat/records/"]
 ## The audit log
 
 The admin writes one JSON line for each change to a page, to
-`content/.admin/audit.log`. The eleven recorded sessions approved eight
-writes. After them, the log had eight lines:
+`content/.admin/audit.log`. The thirteen recorded sessions approved ten
+writes. After them, the log had ten lines:
 
 ```bash
 cat content/.admin/audit.log
 ```
 
 ```json
-{"ts":"2026-12-06T15:02:32.943399+00:00","actor":"agent","action":"update_body","path":"/playground/release-notes","fields":["body"]}
-{"ts":"2026-12-06T15:03:26.241530+00:00","actor":"agent","action":"update_body","path":"/playground/release-notes","fields":["body"]}
-{"ts":"2026-12-06T15:05:30.775178+00:00","actor":"agent","action":"update_body","path":"/playground/faq","fields":["body"]}
+{"ts":"2026-12-06T22:17:15.329359+00:00","actor":"agent","action":"update_body","path":"/tutorials/agent-admin/playground/release-notes","fields":["body"]}
+{"ts":"2026-12-06T22:19:57.145071+00:00","actor":"agent","action":"update_body","path":"/tutorials/agent-admin/playground/faq","fields":["body"]}
+{"ts":"2026-12-06T22:20:19.191871+00:00","actor":"agent","action":"update_body","path":"/tutorials/agent-admin/playground/release-notes","fields":["body"]}
 …
-{"ts":"2026-12-06T15:11:10.544289+00:00","actor":"agent","action":"update_body","path":"/playground/pricing","fields":["body"]}
+{"ts":"2026-12-06T22:31:47.208501+00:00","actor":"agent","action":"update_body","path":"/tutorials/agent-admin/playground/team","fields":["body"]}
 ```
 
 | Field | Meaning |
@@ -62,10 +62,10 @@ ls "${TMPDIR:-/tmp}/.agent-sessions"
 ```
 
 ```text
-session-20261206T150127.842Z-1.jsonl
-session-20261206T150156.275Z-2.jsonl
+session-20261206T221642.006Z-0.jsonl
+session-20261206T221704.413Z-1.jsonl
 …
-session-20261206T151101.777Z-10.jsonl
+session-20261206T223135.957Z-12.jsonl
 ```
 
 The name has the start time in UTC and the number of the run since the
@@ -75,7 +75,7 @@ and your denial reason. This line is the denial of
 [chapter 4](/tutorials/agent-admin/steer-deny-later/), shortened:
 
 ```json
-{"message":{"role":"tool","content":"denied by the user: Keep the yearly price. Pro costs $60 per year.","tool_call_id":"call_xsffqhxh"},"call":{"id":"call_xsffqhxh","name":"update_body",…}}
+{"message":{"role":"tool","content":"denied by the user: Keep the yearly price. Pro costs $60 per year.","tool_call_id":"call_2y8ida2u"},"call":{"id":"call_2y8ida2u","name":"update_body",…}}
 ```
 
 The goal is not a line of its own. Keep your goals in a note if you need
@@ -89,16 +89,17 @@ one tool call. In the logs, a denied write did not count as a step:
 
 | Session | Chapter | Steps | Tokens |
 |---|---|---|---|
-| Compare two pages | 2 | 2 | 3,859 |
-| Fix six spelling mistakes | 3 | 2 | 6,555 |
-| Deny with a reason, then approve | 4 | 4 | 11,596 |
-| Steer, Later, two writes | 4 | 5 | 15,376 |
-| Answer a question | 4 | 5 | 11,132 |
-| The new run after a reply | 4 | 10 | 30,866 |
+| Compare two pages | 2 | 4 | 6,697 |
+| Fix six spelling mistakes | 3 | 2 | 6,115 |
+| Deny with a reason, then approve | 4 | 4 | 12,360 |
+| Deny, then the same diff again | 4 | 4 | 21,160 |
+| Steer, Later, two writes | 4 | 6 | 17,532 |
+| Answer a question | 4 | 5 | 11,101 |
+| The new run after a reply | 4 | 16 | 90,902 |
 
 Each run of the chat panel can use 25 steps, 200,000 tokens and
-15 minutes. The largest recorded run used 10 steps and 30,866 tokens:
-the run that did not know the goal and read seven pages to find it.
+15 minutes. The largest recorded run used 16 steps and 90,902 tokens:
+the run that did not know the goal and read eight pages to find it.
 
 ## Roles: only in production
 

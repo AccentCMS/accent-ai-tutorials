@@ -50,29 +50,29 @@ The agent suggests the sentence. `accent content update-frontmatter`
 writes it, but only when the agent exits with 0:
 
 ```bash
-if LEAD=$(accent agent "Suggest a better lead for /playground/release-notes: one sentence of at most 20 words that names the three main changes. Answer with the sentence only. Do not edit anything." \
+if LEAD=$(accent agent "Suggest a better lead for /tutorials/agent-shell/playground/release-notes: one sentence of at most 20 words that names the three main changes. Answer with the sentence only. Do not edit anything." \
     --max-steps 4 2>/dev/null </dev/null); then
-  accent content update-frontmatter /playground/release-notes --set "lead=$LEAD" --format plain
+  accent content update-frontmatter /tutorials/agent-shell/playground/release-notes --set "lead=$LEAD" --format plain
 else
   echo "no lead (exit code $?)" >&2
 fi
 ```
 
-The recorded run took 5.3 seconds for both commands:
+The recorded run took 6.6 seconds for both commands:
 
 ```text
-changes: {"action":"set","field":"lead","new_value":"Quillby 2.4 adds offline sync for every plan, a new editor toolbar, and separate work and home notebooks.","old_value":"What changed in Quillby 2.4."}
-file_path: /path/to/accent-ai-tutorials/content/03.playground/01.release-notes/default.md
+changes: {"action":"set","field":"lead","new_value":"Quillby 2.4 adds offline sync to every plan, a new editor toolbar, and separate work and home notebooks.","old_value":"What changed in Quillby 2.4."}
+file_path: /path/to/accent-ai-tutorials/content/01.tutorials/01.agent-shell/playground/01.release-notes/default.md
 unchanged: false
-url: /playground/release-notes
+url: /tutorials/agent-shell/playground/release-notes
 written: true
 ```
 
 ```diff
  author: Release team
 -lead: What changed in Quillby 2.4.
-+lead: Quillby 2.4 adds offline sync for every plan, a new editor toolbar, and separate work and home notebooks.
- ---
++lead: Quillby 2.4 adds offline sync to every plan, a new editor toolbar, and separate work and home notebooks.
+ noindex: true
 ```
 
 `file_path` is the absolute path of the page file on your machine. One
@@ -94,8 +94,8 @@ Three details make the pipe work:
   answer or a summary never reaches the file.
 
 The runs in this guide gave a different sentence each time for the same
-goal, and one of them had a fact that is true only for one plan (compare
-[chapter 6](/tutorials/agent-shell/goals)). Add `--dry-run` to
+goal (compare [chapter 6](/tutorials/agent-shell/goals)). Check the facts of
+each one before it goes into a page. Add `--dry-run` to
 `update-frontmatter` when you want to read the sentence before it is
 written. The agent can also write the field itself with
 `update_frontmatter`, after your approval. Chapter 6 shows how.
@@ -107,28 +107,28 @@ write as soon as the model asks for it. This recording asked for an edit
 on purpose:
 
 ```agent
-#! inkling-2-mini · stdin from /dev/null | 16.2 s | 1 write denied | +0 bytes written
-$ accent agent "Fix the spelling mistakes in /playground/release-notes. Change nothing else." --max-steps 6 </dev/null
+#! inkling-2-mini · stdin from /dev/null | 15.0 s | 1 write denied | +0 bytes written
+$ accent agent "Fix the spelling mistakes in /tutorials/agent-shell/playground/release-notes. Change nothing else." --max-steps 6 </dev/null
 [tool] get_page
-[thought] 10 s
-[approval needed] call call_10mx8ify
-  update_body /playground/release-notes
-  file: /path/to/accent-ai-tutorials/content/03.playground/01.release-notes/default.md
+[thought] 7 s
+[approval needed] call call_yi5zwmxw
+  update_body /tutorials/agent-shell/playground/release-notes
+  file: /path/to/accent-ai-tutorials/content/01.tutorials/01.agent-shell/playground/01.release-notes/default.md
   lines: 6 removed, 6 added
   --- now
   +++ after the write
-  @@ -6,25 +6,25 @@
+  @@ -8,25 +8,25 @@
    ---
    
    Quillby 2.4 is a big release. It brings offline sync to every plan, a new
   -editor toolbar, and more than thirty bug fixes. We recieved hundreds of
   +editor toolbar, and more than thirty bug fixes. We received hundreds of
    requests for these features, so thank you for the feedback.
-  …
-[approval needed] reply with: approve call_10mx8ify  |  deny call_10mx8ify <reason>
-I found the spelling mistakes in `/playground/release-notes`, but the fix did not go through — the edit was rejected ("user channel closed"), so the page is unchanged.
+…
+[approval needed] reply with: approve call_yi5zwmxw  |  deny call_yi5zwmxw <reason>
+I read the page and prepared the corrected body, but the write was not applied — the update was denied ("user channel closed"). Nothing was changed on the page.
 
-What I spotted in the body:
+The spelling mistakes I found, for reference, are:
 - "recieved" → "received"
 - "availible" → "available"
 - "Seperate" → "Separate"
@@ -136,11 +136,8 @@ What I spotted in the body:
 - "teh" → "the"
 - "accomodate" → "accommodate"
 
-Note that "known issues" is a lowercase heading while the others are title-case, but since you asked only for spelling fixes and to change nothing else, I left the heading case alone.
-
-If you want, I can try the edit again once the approval channel is available, or you can apply the same corrections yourself.
+I did not touch anything else, and I did not make any changes. If you can re-open the approval channel (or retry the write), I can apply the same fix immediately.
 [done]
-# git status: no change
 ```
 
 The prompt got the denial `user channel closed`, and no file changed. The
@@ -160,27 +157,27 @@ branch as one diff. The helper `tools/approve-all.py` in this site starts
 
 ```bash
 git switch -c agent/faq-facts
-python3 tools/approve-all.py "Make /playground/faq agree with /playground/pricing. Change only the facts that disagree." \
+python3 tools/approve-all.py "Make /tutorials/agent-shell/playground/faq agree with /tutorials/agent-shell/playground/pricing. Change only the facts that disagree." \
   --max-steps 8
 git diff main
 ```
 
 ```agent
-#! inkling-2-mini · approve-all on a branch | 32.2 s | 1 write | +3 facts fixed
-$ python3 tools/approve-all.py "Make /playground/faq agree with /playground/pricing. Change only the facts that disagree." --max-steps 8
+#! inkling-2-mini · approve-all on a branch | 56.1 s | 1 write | +3 facts fixed
+$ python3 tools/approve-all.py "Make /tutorials/agent-shell/playground/faq agree with /tutorials/agent-shell/playground/pricing. Change only the facts that disagree." --max-steps 8
 [tool] get_page
 [tool] get_page
 [thought] 9 s
 [tool] get_computed
 [tool] get_computed
-[thought] 11 s
-[approval needed] call call_llqyi1zj
-  update_body /playground/faq
-  file: /path/to/accent-ai-tutorials/content/03.playground/03.faq/default.md
+[thought] 26 s
+[approval needed] call call_rft9b6xo
+  update_body /tutorials/agent-shell/playground/faq
+  file: /path/to/accent-ai-tutorials/content/01.tutorials/01.agent-shell/playground/03.faq/default.md
   lines: 3 removed, 3 added
   --- now
   +++ after the write
-  @@ -5,15 +5,15 @@
+  @@ -7,15 +7,15 @@
    
    ## How many notebooks does the Free plan include?
    
@@ -199,35 +196,38 @@ $ python3 tools/approve-all.py "Make /playground/faq agree with /playground/pric
    
    ## How long does Quillby keep the version history?
    
-[approval needed] reply with: approve call_llqyi1zj  |  deny call_llqyi1zj <reason>
-approve call_llqyi1zj
+[approval needed] reply with: approve call_rft9b6xo  |  deny call_rft9b6xo <reason>
+approve call_rft9b6xo
 [tool] update_body
-Done. I updated `/playground/faq` to match `/playground/pricing`, changing only the disagreeing facts:
+[thought] 9 s
+Done. The FAQ now agrees with the pricing page on the facts that disagreed:
 
-- **Free plan notebooks:** 5 → **3**
-- **Pro price:** $8/month → **$6/month**
-- **Offline sync devices (Pro):** up to 3 → **up to 5**
+- Free plan: 5 notebooks → **3 notebooks**
+- Pro price: $8 per month → **$6 per month**
+- Offline sync on Pro: up to 3 devices → **up to 5 devices**
 
-Left unchanged (consistent with pricing or not stated there): the Pro yearly price ($80/year — pricing page doesn't state it), version history (30 days Pro / 1 year Team — matches), and sharing (Team plan — matches).
+Left as-is: the FAQ's "$80 per year" figure (the pricing page states no yearly price, so nothing in it contradicts that), and the version-history (Pro 30 days / Team 1 year) and Team-plan sharing facts, which already match. Note the pricing page gives no annual figure, so the yearly rate was not changed.
 [done]
 ```
 
-The model thought for 9 and 11 seconds before the write. The three facts
+The model thought for 9 and 26 seconds before the write. The three facts
 are correct, and `git diff main` has the same three lines as the prompt.
 Three details are for the reviewer:
 
 - **The answer points at a new problem, but does not see it.** The model
   left "$80 per year" because the pricing page has no yearly price. The
   real problem is worse: 12 × $6 is $72, so the yearly plan now costs more
-  than the monthly one. The plan in [chapter 5](/tutorials/agent-shell/budgets)
-  named "$80 per year" as an item for your decision, but no session in
-  this guide did the sum. A reviewer must catch it.
+  than the monthly one. The resumed audit in
+  [chapter 5](/tutorials/agent-shell/budgets) noted that no other page
+  confirms "$80 per year", but no session in this guide did the sum. A
+  reviewer must catch it.
 - **The script turns off questions.** `approve-all.py` cannot answer a
   question, so it adds `--no-ask` to the command. Without the flag, a
   question waits until the time limit of the session, 900 seconds by
-  default. In a test with the price goal of chapter 4 and
-  `--max-seconds 90`, the session waited at the question for the whole 90
-  seconds and ended with a summary and exit code 5.
+  default, and the session ends with a summary and exit code 5. With the
+  flag, the price goal of chapter 4 read the other pages, did not guess a
+  price, and ended with a summary that asked for it, after 25 seconds and
+  with exit code 5: the model used up its 6 steps.
 - **The branch is real.** This repository has it:
   `git diff origin/main...origin/agent/faq-facts` shows the three lines.
   The three dots compare the branch with the commit that it started from.
@@ -247,7 +247,7 @@ not a recorded run):
 
 ```bash
 git switch -c agent/spelling
-for url in /playground/release-notes /playground/faq /playground/pricing; do
+for url in /tutorials/agent-shell/playground/release-notes /tutorials/agent-shell/playground/faq /tutorials/agent-shell/playground/pricing; do
   python3 tools/approve-all.py "Fix the spelling mistakes in $url. Change nothing else." \
     --max-steps 6 --session-log "logs/spelling${url//\//-}.jsonl"
 done

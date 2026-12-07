@@ -39,7 +39,7 @@ try {
     // A new context for each session: a clean sign-in, no stored state.
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     const page = await context.newPage();
-    execFileSync('git', ['-C', root, 'restore', 'content/03.playground']);
+    execFileSync('git', ['-C', root, 'restore', 'content/01.tutorials/02.agent-admin/playground']);
     console.log(`== ${name}`);
     const result = await run(page, { name, base, token, root, shots: out, timeout: 300, ...session });
     fs.writeFileSync(path.join(out, `${name}.json`), result + '\n');

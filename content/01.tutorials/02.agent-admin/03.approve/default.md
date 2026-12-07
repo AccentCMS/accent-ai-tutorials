@@ -19,15 +19,15 @@ The release notes contain six spelling mistakes. The goal is short and
 clear:
 
 ```text
-Fix the spelling mistakes on /playground/release-notes. Change nothing else.
+Fix the spelling mistakes on /tutorials/agent-admin/playground/release-notes. Change nothing else.
 ```
 
-The agent read the page at 0.6 s. The model then thought for 11 s. At
-12.8 s, the dialog opened:
+The agent read the page at 1.6 s. The model then thought for 7 s. At
+10.5 s, the dialog opened:
 
 <figure class="shot">
 
-![The Agent write approval dialog over the dashboard. The diff shows update_body for /playground/release-notes, 6 lines removed and 6 added. Behind the dialog, the panel header shows a Review pending write button.](dialog.png)
+![The Agent write approval dialog over the dashboard. The diff shows update_body for /tutorials/agent-admin/playground/release-notes, 6 lines removed and 6 added. Behind the dialog, the panel header shows a Review pending write button.](dialog.png)
 
 <figcaption>The approval dialog. The status line of the panel says <i>A write is waiting for your approval.</i></figcaption>
 </figure>
@@ -38,12 +38,12 @@ The box in the dialog holds the same preview as the prompt of
 `accent agent` in a terminal:
 
 ```diff
-update_body /playground/release-notes
-file: /path/to/accent-ai-tutorials/content/03.playground/01.release-notes/default.md
+update_body /tutorials/agent-admin/playground/release-notes
+file: /path/to/accent-ai-tutorials/content/01.tutorials/02.agent-admin/playground/01.release-notes/default.md
 lines: 6 removed, 6 added
 --- now
 +++ after the write
-@@ -6,25 +6,25 @@
+@@ -7,25 +7,25 @@
  ---
  
  Quillby 2.4 is a big release. It brings offline sync to every plan, a new
@@ -63,7 +63,7 @@ lines: 6 removed, 6 added
 
 | Part | What it tells you |
 |---|---|
-| `update_body /playground/release-notes` | The tool and the page. `update_body` changes the text below the frontmatter |
+| `update_body /tutorials/agent-admin/playground/release-notes` | The tool and the page. `update_body` changes the text below the frontmatter |
 | `file:` | The file that the write changes |
 | `lines: 6 removed, 6 added` | The size of the change. Six fixes, six pairs |
 | `--- now` / `+++ after the write` | A diff of the file: `-` lines go, `+` lines come |
@@ -91,19 +91,19 @@ Below the box are a field for a denial reason, and three buttons:
 
 After **Approve**, the panel showed *Write approved.* and
 *Running update_body…*. The model then wrote its answer. The session
-ended at 15.8 s:
+ended at 14.7 s:
 
 ```text
-Fixed the spelling mistakes in `/playground/release-notes`. Changes made:
+Fixed the spelling mistakes in `/tutorials/agent-admin/playground/release-notes`:
 
-- "recieved" → "received"
-- "availible" → "available"
-- "Seperate" → "Separate"
-- "occured" → "occurred"
-- "teh" → "the"
-- "accomodate" → "accommodate"
+- recieved → received
+- availible → available
+- Seperate → Separate
+- occured → occurred
+- teh → the
+- accomodate → accommodate
 
-Everything else — including the headings' capitalization ("Bug Fixes", "known issues") and all wording — was left untouched.
+Everything else (headings, wording, frontmatter, structure) is unchanged.
 ```
 
 The answer matches the diff: six words, and the headings stay as they
@@ -111,8 +111,10 @@ were. [Chapter 4](/tutorials/agent-admin/steer-deny-later/) fixes the headings.
 
 ## Check the result in the page editor
 
-Open **Pages**, then **Quillby 2.4 release notes**. The editor shows the
-page with a live preview. Click **Diff**:
+Open **Pages**, then **Quillby 2.4 release notes** at
+`/tutorials/agent-admin/playground/release-notes` (tutorial 1 has a page
+with the same title). The editor shows the page with a live preview.
+Click **Diff**:
 
 <figure class="shot">
 
@@ -123,7 +125,7 @@ page with a live preview. Click **Diff**:
 
 The Diff view shows every change since the last commit, also changes
 from earlier sessions. It is the admin version of `git diff`. The public
-page at <http://127.0.0.1:4410/playground/release-notes> shows the change
+page at <http://127.0.0.1:4410/tutorials/agent-admin/playground/release-notes> shows the change
 too.
 
 ## Undo a write
@@ -134,7 +136,7 @@ The admin has no undo button for an agent write. You have two ways back:
 - Restore the file from git:
 
 ```bash
-git restore content/03.playground
+git restore content/01.tutorials/02.agent-admin/playground
 ```
 
 > [!NOTE]

@@ -10,7 +10,7 @@
     ends, and the tutorial itself is left out. -#}
 {% set guide = pages | selectattr("url", "equalto", page.parent.url) | first if page.parent else none %}
 {% set prefix = "/" ~ (page.parent.url | trim("/")) ~ "/" if page.parent else "/" %}
-{% set chapters = pages | selectattr("url", "startingwith", prefix) | rejectattr("url", "equalto", page.parent.url) | sort(attribute="custom.chapter") %}
+{% set chapters = pages | selectattr("url", "startingwith", prefix) | selectattr("custom.chapter", "defined") | sort(attribute="custom.chapter") %}
 <div class="wrap chapter-grid">
   <aside class="chapter-nav" aria-label="Chapters">
     {% if guide %}

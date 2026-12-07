@@ -36,60 +36,45 @@ This goal asks for work on five pages. The step budget allows three tool
 calls:
 
 ```agent
-#! inkling-2-mini · --max-steps 3 | 24.4 s | 6 calls | +a complete plan · exit code 5
-$ accent agent "Fix every page under /playground: the spelling, the heading case, and each fact that disagrees with /playground/pricing." --max-steps 3 --max-seconds 300
+#! inkling-2-mini · --max-steps 3 | 26.9 s | 3 calls | +a correct summary · exit code 5
+$ accent agent "Fix every page under /tutorials/agent-shell/playground: the spelling, the heading case, and each fact that disagrees with /tutorials/agent-shell/playground/pricing." --max-steps 3 --max-seconds 300
 [tool] list_pages
 [tool] get_page
 [tool] get_page
-[tool] get_page
-[tool] get_page
-[tool] get_page
-[thought] 11 s
-No writes were made yet — I only read the pages. Here's where things stand.
+[thought] 15 s
+Here's where things stand — no pages have been edited yet, so nothing is fixed or approved-to-write.
 
-**Source of truth (/playground/pricing):**
-- Free: 3 notebooks, 1 device, offline sync
-- Pro: $6/month, unlimited notebooks, up to 5 devices, offline sync, 30-day version history
-- Team: $10/user/month, everything in Pro, shared notebooks, 1-year version history, priority support
+**Accomplished:**
+- Listed all pages under `/tutorials/agent-shell/playground` (5 total): the playground index, `faq`, `pricing` (reference), `release-notes`, `team`.
+- Read the pricing page, which is the source of truth:
+  - Free: 3 notebooks, 1 device, offline sync
+  - Pro: $6/month — unlimited notebooks, up to 5 devices, offline sync, 30-day version history
+  - Team: $10 per user per month — everything in Pro, shared notebooks, 1-year version history, priority support
+- Read the playground index page. It's a meta/instructions page (describes the practice pages, reset command) with no plan facts — likely not needing changes, but its spelling/heading style still needs a pass.
 
-**What needs fixing (per page):**
+**Remaining:**
+1. Read `faq`, `release-notes`, and `team` (and re-check the index) to audit spelling, heading case, and any factual claims (plan names, prices, notebook/device limits, version-history length, support tiers) against the pricing page.
+2. Apply fixes: correct spelling, normalize heading case, and align any contradictory facts with the pricing page. Leave the pricing page itself unchanged as the reference.
+3. Note that the pricing page is marked `noindex: true` and the whole playground is a noindex practice area, so no status/publish changes are in scope.
+4. Any page writes will pause for operator approval before they take effect.
 
-*/playground/faq* — facts contradicting pricing:
-- "Free plan includes 5 notebooks" → 3
-- "Pro costs $8 per month" → $6 (the "$80 per year" figure isn't in pricing and can't be verified — needs operator input or removal, not inventing a number)
-- "Offline sync works on up to 3 devices on the Pro plan" → 5
-- Version-history answers (30 days Pro / 1 year Team) and the Team shared-notebook answer already match pricing — leave alone.
-
-*/playground/release-notes* — spelling:
-- "recieved" → "received"
-- "availible" → "available"
-- "Seperate" → "Separate"
-- "occured" → "occurred"
-- "teh" → "the"
-- "accomodate" → "accommodate"
-- Heading case inconsistency: "## New features" / "## Bug Fixes" / "## known issues" → one consistent case
-- Fact flag: "Offline sync works on up to 5 devices" — pricing scopes that to Pro (Free is 1 device); needs a qualifier or operator confirmation, not a silent rewrite.
-
-*/playground* and */playground/team* — no spelling errors or pricing facts found; nothing to change.
-
-**Remaining:** Apply the edits (writes above the draft line will pause for operator approval), then verify each page against pricing. One open item needs a human decision: the $80/year figure on the FAQ and the "5 devices" scope on the release notes.
+**Blocked/pending:** the remaining three page reads and all edits — budget reached, so this is where the work stops. The pricing facts and the full page inventory above are ready to resume from.
 [done]
-# exit code 5: a budget ran out; stdout has the summary
 ```
 
 Three lessons from this run:
 
 - **A turn always finishes.** The agent checks the step budget between
-  turns, not between calls. After two turns with one call each, the model
-  asked for four pages in one turn, so the session made six calls with a
-  budget of three.
+  turns, not between calls. Here each turn had one call, so the session
+  stopped after three. When the model asks for several pages in one turn,
+  all of those calls run, and the session can make more calls than the
+  budget.
 - **The end of a budget is a summary.** When a budget runs out, the agent
   asks the model to summarize what it did and what remains. Here the
-  summary is a correct plan, made with reads only. It also names the one
-  item that needs your decision: "$80 per year" has no match on the
-  pricing page.
-- **The summary streams.** The model thought for 11 seconds, and then the
-  plan came on the screen in about 6 seconds, as it wrote it. The summary
+  summary is correct, made with reads only: the facts of the pricing page,
+  the pages still to read, and the fixes still to make. No page changed.
+- **The summary streams.** The model thought for 15 seconds, and then the
+  summary came on the screen in about 6 seconds, as it wrote it. The summary
   of an exhausted time budget gets 30 seconds more, and then stops with
   its text so far.
 - **The exit code says so.** A session that ends with a budget summary
@@ -128,8 +113,8 @@ The recording stopped a read-only audit with `SIGKILL` after the reads.
 Then it ran the same goal again with `--resume` and the same log:
 
 ```agent
-#! inkling-2-mini · killed after the reads | 2.8 s | !SIGKILL
-$ accent agent "Compare /playground/pricing, /playground/faq and /playground/release-notes. List every fact on which two pages disagree. Do not edit anything." --session-log audit.jsonl --max-steps 10
+#! inkling-2-mini · killed after the reads | 2.7 s | !SIGKILL
+$ accent agent "Compare /tutorials/agent-shell/playground/pricing, /tutorials/agent-shell/playground/faq and /tutorials/agent-shell/playground/release-notes. List every fact on which two pages disagree. Do not edit anything." --session-log audit.jsonl --max-steps 10
 [tool] get_page
 [tool] get_page
 [tool] get_page
@@ -137,39 +122,47 @@ $ accent agent "Compare /playground/pricing, /playground/faq and /playground/rel
 ```
 
 ```agent
-#! inkling-2-mini · --resume | 27.6 s | 0 new reads | +full answer
-$ accent agent "Compare /playground/pricing, /playground/faq and /playground/release-notes. List every fact on which two pages disagree. Do not edit anything." --session-log audit.jsonl --resume --max-steps 10
+#! inkling-2-mini · --resume | 62.1 s | 0 new page reads | +full answer
+$ accent agent "Compare /tutorials/agent-shell/playground/pricing, /tutorials/agent-shell/playground/faq and /tutorials/agent-shell/playground/release-notes. List every fact on which two pages disagree. Do not edit anything." --session-log audit.jsonl --resume --max-steps 10
 [resume] restored 4 messages from audit.jsonl
-[thought] 22 s
-I compared the three pages. Here are the facts on which two pages disagree:
+[thought] 18 s
+[tool] get_computed
+[tool] get_computed
+[tool] get_computed
+[thought] 36 s
+Here is what I found. No edits made.
 
-**1. Free plan notebook count**
-- Pricing: 3 notebooks
-- FAQ: 5 notebooks
-- Release notes: silent
+## Facts on which the pages disagree
 
-**2. Pro plan monthly price**
-- Pricing: $6 per month
-- FAQ: $8 per month (or $80 per year)
-- Release notes: silent
+**Pricing vs FAQ**
+- Free plan notebooks: Pricing says **3 notebooks**; FAQ says the Free plan includes **5 notebooks**.
+- Pro price: Pricing says **$6 per month**; FAQ says Pro costs **$8 per month** (or $80 per year).
+- Pro devices / offline sync: Pricing says Pro allows **up to 5 devices**; FAQ says offline sync works on **up to 3 devices** on the Pro plan.
 
-**3. Offline sync device limit**
-- Pricing: Pro plan up to 5 devices (Free plan: 1 device)
-- FAQ: offline sync works on up to 3 devices on the Pro plan
-- Release notes: offline sync works on up to 5 devices
+**Pricing vs release notes**
+- Free plan devices: Pricing gives the Free plan **1 device**; release notes say "Offline sync works on up to 5 devices" while also stating offline sync is brought to every plan (and Pricing's own lead says every plan includes offline sync). If the Free plan's offline sync is the same feature, these conflict. (Pro-plan device limits otherwise agree: Pricing's "Up to 5 devices" matches the release notes' "up to 5 devices.")
 
-So pricing vs FAQ disagree (5 vs 3), FAQ vs release notes disagree (3 vs 5), while pricing vs release notes agree (5 vs 5) on the 5-device figure.
+**FAQ vs release notes**
+- Offline sync devices: FAQ says **up to 3 devices on the Pro plan**; release notes say **up to 5 devices** (no plan qualifier).
 
-One related ambiguity worth flagging: the release notes state flatly that "offline sync works on up to 5 devices" without naming a plan, while pricing says the Free plan is limited to 1 device. That's not a direct numerical contradiction, but the release notes could be read as contradicting the Free plan's 1-device limit.
+## Facts that agree (for reference)
+- Version history: Pricing (Pro 30 days, Team 1 year) matches FAQ (Pro 30 days, Team 1 year).
+- Notebook sharing: Pricing (Team includes shared notebooks) matches FAQ ("Yes, on the Team plan").
+- Offline sync on all plans: Pricing lead ("Every plan includes offline sync") matches release notes ("It brings offline sync to every plan").
 
-Facts where the pages agree (for completeness): every plan includes offline sync (pricing lead + release notes "every plan"); version history is 30 days on Pro and 1 year on Team (pricing + FAQ); sharing notebooks is a Team feature (pricing + FAQ).
+## Notes (not cross-page disagreements)
+- The release notes claim "more than thirty bug fixes" but list only three bug fixes — an internal inconsistency within that page, not a disagreement with the other two.
+- The FAQ's "$80 per year" is not contradicted by Pricing (which gives only the monthly figure), but it is not supported by any other page either.
 [done]
 ```
 
 The four messages are the turn with the three calls and their three
-results. The resumed session read nothing again. It thought for 22
-seconds and answered. It also flagged a point that the goal did not ask
-for: the release notes give no plan for "up to 5 devices".
+results. The resumed session read no page again. It thought for 18
+seconds, called `get_computed` for each of the three pages (they have no
+computed values), thought for 36 seconds more, and answered. It found the
+three contradictions, and added notes that the goal did not ask for: the
+release notes promise "more than thirty bug fixes" but list three, and no
+other page confirms "$80 per year".
 
 Rules for `--resume`:
 

@@ -17,8 +17,11 @@
       {{ page.sections[name] | safe }}
     </section>
     {% endfor %}
-    {% if page.parent and (page.parent.url | trim('/')) == (((site.base_path or '') ~ '/playground') | trim('/')) %}
-    <aside class="file-note">A practice page. Reset it with <code>git restore content/03.playground</code>.</aside>
+    {#- A page below a practice index (`template: playground` with a
+        `reset:` command) is a practice page. -#}
+    {% set practice = pages | selectattr("url", "equalto", page.parent.url) | first if page.parent else none %}
+    {% if practice and practice.custom.reset %}
+    <aside class="file-note">A practice page. Reset it with <code>{{ practice.custom.reset }}</code>.</aside>
     {% endif %}
   </article>
 </div>

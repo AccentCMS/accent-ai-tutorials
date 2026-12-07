@@ -8,7 +8,8 @@ that start with a dot.
 |---|---|
 | `record.mjs` | Runs sessions in a browser with Playwright, one clean sign-in for each |
 | `recorder.mjs` | Drives one session in the chat panel: the goal, the approval dialogs, a steer, Later, an answer, and the screenshots |
-| `sessions/s1.json` … `s6.json` | The goal and the actions of the operator for each session |
+| `shots.mjs` | Takes the screenshots that are not part of a session: the sign-in screen, the dashboard, and the Diff view of the page editor |
+| `sessions/s1.json` … `s6.json`, `s3b.json` | The goal and the actions of the operator for each session. `s3b` is the second take of the denial in chapter 4 |
 | `license-env.sh` | Sets `ACCENTCMS_LICENSE` from a key file, so the key is never on a command line |
 
 ## Set up
@@ -38,11 +39,17 @@ that start with a dot.
 
 ```bash
 cd content/01.tutorials/02.agent-admin/.recording
-node record.mjs sessions/s2.json
+node record.mjs sessions/s1.json sessions/s2.json
+node shots.mjs      # while the fixes of s2 are still in the page
+node record.mjs sessions/s3.json sessions/s3b.json sessions/s4.json sessions/s5.json sessions/s6.json
 ```
 
+A model does not do the same thing each time. For the chapter, s5 must
+give its question as the final answer; in the recording, it did so in two
+of five takes. Run it again, and keep each take, until it does.
+
 **Commit your changes first.** Before each session, `record.mjs` runs
-`git restore content/03.playground`, which removes changes to the
+`git restore content/01.tutorials/02.agent-admin/playground`, which removes changes to the
 practice pages that are not committed.
 
 The screenshots and a JSON log of each session go to
