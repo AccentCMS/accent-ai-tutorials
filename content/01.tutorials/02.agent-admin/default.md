@@ -18,7 +18,8 @@ aliases: ["/agent-admin-chat/"]
 ## What you need
 
 - `accent` 0.30 or later. The recordings used `0.30.0-rc.3`.
-- A license key for **Core+** or higher. Without a key, the admin does
+- A license key for **Core+** or higher
+  ([pricing](https://accentcms.dev/pricing)). Without a key, the admin does
   not start. [Chapter 1](/tutorials/agent-admin/unlock/) shows what you see.
 - Ollama and `inkling-2-mini`, set up as in
   [chapter 1 of tutorial 1](/tutorials/agent-shell/setup/). The `agent:`

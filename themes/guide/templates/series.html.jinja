@@ -11,6 +11,9 @@
     <p class="eyebrow">{{ site.name }}</p>
     <h1>{{ page.custom.headline or page.title }}</h1>
     {% if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
+    {#- A `---section: intro---` region of the page shows below the lead. It
+        is markdown, so it can hold links, which the lead cannot. -#}
+    {% if page.sections.intro is defined %}<div class="hero-intro">{{ page.sections.intro | safe }}</div>{% endif %}
   </div>
 </section>
 <div class="wrap">
