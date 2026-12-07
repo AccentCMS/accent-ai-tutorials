@@ -11,6 +11,12 @@ learn:
   - How the final answer and the end of a session look
   - What the panel does not show
 aliases: ["/agent-admin-chat/chat-panel/"]
+image: /theme/assets/img/social/agent-admin.png
+meta:
+  "og:image:width": 1200
+  "og:image:height": 630
+  "og:image:alt": "Tutorial 2: accent agent in the admin chat. The Agent write approval dialog shows the diff of a spelling fix, and the buttons Later, Deny and Approve."
+  "twitter:image:alt": "Tutorial 2: accent agent in the admin chat. The Agent write approval dialog shows the diff of a spelling fix, and the buttons Later, Deny and Approve."
 ---
 
 ## Open the panel

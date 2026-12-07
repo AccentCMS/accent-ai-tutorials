@@ -69,6 +69,7 @@ the key and the token out of git.
 | `content/01.tutorials/*/playground` | The practice pages of each tutorial, with planted mistakes. They have `noindex`, so search engines leave them out. `/playground/…` redirects to the pages of tutorial 1 |
 | `themes/guide` | The theme: templates (`series`, `guide`, `chapter`, `blog`, `post`, `playground`), styles, fonts, and `guide.js`, which renders the session transcripts |
 | `tools/approve-all.py` | Approves every write of a session; refuses to run on `main` (chapter 7) |
+| `tools/social-cards` | The source of the social cards (`og:image`), and the script that makes them, with a README |
 | `.github/workflows/pages.yml` | Builds on every push; publishes to GitHub Pages when the repository is public |
 
 ## Add a tutorial
@@ -95,6 +96,10 @@ the key and the token out of git.
 5. For a screenshot, put the PNG next to the `default.md` of the page, and
    wrap the Markdown image in `<figure class="shot">` with a
    `<figcaption>`. Leave a blank line before and after the image.
+6. Give the tutorial its own social card: add a card to
+   `tools/social-cards/cards.html`, run `make.mjs`, and set `image:` and
+   `meta:` in its `default.md` (see `tools/social-cards/README.md`).
+   Without one, the tutorial page shows the default card of the site.
 
 Keep everything that a tutorial uses in its own directory: the pages,
 the screenshots and other files. The site loads nothing from other
