@@ -11,6 +11,12 @@ learn:
   - What Later and the attention dot do
   - How to answer a question, and why a reply after the end starts again
 aliases: ["/agent-admin-chat/steer-deny-later/"]
+image: /theme/assets/img/social/agent-admin.png
+meta:
+  "og:image:width": 1200
+  "og:image:height": 630
+  "og:image:alt": "Tutorial 2: accent agent in the admin chat. The Agent write approval dialog shows the diff of a spelling fix, and the buttons Later, Deny and Approve."
+  "twitter:image:alt": "Tutorial 2: accent agent in the admin chat. The Agent write approval dialog shows the diff of a spelling fix, and the buttons Later, Deny and Approve."
 ---
 
 ## Deny with a reason

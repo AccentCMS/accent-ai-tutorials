@@ -3,6 +3,12 @@ title: Two tutorials for the Accent agent
 template: post
 date: 2026-12-06
 lead: Accent 0.30 adds a content agent that reads your pages, proposes edits, and writes only after you approve them. Two tutorials show it at work, in the shell and in the admin.
+image: /theme/assets/img/social/blog-two-tutorials.png
+meta:
+  "og:image:width": 1200
+  "og:image:height": 630
+  "og:image:alt": "Two tutorials for the Accent agent: a terminal with a recorded session of accent agent, and the approval dialog of the admin chat."
+  "twitter:image:alt": "Two tutorials for the Accent agent: a terminal with a recorded session of accent agent, and the approval dialog of the admin chat."
 ---
 
 Accent 0.30 adds a content agent. A model reads your pages through a small

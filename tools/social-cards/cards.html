@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Social cards of the Accent AI tutorials</title>
+<!--
+  The social cards (og:image) of the site, 1200 × 630 pixels each. make.mjs
+  takes a screenshot of each <section class="card"> and writes it to
+  themes/guide/assets/img/social/<id>.png. See README.md.
+
+  The colours and the fonts are those of the theme (_guide.scss,
+  _fonts.scss). The terminal lines are copied from a recorded session:
+  chapter 3 of tutorial 1, shortened with "…". The dialog is the
+  approval dialog of tutorial 2, recorded with 0.30.0-rc.3.
+-->
+<style>
+@font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 400 700; src: url('../../themes/guide/assets/fonts/source-sans-3-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Source Sans 3'; font-style: italic; font-weight: 400; src: url('../../themes/guide/assets/fonts/source-sans-3-italic-latin.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 700; src: url('../../themes/guide/assets/fonts/jetbrains-mono-latin.woff2') format('woff2'); }
+
+:root {
+  --paper: #f6f4ee;
+  --paper-2: #efece3;
+  --ink: #1b1f24;
+  --ink-2: #3a424b;
+  --muted: #66707a;
+  --accent: #cc3f32;
+  --brand: #ff4f3e;
+  --teal: #0e7490;
+  --term-bg: #08090d;
+  --term-bar: #0e1017;
+  --term-line: #252a3a;
+  --term-text: #e2e4ea;
+  --term-dim: #8b90a8;
+  --term-tool: #00d4ff;
+  --term-pause: #ffb347;
+  --term-you: #ffffff;
+  --term-deny: #ff7a6d;
+  --term-done: #34d399;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+body { margin: 0; background: #777; }
+/* make.mjs shows one card at a time: <body data-only="<id>">. */
+body[data-only] .card { display: none; }
+body[data-only] .card.only { display: grid; margin: 0; }
+
+.card {
+  position: relative;
+  width: 1200px;
+  height: 630px;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 48px;
+  padding: 60px 64px 52px 72px;
+  margin-bottom: 20px;
+  color: var(--ink);
+  font-family: var(--sans);
+  background:
+    radial-gradient(1000px 420px at 85% -12%, rgba(255, 79, 62, 0.16), transparent 60%),
+    linear-gradient(180deg, var(--paper-2), var(--paper));
+  border-top: 10px solid var(--brand);
+}
+
+.copy { display: flex; flex-direction: column; min-width: 0; }
+.eyebrow { font: 600 21px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin: 6px 0 24px; }
+h1 { font: 600 70px/1.03 var(--serif); letter-spacing: -0.01em; margin: 0 0 26px; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--accent); }
+.sub { font: 400 30px/1.35 var(--sans); color: var(--ink-2); margin: 0; text-wrap: balance; }
+
+.foot { margin-top: auto; display: flex; align-items: center; gap: 14px; }
+.foot img { width: 46px; height: 46px; display: block; }
+.brand-cmd { font: 600 22px/1 var(--mono); background: var(--term-bg); color: var(--term-tool); padding: 7px 13px; border-radius: 8px; }
+.brand-cmd::before { content: "$ "; color: var(--term-pause); }
+.brand-sub { font: italic 28px/1 var(--serif); color: var(--ink-2); }
+.url { font: 400 19px/1 var(--mono); color: var(--muted); margin-top: 16px; }
+
+.visual { position: relative; align-self: center; }
+
+.term {
+  width: 520px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--term-bg);
+  box-shadow: 0 30px 60px -24px rgba(18, 22, 27, 0.65);
+}
+.term-bar { display: flex; gap: 7px; align-items: center; padding: 12px 16px; background: var(--term-bar); }
+.term-bar i { width: 12px; height: 12px; border-radius: 50%; background: var(--term-line); }
+.term-bar i:first-child { background: var(--brand); }
+.term pre { margin: 0; padding: 16px 0 18px; font: 400 17px/1.5 var(--mono); color: var(--term-text); white-space: pre; }
+.term pre span { display: block; padding: 0 20px; }
+.ln-cmd { color: var(--term-text); }
+.ln-cmd b { color: var(--term-pause); font-weight: 400; }
+.ln-tool { color: var(--term-tool); }
+.ln-think { color: var(--term-dim); }
+.ln-pause { color: var(--term-pause); background: rgba(255, 179, 71, 0.08); box-shadow: inset 3px 0 0 var(--term-pause); }
+.ln-preview { color: var(--term-dim); box-shadow: inset 3px 0 0 rgba(255, 179, 71, 0.35); }
+.ln-preview.del { color: var(--term-deny); }
+.ln-preview.add { color: var(--term-done); }
+.ln-you { color: var(--term-you); font-weight: 600; background: rgba(255, 255, 255, 0.06); box-shadow: inset 3px 0 0 var(--term-you); }
+.ln-done { color: var(--term-done); }
+
+.dialog { display: block; border-radius: 16px; box-shadow: 0 30px 60px -20px rgba(18, 22, 27, 0.55), 0 0 0 1px rgba(27, 31, 36, 0.08); }
+
+/* Tutorial 2: the dialog alone. */
+.visual--dialog .dialog { width: 392px; }
+
+/* The site and the blog post: the terminal, and the dialog over it. */
+.visual--both { width: 560px; height: 500px; }
+.visual--both .term { position: absolute; left: 0; top: 0; width: 470px; }
+.visual--both .term pre { font-size: 15px; }
+.visual--both .dialog { position: absolute; right: 0; bottom: 0; width: 262px; }
+</style>
+</head>
+<body>
+
+<!-- The default card of every page that has no card of its own. -->
+<section class="card" id="site">
+  <div class="copy">
+    <p class="eyebrow">Accent AI tutorials</p>
+    <h1>Learn Accent from real sessions.</h1>
+    <p class="sub">Hands-on tutorials for the AI features of Accent CMS.</p>
+    <div class="foot">
+      <img src="../../themes/guide/assets/img/accent-logo.svg" alt="">
+      <span class="brand-cmd">accent</span><span class="brand-sub">AI tutorials</span>
+    </div>
+    <p class="url">accentcms.github.io/accent-ai-tutorials</p>
+  </div>
+  <div class="visual visual--both">
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i></div>
+<pre><span class="ln-cmd"><b>$</b> accent agent "Fix the spelling</span><span class="ln-cmd">  mistakes in …/release-notes. …"</span><span class="ln-tool">[tool] get_page</span><span class="ln-think">[thought] 10 s</span><span class="ln-pause">[approval needed] call call_mn4si6m2</span><span class="ln-preview">  lines: 6 removed, 6 added</span><span class="ln-preview del">  -- Fixed a crash that occured …</span><span class="ln-preview add">  +- Fixed a crash that occurred …</span><span class="ln-you">approve call_mn4si6m2</span><span class="ln-tool">[tool] update_body</span><span class="ln-done">[done]</span></pre>
+    </div>
+    <img class="dialog" src="../../content/01.tutorials/02.agent-admin/approval-dialog.png" alt="">
+  </div>
+</section>
+
+<!-- Tutorial 1. -->
+<section class="card" id="agent-shell">
+  <div class="copy">
+    <p class="eyebrow">Tutorial 1</p>
+    <h1>accent agent in the <em>shell</em></h1>
+    <p class="sub">Edit your site from the shell. Stay in control.</p>
+    <div class="foot">
+      <img src="../../themes/guide/assets/img/accent-logo.svg" alt="">
+      <span class="brand-cmd">accent</span><span class="brand-sub">AI tutorials</span>
+    </div>
+    <p class="url">accentcms.github.io/accent-ai-tutorials</p>
+  </div>
+  <div class="visual">
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i></div>
+<pre><span class="ln-cmd"><b>$</b> accent agent "Fix the spelling</span><span class="ln-cmd">  mistakes in …/release-notes.</span><span class="ln-cmd">  Change nothing else."</span><span class="ln-tool">[tool] get_page</span><span class="ln-think">[thought] 10 s</span><span class="ln-pause">[approval needed] call call_mn4si6m2</span><span class="ln-preview">  update_body …/release-notes</span><span class="ln-preview">  lines: 6 removed, 6 added</span><span class="ln-preview del">  -- Fixed a crash that occured …</span><span class="ln-preview add">  +- Fixed a crash that occurred …</span><span class="ln-you">approve call_mn4si6m2</span><span class="ln-tool">[tool] update_body</span><span class="ln-done">[done]</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- Tutorial 2. -->
+<section class="card" id="agent-admin">
+  <div class="copy">
+    <p class="eyebrow">Tutorial 2</p>
+    <h1>accent agent in the <em>admin chat</em></h1>
+    <p class="sub">Edit your site from the admin chat. Approve each write.</p>
+    <div class="foot">
+      <img src="../../themes/guide/assets/img/accent-logo.svg" alt="">
+      <span class="brand-cmd">accent</span><span class="brand-sub">AI tutorials</span>
+    </div>
+    <p class="url">accentcms.github.io/accent-ai-tutorials</p>
+  </div>
+  <div class="visual visual--dialog">
+    <img class="dialog" src="../../content/01.tutorials/02.agent-admin/approval-dialog.png" alt="">
+  </div>
+</section>
+
+<!-- The first post of the blog. -->
+<section class="card" id="blog-two-tutorials">
+  <div class="copy">
+    <p class="eyebrow">Blog · 6 December 2026</p>
+    <h1>Two tutorials for the Accent agent</h1>
+    <p class="sub">In the shell and in the admin chat.</p>
+    <div class="foot">
+      <img src="../../themes/guide/assets/img/accent-logo.svg" alt="">
+      <span class="brand-cmd">accent</span><span class="brand-sub">AI tutorials</span>
+    </div>
+    <p class="url">accentcms.github.io/accent-ai-tutorials</p>
+  </div>
+  <div class="visual visual--both">
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i></div>
+<pre><span class="ln-cmd"><b>$</b> accent agent "Fix the spelling</span><span class="ln-cmd">  mistakes in …/release-notes. …"</span><span class="ln-tool">[tool] get_page</span><span class="ln-think">[thought] 10 s</span><span class="ln-pause">[approval needed] call call_mn4si6m2</span><span class="ln-preview">  lines: 6 removed, 6 added</span><span class="ln-preview del">  -- Fixed a crash that occured …</span><span class="ln-preview add">  +- Fixed a crash that occurred …</span><span class="ln-you">approve call_mn4si6m2</span><span class="ln-tool">[tool] update_body</span><span class="ln-done">[done]</span></pre>
+    </div>
+    <img class="dialog" src="../../content/01.tutorials/02.agent-admin/approval-dialog.png" alt="">
+  </div>
+</section>
+
+</body>
+</html>

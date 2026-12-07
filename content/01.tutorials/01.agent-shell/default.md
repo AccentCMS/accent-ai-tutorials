@@ -12,6 +12,12 @@ stack:
   - Ollama
   - inkling-2-mini
 aliases: ["/agent-inkling-2-mini/"]
+image: /theme/assets/img/social/agent-shell.png
+meta:
+  "og:image:width": 1200
+  "og:image:height": 630
+  "og:image:alt": "Tutorial 1: accent agent in the shell. A terminal shows a recorded session: the agent asks to approve a spelling fix, and the reply approves it."
+  "twitter:image:alt": "Tutorial 1: accent agent in the shell. A terminal shows a recorded session: the agent asks to approve a spelling fix, and the reply approves it."
 ---
 
 ## What you need
