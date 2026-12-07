@@ -474,6 +474,8 @@ pre[style] { background-color: var(--term-bg) !important; }
 }
 .series-hero h1 { font-size: 3.4rem; line-height: 1.05; max-width: 16ch; }
 .series-hero .lead { max-width: 40rem; margin-bottom: 0; }
+.series-hero .hero-intro { max-width: 40rem; margin-top: 1rem; color: var(--ink-2); font-size: 1.05rem; line-height: 1.6; }
+.series-hero .hero-intro p { margin: 0; }
 
 @media (max-width: 640px) {
   .series-hero { padding: 2.5rem 0 2rem; margin-bottom: 2rem; }
