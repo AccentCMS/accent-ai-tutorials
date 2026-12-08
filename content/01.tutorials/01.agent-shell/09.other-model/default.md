@@ -223,14 +223,22 @@ the frontmatter." The diff removed it again, and the answer said:
 The blank line after the frontmatter and all other content (including the lowercase "known issues" heading) are unchanged.
 ```
 
-The recordings show where the line got lost, but not who lost it.
 `get_page` gives the model the body with a newline at the start.
 `inkling-2-mini` sent the body back with it. `qwen4` and `gemma4` sent it
 back without. After the first denial, `qwen4` thought that it had sent
 the newline, and that it "might have been trimmed during transmission".
-So the newline may get lost in the model, or where Ollama turns the
-output of the model into a tool call. For you, the result is the same:
-the answer says one thing, and the diff says another.
+
+A test against Ollama alone, without `accent`, showed that it had not.
+With debug logging, Ollama logs the raw text of the model before it
+turns the text into a tool call. In 12 runs of five prompts, five of
+them the request of the spelling fix, `qwen4` wrote each value right
+after the one newline that its tool format puts after `<parameter=…>`,
+and never a second one. Asked for a text of two empty lines and the word
+"abc", it sent an empty text. Ollama passed on each value as the model
+wrote it.
+
+So the thinking of the model was wrong about its own output, as its
+answers were wrong about the diff. The diff was right each time.
 
 > [!TIP]
 > Before you approve, compare the `lines:` count with the change that you
