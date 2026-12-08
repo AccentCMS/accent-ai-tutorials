@@ -7,10 +7,14 @@ holds this file, resets the practice pages before each session, and
 writes the raw recordings to recordings/agent-shell/ in the root of the
 checkout (ignored by git). Set RECORD_OUT to write them elsewhere.
 
+Set RECORD_MODEL to run the sessions with another model, as chapter 9
+did: RECORD_MODEL=qwen4:35b-a3b. It adds --model to each session and
+leaves out the sessions with gemma4.
+
 The site config sets agent.llm.max_completion_tokens to 16384, so the
 commands do not pass the flag, except where a chapter shows another value.
 """
-import json, os, subprocess, sys, time, urllib.request
+import copy, json, os, subprocess, sys, time, urllib.request
 
 S = os.path.dirname(os.path.abspath(__file__))
 W = subprocess.run(["git", "-C", S, "rev-parse", "--show-toplevel"], capture_output=True, text=True,
@@ -178,6 +182,31 @@ SESSIONS += [
          cmd=["bash", "-c", PIPE_IF.format(extra="--max-completion-tokens 64 ")], env={"GOAL": LEADG}),
 ]
 
+# Chapter 9: more takes of two goals, and two tries to keep the blank line
+# after the frontmatter. These sessions run only when you name them.
+SPELL = "Fix the spelling mistakes in /tutorials/agent-shell/playground/release-notes."
+KEEP = {"if": r"^  -$", "then": "deny: Keep the blank line after the frontmatter. Change only the misspelled words.",
+        "else": "approve"}
+_by = {x["name"]: x for x in SESSIONS}
+BY_NAME = ([dict(copy.deepcopy(_by["04a-steer"]), name=f"04a-take{i}") for i in range(2, 6)]
+           + [dict(copy.deepcopy(_by["13a-question"]), name=f"13a-take{i}") for i in range(2, 5)]
+           + [dict(name="16a-blank-line-deny", default="deny", replies=[KEEP, KEEP],
+                   cmd=A + [SPELL + " Change nothing else.", "--max-steps", "10", "--max-seconds", "300"]),
+              dict(name="16b-blank-line-goal", replies=["approve"], default="deny",
+                   cmd=A + [SPELL + " Keep the blank line after the frontmatter. Change nothing else.",
+                            "--max-steps", "10", "--max-seconds", "300"])])
+SESSIONS += [x for x in BY_NAME if x["name"] in ONLY]
+
+MODEL = os.environ.get("RECORD_MODEL")
+if MODEL:
+    SESSIONS = [x for x in SESSIONS if GEMMA[1] not in x["cmd"]]
+    for x in SESSIONS:
+        c = x["cmd"] = list(x["cmd"])
+        if c[:2] == A or c[:2] == ["python3", "tools/approve-all.py"]:
+            c += ["--model", MODEL]
+        else:
+            c[2] = c[2].replace('accent agent "$GOAL"', 'accent agent "$GOAL" --model ' + MODEL)
+
 
 def git(*args):
     return subprocess.run(["git", "-C", W, *args], capture_output=True, text=True).stdout
@@ -199,7 +228,7 @@ for s in SESSIONS:
         continue
     git("restore", "content/01.tutorials/01.agent-shell/playground")
     if s.get("cold"):
-        unload()
+        unload(MODEL or "inkling-2-mini")
     if s.get("fresh_log"):
         p = os.path.join(W, s["fresh_log"])
         if os.path.exists(p):
@@ -226,5 +255,6 @@ for s in SESSIONS:
     summary.append({"name": s["name"], "result": line, "diff_lines": diff.count("\n")})
     json.dump(summary, open(os.path.join(R, "summary-" + ("-".join(sorted(ONLY)) if ONLY else "all")[:60] + ".json"), "w"), indent=1)
 git("restore", "content/01.tutorials/01.agent-shell/playground")
-unload("gemma4:31b-it-q8_0")
+if not MODEL:
+    unload("gemma4:31b-it-q8_0")
 print("ALL DONE", flush=True)

@@ -9,7 +9,7 @@ that start with a dot.
 | `record.mjs` | Runs sessions in a browser with Playwright, one clean sign-in for each |
 | `recorder.mjs` | Drives one session in the chat panel: the goal, the approval dialogs, a steer, Later, an answer, and the screenshots |
 | `shots.mjs` | Takes the screenshots that are not part of a session: the sign-in screen, the dashboard, and the Diff view of the page editor |
-| `sessions/s1.json` … `s6.json`, `s3b.json` | The goal and the actions of the operator for each session. `s3b` is the second take of the denial in chapter 4 |
+| `sessions/s1.json` … `s6.json`, `s3b.json`, `s3b-answer.json` | The goal and the actions of the operator for each session. `s3b` is the second take of the denial in chapter 4, and `s3b-answer` the same with an answer for a question (chapter 6) |
 | `license-env.sh` | Sets `ACCENTCMS_LICENSE` from a key file, so the key is never on a command line |
 
 ## Set up
@@ -56,6 +56,25 @@ The screenshots and a JSON log of each session go to
 `recordings/agent-admin/` (ignored by git). The log has the times, the
 text of each approval dialog, the final answer, and each step of the
 operator.
+
+## Another model
+
+Chapter 6 ran the sessions again with `qwen4:35b-a3b`. The chat panel
+uses the model of the agent block, so set `model: qwen4:35b-a3b` in your
+copy of `config.yaml`, next to `agent.enabled: true`, and do not commit
+it. Start the server again, and keep the recording in its own folder:
+
+```bash
+export RECORD_OUT="$PWD/recordings/agent-admin-qwen4" RECORD_CHANNEL=chrome
+cd content/01.tutorials/02.agent-admin/.recording
+node record.mjs sessions/s1.json sessions/s2.json sessions/s3.json \
+  sessions/s3b.json sessions/s4.json sessions/s5.json sessions/s6.json \
+  sessions/s3b-answer.json
+```
+
+`s3b-answer` is the second denial with an answer ready, for a model that
+asks about the reason. The chapter used three takes of `s5`: copy the file
+to `s5-take1.json` and so on, so that each take keeps its own name.
 
 ## Before you use a screenshot
 

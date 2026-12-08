@@ -24,7 +24,8 @@ meta:
 
 You need `accent` 0.30 or later, [Ollama](https://ollama.com), and a model
 that can call tools. The examples use `inkling-2-mini`. Chapter 1 compares it
-with `gemma4:31b-it-q8_0`. The free version of Accent, Core, is enough:
+with `gemma4:31b-it-q8_0`, and chapter 9 runs the tutorial again with
+`qwen4:35b-a3b`. The free version of Accent, Core, is enough:
 `accent agent` needs no license key
 ([pricing](https://accentcms.dev/pricing)).
 
