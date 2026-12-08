@@ -105,6 +105,9 @@ git restore content/01.tutorials/02.agent-admin/playground
 - **What is changed.** The dialog shows the full path of the file. The
   screenshots show `/path/to/accent-ai-tutorials` in its place, as in
   tutorial 1.
+- **Another model.** [Chapter 6](/tutorials/agent-admin/other-model/) ran
+  the sessions again with `qwen4:35b-a3b` and Ollama 0.40.21, on
+  2026-12-08.
 - **Your results will differ.** A model does not give the same answer
   twice. The times depend on your machine.
 

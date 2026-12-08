@@ -112,7 +112,7 @@ message to start a new one.*
   or what came back. The session log has both
   ([chapter 5](/tutorials/agent-admin/records/)).
 - **Flags.** The panel has no `--max-steps` or `--max-seconds`. Each run
-  has fixed limits ([chapter 6](/tutorials/agent-admin/cheat-sheet/)).
+  has fixed limits ([chapter 7](/tutorials/agent-admin/cheat-sheet/)).
 
 > [!TIP]
 > A goal that only reads never opens a dialog. Use one first, then give

@@ -2,11 +2,11 @@
 title: Cheat sheet
 nav_title: Cheat sheet
 template: chapter
-chapter: 9
+chapter: 10
 minutes: 2
-lead: Everything from the eight chapters on one page.
+lead: Everything from the nine chapters on one page.
 menu:
-  order: 9
+  order: 10
 aliases: ["/agent-inkling-2-mini/cheat-sheet/"]
 ---
 
@@ -43,7 +43,7 @@ accent agent "<goal>" \
 | `--max-seconds` | 900 | 300. It stops a turn that still runs, and it limits your time at a prompt |
 | `--session-log` | `.agent-session.jsonl` | One file for each task |
 | `--resume` | off | Same goal, same log, after a crash |
-| `--model` | the config | Try another model for one session |
+| `--model` | the config | Try another model for one session ([chapter 9](/tutorials/agent-shell/other-model/)) |
 | `--reasoning-effort` | the level of the model | `low` for `inkling-2-mini`, `none` for `gemma4` |
 | `--no-stream` | a stream | Show each turn only when it is complete |
 | `--show-thinking` | off | Write the thinking text to stderr |
@@ -130,3 +130,5 @@ jq -c 'select(.call) | {tool: .call.name, url: .call.arguments.url, denied: .mes
 4. `max_completion_tokens: 16384` for a thinking model.
 5. Trust the diff, not the summary.
 6. In a script, check the exit code, then read the answer.
+7. With a new model, compare the `lines:` count at the prompt with the
+   change that you expect.

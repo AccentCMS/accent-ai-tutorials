@@ -33,6 +33,26 @@ each session, the output, the timing, the session events, the model
 traffic and the diff of the practice pages. The session logs go to
 `logs/`.
 
+## Another model
+
+Chapter 9 ran the sessions again with `qwen4:35b-a3b`. `RECORD_MODEL`
+adds `--model` to each session and leaves out the sessions with `gemma4`.
+Keep the recording in its own folder:
+
+```bash
+export RECORD_MODEL=qwen4:35b-a3b RECORD_OUT=recordings/agent-shell-qwen4
+python3 content/01.tutorials/01.agent-shell/.recording/record.py
+python3 content/01.tutorials/01.agent-shell/.recording/record.py \
+  04a-take2 04a-take3 04a-take4 04a-take5 13a-take2 13a-take3 13a-take4 \
+  16a-blank-line-deny 16b-blank-line-goal
+python3 content/01.tutorials/01.agent-shell/.recording/compare.py \
+  recordings/agent-shell recordings/agent-shell-qwen4
+```
+
+The named sessions run only when you name them: more takes of the
+heading goal and the price goal, and two tries to keep the blank line
+after the frontmatter.
+
 ## Put a session into a chapter
 
 ```bash

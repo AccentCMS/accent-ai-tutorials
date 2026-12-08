@@ -2,9 +2,9 @@
 title: Limits and cheat sheet
 nav_title: Limits and cheat sheet
 template: chapter
-chapter: 6
+chapter: 7
 minutes: 4
-lead: What the admin chat of 0.30.0-rc.3 cannot do, and everything from the five chapters on one page.
+lead: What the admin chat of 0.30.0-rc.3 cannot do, and everything from the six chapters on one page.
 learn:
   - The limits that the recordings hit
   - The setup, the controls and the files in short
@@ -27,6 +27,7 @@ The recordings of this guide hit these limits of the admin chat in
 | The panel shows the Markdown of an answer as plain text | Read `**3 notebooks**` as **3 notebooks** |
 | A question can come as the final answer. Your reply then starts a new run that does not know the old one | Write the full goal again, with the page and the fact |
 | The text of the model can be wrong about its own diffs. After a denial, it sent the same diff again, and its final answer described the first diff wrongly | Compare each new diff with the one before it |
+| With `qwen4:35b-a3b`, the first write to each page removed the blank line after the frontmatter, and no answer named it | Compare the `lines:` count in the dialog with the change that you expect ([chapter 6](/tutorials/agent-admin/other-model/)) |
 | With Core+, the admin runs only on `accent serve`. Roles need `--production` and a Standard or Pro key | Use git as your record and your undo |
 | The session logs go to the temp folder of the system | Copy a log that you want to keep |
 
