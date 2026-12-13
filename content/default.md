@@ -1,5 +1,5 @@
 ---
-title: Accent AI tutorials
+title: Accent agentic CMS tutorials
 nav_title: Home
 template: series
 headline: Learn Accent from real sessions.

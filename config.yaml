@@ -10,7 +10,7 @@ theme:
   directory: "./themes"
 
 site:
-  name: "Accent AI tutorials"
+  name: "Accent agentic CMS tutorials"
   description: "Hands-on tutorials for the AI features of Accent CMS, built from real recorded sessions."
   # Values for the templates, read as site.extra.*. The header links the
   # GitHub icon to `github`, and the "Get Accent" button to `download`.
@@ -29,7 +29,7 @@ structured_data:
   default_image: "/theme/assets/img/social/site.png"
   default_image_width: 1200
   default_image_height: 630
-  default_image_alt: "Accent AI tutorials: learn Accent from real sessions. A terminal shows a recorded session of accent agent, and the approval dialog of the admin chat shows a diff."
+  default_image_alt: "Accent agentic CMS tutorials: learn Accent from real sessions. A terminal shows a recorded session of accent agent, and the approval dialog of the admin chat shows a diff."
 
 # Content-hash the theme's CSS and JS in `accent build`, so a reader never
 # keeps an old stylesheet or script after a deploy. base.html.jinja uses

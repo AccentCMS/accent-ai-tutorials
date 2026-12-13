@@ -96,7 +96,7 @@ a:hover { color: var(--accent-ink); }
 
 .header-row { display: flex; align-items: center; gap: 2rem; height: 60px; }
 
-.brand { display: flex; align-items: baseline; gap: 0.55rem; text-decoration: none; color: var(--ink); }
+.brand { display: flex; flex-shrink: 0; align-items: baseline; gap: 0.55rem; text-decoration: none; color: var(--ink); white-space: nowrap; }
 .brand-cmd {
   font: 600 0.95rem var(--mono);
   background: var(--term-bg);
@@ -706,7 +706,7 @@ kbd {
   .header-row { gap: 1.2rem; }
 }
 
-@media (max-width: 780px) {
+@media (max-width: 820px) {
   // The header wraps to three rows here. Pinned, it would cover a sixth of
   // a phone screen, so it scrolls away with the page.
   .site-header { position: static; }
@@ -718,6 +718,10 @@ kbd {
 // A phone: the tools and "Get Accent" share one row. Drop the "/" hint (a
 // phone has no keyboard) and the download icon, so that the row fits 320px.
 @media (max-width: 420px) {
+  // The brand is about 300px wide. Below 344px it does not fit on one line,
+  // so the subtitle wraps there; the "$ accent" chip stays on one line.
+  .brand { flex-shrink: 1; }
+  .brand-sub { white-space: normal; }
   .header-tools { gap: 0.35rem; }
   .search-trigger { padding: 0 0.5rem; }
   .search-trigger kbd, .get-accent svg { display: none; }
@@ -747,8 +751,8 @@ kbd {
 // below the sticky header.
 // guide.js sets --header-h to the height of the header.
 html { scroll-padding-top: calc(var(--header-h, 61px) + 1.4rem); }
-// Up to 780px the header scrolls away, so nothing covers a heading.
-@media (max-width: 780px) { html { scroll-padding-top: 1rem; } }
+// Up to 820px the header scrolls away, so nothing covers a heading.
+@media (max-width: 820px) { html { scroll-padding-top: 1rem; } }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

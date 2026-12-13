@@ -1,4 +1,4 @@
-# Build the Accent AI tutorials site and publish it on GitHub Pages.
+# Build the Accent agentic CMS tutorials site and publish it on GitHub Pages.
 #
 # Every push and pull request builds and validates the site, so a broken
 # link or template fails here first. The deploy job runs only on `main`
