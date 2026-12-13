@@ -2,7 +2,7 @@
   <img src="themes/guide/assets/img/accent-logo.svg" alt="Accent CMS" width="72" height="72">
 </p>
 
-# Accent AI tutorials
+# Accent agentic CMS tutorials
 
 Hands-on tutorials for the AI features of
 [Accent CMS](https://accentcms.dev). The site is

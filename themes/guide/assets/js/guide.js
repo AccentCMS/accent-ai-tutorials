@@ -174,7 +174,7 @@
   });
 
   // A link to a heading stops below the sticky header, so measure its
-  // height instead of guessing. Up to 780px the header is not sticky, and
+  // height instead of guessing. Up to 820px the header is not sticky, and
   // the CSS does not use the height.
   var header = document.querySelector('.site-header');
   if (header && window.ResizeObserver) {
